@@ -158,7 +158,8 @@ p{margin:0 0 1em}
 .rbar .title{font-family:var(--display);font-size:1.05rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
 .rbar .prog{flex:1;height:6px;background:rgba(255,255,255,.16);border-radius:999px;overflow:hidden}
 .rbar .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2))}
-.rbar .cnt{font-size:.85rem;color:#CBD6E6;white-space:nowrap}
+.rbar .cnt{font-size:.85rem;color:#CBD6E6;white-space:nowrap;direction:ltr}
+.pager .in .lbl{direction:ltr}
 .stage{display:flex;flex-direction:column;align-items:center;padding:18px 0 96px}
 .pagebox{position:relative;background:#fff;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.45);max-width:min(820px,94vw);overflow:hidden}
 .pagebox img{width:100%;height:auto;display:block;min-height:280px;background:#fff}
@@ -225,12 +226,18 @@ footer.site .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padd
 }
 @media (max-width:620px){
   body{font-size:15.4px}
+  .grid.c4{grid-template-columns:repeat(2,1fr)}
+  .bookcard .t{font-size:.92rem}
+  .bookcard .body{padding:10px 11px 12px}
+  .bookcard .meta{font-size:.7rem}
+  table.certs th:nth-child(4),table.certs td:nth-child(4){display:none}
+  table.certs th:nth-child(2),table.certs td:nth-child(2){display:none}
   .topbar .wrap{min-height:60px;gap:10px;flex-wrap:wrap;padding-block:8px}
   .brand b{font-size:1.15rem}
   .nav{gap:2px;width:100%;justify-content:space-between;margin:0}
   .nav a{padding:7px 10px;font-size:.85rem}
   .nav .who{padding:3px 8px}
-  .grid.c2,.grid.c3,.grid.c4{grid-template-columns:1fr}
+  .grid.c2,.grid.c3{grid-template-columns:1fr}
   .tracks{grid-template-columns:1fr}
   .rbar .title{max-width:38vw}
   .pager .in{gap:8px}

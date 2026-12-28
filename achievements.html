@@ -68,7 +68,7 @@ paintChrome('ach');
   }
 
   const certs = d.certs;
-  document.getElementById('certs').innerHTML = certs.length ? `<table class="t">
+  document.getElementById('certs').innerHTML = certs.length ? `<table class="t certs">
     <thead><tr><th>الشهادة</th><th>النوع</th><th>التاريخ</th><th>رقم التوثيق</th><th></th></tr></thead><tbody>
     ${certs.map(c => `<tr>
       <td>${M.esc(c.title)}<div class="tiny muted">${M.esc(c.subtitle || '')}</div></td>
