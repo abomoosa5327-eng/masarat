@@ -73,6 +73,7 @@ p{margin:0 0 1em}
 .avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(150deg,var(--gold),var(--gold-deep));color:#fff;
   display:grid;place-items:center;font-size:.78rem;font-weight:600}
 .tabbar{display:none}
+.who.mobi{display:none}
 
 /* أزرار */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:var(--r-pill);
@@ -287,7 +288,11 @@ footer.site .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:24px;padd
   .brandtxt b{font-size:1.16rem}
   .brandtxt span{display:none}
   .brandmark{width:38px;height:38px;border-radius:12px}
-  .nav{display:none}
+  .nav{margin-inline-start:auto}
+  .nav a,.who .whoname{display:none}
+  .who{display:none}
+  .who.mobi{display:flex;padding:4px;border-radius:50%}
+  .who.mobi .avatar{width:34px;height:34px}
   .tabbar{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:70;background:rgba(255,255,255,.96);
     backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
   .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;font-size:.68rem;color:#7C8798}

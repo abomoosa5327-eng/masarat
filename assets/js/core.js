@@ -137,6 +137,7 @@ function paintChrome(active) {
         <span class="avatar">${M.esc(M.initials())}</span>
         <span class="whoname">${nm ? M.esc(nm.split(' ')[0]) : 'سجّل اسمك'}</span>
       </button>
+      <button class="who mobi" id="whoBtn2" title="ملفي"><span class="avatar">${M.esc(M.initials())}</span></button>
     </nav>
   </div></header>`;
   const foot = `
@@ -165,6 +166,7 @@ function paintChrome(active) {
   document.body.insertAdjacentHTML('afterbegin', head);
   document.body.insertAdjacentHTML('beforeend', foot);
   document.getElementById('whoBtn').addEventListener('click', openProfile);
+  document.getElementById('whoBtn2').addEventListener('click', openProfile);
 }
 
 function openProfile() {

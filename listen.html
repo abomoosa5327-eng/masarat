@@ -175,7 +175,7 @@ function bindSave(url) {
   const titleInput = document.getElementById('mTitle');
   const refresh = () => {
     const okTitle = MEDIA ? true : !!(titleInput && titleInput.value.trim());
-    const okMin = Number(minInput && minInput.value) > 0;
+    const okMin = (MEDIA && MEDIA.minutes > 0) || Number(minInput && minInput.value) > 0;
     btn.disabled = !(okTitle && okMin);
   };
   if (minInput) minInput.addEventListener('input', refresh);
