@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>القراءة — مسارات</title>
+<link rel="icon" href="assets/img/logo.jpg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="reader">
+<script src="assets/js/core.js"></script>
+
+<div class="topbar"><div class="wrap" style="min-height:58px">
+  <a class="brand" href="index.html" style="color:#fff"><img src="assets/img/logo.jpg" alt=""><b style="font-family:var(--display);font-size:1.1rem">مسارات</b></a>
+  <div class="rbar" style="flex:1">
+    <span class="title" id="bTitle">…</span>
+    <span class="prog"><i id="bar" style="width:0%"></i></span>
+    <span class="cnt num" id="cnt">—</span>
+  </div>
+  <a class="btn sm ghost" style="border-color:rgba(255,255,255,.3);color:#fff" href="books.html">المكتبة</a>
+</div></div>
+
+<div class="stage">
+  <div class="pagebox" id="pagebox"><img id="pageImg" alt="صفحة الكتاب"></div>
+  <p class="tiny" style="color:#8FA2BB;margin-top:14px" id="hint">استخدم الأسهم أو اسحب الصفحة للتنقل</p>
+</div>
+
+<div class="pager"><div class="in">
+  <button class="btn sm ghost" style="border-color:rgba(255,255,255,.25);color:#fff" id="prev">السابق</button>
+  <input class="jump num" id="jump" inputmode="numeric" value="1">
+  <span class="lbl">/ <span id="total" class="num">—</span></span>
+  <button class="btn sm gold" id="next">التالي</button>
+  <button class="btn sm line" id="finishBtn" style="display:none">أتممت الكتاب</button>
+</div></div>
+
+<script>
+paintChrome('books');
+const params = new URLSearchParams(location.search);
+const slug = params.get('book');
+let BOOK = null, page = 1, readSet = new Set();
+
+function src(p) { return `books/${BOOK.id}/p-${String(p).padStart(4, '0')}.${BOOK.ext}`; }
+function paint() {
+  const box = document.getElementById('pagebox');
+  box.classList.add('loading');
+  const img = document.getElementById('pageImg');
+  img.onload = () => box.classList.remove('loading');
+  img.src = src(page);
+  document.getElementById('jump').value = page;
+  document.getElementById('cnt').textContent = `${M.fmt(page)} / ${M.fmt(BOOK.pages)}`;
+  document.getElementById('bar').style.width = (page / BOOK.pages * 100) + '%';
+  document.getElementById('prev').disabled = page <= 1;
+  document.getElementById('next').disabled = page >= BOOK.pages;
+  const pre = new Image(); if (page < BOOK.pages) pre.src = src(page + 1);
+  M.markPage(BOOK.id, page); readSet.add(page);
+  document.getElementById('finishBtn').style.display = readSet.size >= BOOK.pages ? '' : 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  try { history.replaceState(null, '', `?book=${BOOK.id}&p=${page}`); } catch (e) {}
+}
+function go(p) { page = Math.min(Math.max(1, p), BOOK.pages); paint(); }
+
+(async () => {
+  const data = await (await fetch('data/books.json')).json();
+  BOOK = data.books.find(b => b.id === slug);
+  if (!BOOK) { document.getElementById('bTitle').textContent = 'الكتاب غير موجود'; return; }
+  document.title = BOOK.title + ' — مسارات';
+  document.getElementById('bTitle').textContent = BOOK.title;
+  document.getElementById('total').textContent = M.fmt(BOOK.pages);
+  const s = M.bookState(BOOK.id);
+  readSet = new Set(s.read);
+  page = Math.min(Number(params.get('p')) || s.last || 1, BOOK.pages);
+  paint();
+
+  document.getElementById('next').onclick = () => go(page + 1);
+  document.getElementById('prev').onclick = () => go(page - 1);
+  document.getElementById('jump').addEventListener('change', e => go(Number(e.target.value) || 1));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') go(page + 1);
+    if (e.key === 'ArrowRight') go(page - 1);
+  });
+  let x0 = null;
+  const st = document.getElementById('pagebox');
+  st.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
+  st.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 60) go(dx > 0 ? page - 1 : page + 1);
+    x0 = null;
+  });
+  document.getElementById('finishBtn').onclick = oathModal;
+})();
+
+/* القسم والتعهّد */
+function oathModal() {
+  const nm = M.name();
+  document.body.insertAdjacentHTML('beforeend', `
+  <div class="modal open" id="oath"><div class="box">
+    <h3>قسم وتعهّد</h3>
+    <p class="muted small">قبل إصدار الشهادة، أقرّ بما يلي:</p>
+    <div class="notice" style="font-family:var(--display);font-size:1.15rem;line-height:2">
+      «أقسم بالله أني قرأت كتاب <b>${M.esc(BOOK.title)}</b> كاملًا، ومررت على محتواه، وعرفت ما فيه».
+    </div>
+    <div class="field" style="margin-top:16px">
+      <label class="f">الاسم كما سيظهر في الشهادة</label>
+      <input class="i" id="oathName" value="${M.esc(nm)}" placeholder="اكتب اسمك الكامل">
+    </div>
+    <label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-top:6px">
+      <input type="checkbox" id="oathOk" style="margin-top:6px">
+      <span>نعم، أقرّ بذلك وأتحمّل مسؤوليته أمام الله.</span>
+    </label>
+    <div class="actions">
+      <button class="btn" id="oathGo" disabled>أصدر شهادتي</button>
+      <button class="btn ghost" onclick="closeModal('oath')">إلغاء</button>
+    </div>
+  </div></div>`);
+  const ok = document.getElementById('oathOk'), go = document.getElementById('oathGo');
+  ok.onchange = () => go.disabled = !ok.checked;
+  go.onclick = () => {
+    const nm2 = document.getElementById('oathName').value.trim();
+    if (!nm2) { document.getElementById('oathName').focus(); return; }
+    M.setName(nm2);
+    const s = M.bookState(BOOK.id);
+    s.oath = new Date().toISOString();
+    s.finished = s.finished || new Date().toISOString();
+    M.save();
+    const cert = M.addCert({ kind: 'book', title: BOOK.title, subtitle: BOOK.author || '', pages: BOOK.pages, slug: BOOK.id });
+    closeModal('oath');
+    rateModal(cert);
+  };
+}
+
+function rateModal(cert) {
+  document.body.insertAdjacentHTML('beforeend', `
+  <div class="modal open" id="rate"><div class="box">
+    <h3>قيّم الأثر الذي استفدت منه</h3>
+    <p class="muted small">تقييمك يظهر لغيرك من القراء.</p>
+    <div class="field"><label class="f">تقييمك للكتاب</label>
+      <div class="stars" id="stars">${[1, 2, 3, 4, 5].map(i => `<button data-v="${i}">★</button>`).join('')}</div>
+    </div>
+    <div class="field"><label class="f">ماذا استفدت من هذا الكتاب؟</label>
+      <textarea class="i" id="benefit" placeholder="اكتب أثر الكتاب فيك، أو فائدة وقفت عليها…"></textarea></div>
+    <div class="actions">
+      <button class="btn gold" id="saveRate">حفظ وإظهار الشهادة</button>
+      <button class="btn ghost" onclick="location.href='cert.html?id=${cert.id}'">تخطّي</button>
+    </div>
+  </div></div>`);
+  let rating = 0;
+  const stars = document.getElementById('stars');
+  stars.querySelectorAll('button').forEach(b => b.onclick = () => {
+    rating = Number(b.dataset.v);
+    stars.querySelectorAll('button').forEach(x => x.classList.toggle('on', Number(x.dataset.v) <= rating));
+  });
+  document.getElementById('saveRate').onclick = () => {
+    const s = M.bookState(BOOK.id);
+    s.rating = rating; s.benefit = document.getElementById('benefit').value.trim();
+    M.save();
+    location.href = 'cert.html?id=' + cert.id;
+  };
+}
+</script>
+</body>
+</html>

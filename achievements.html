@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إنجازاتي — مسارات</title>
+<link rel="icon" href="assets/img/logo.jpg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<script src="assets/js/core.js"></script>
+
+<section class="section tight" style="background:linear-gradient(180deg,#0B2347,#123366);color:#fff;padding:38px 0">
+  <div class="wrap">
+    <span class="kicker" style="color:#E4CD9C">إنجازاتي</span>
+    <h1 style="color:#fff;margin-bottom:6px">رصيدك العلمي</h1>
+    <p style="color:#D6E1F0;margin:0" id="hello">—</p>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="stats" id="statsRow"></div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>شهاداتي</h2><p>كل كتاب أتممته وكل محاضرة وثّقتها لها شهادة برقم توثيق.</p></div></div>
+    <div id="certs"></div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="grid c2" style="align-items:start">
+      <div>
+        <div class="sec-head"><div><h2>كتب قيد القراءة</h2></div></div>
+        <div id="reading"></div>
+      </div>
+      <div>
+        <div class="sec-head"><div><h2>لوحة المشاركين</h2></div></div>
+        <div class="card">
+          <table class="t" id="board"></table>
+          <p class="tiny muted" style="margin:12px 0 0">تظهر هنا حصيلة المشاركين على هذا الجهاز. ترتيب المشاركين على مستوى المنصة يُفتح مع نظام الحسابات في المرحلة القادمة.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+paintChrome('ach');
+(async () => {
+  const data = await (await fetch('data/books.json')).json();
+  const s = M.sums();
+  const d = M.load();
+  const nm = M.name() || 'ضيف';
+  document.getElementById('hello').textContent = `أهلًا ${nm} — هذا ما أثبتّه حتى الآن.`;
+  document.getElementById('statsRow').innerHTML = `
+    ${cell('اليوم', s.today.pages, s.today.minutes)}
+    ${cell('هذا الأسبوع', s.week.pages, s.week.minutes)}
+    ${cell('هذا الشهر', s.month.pages, s.month.minutes)}
+    ${cell('هذه السنة', s.year.pages, s.year.minutes)}`;
+  function cell(k, p, m) {
+    return `<div class="stat"><div class="k">${k}</div><div class="v num">${M.fmt(p)}</div>
+      <div class="u">صفحة · ${M.fmtDur(m)} سماع</div></div>`;
+  }
+
+  const certs = d.certs;
+  document.getElementById('certs').innerHTML = certs.length ? `<table class="t">
+    <thead><tr><th>الشهادة</th><th>النوع</th><th>التاريخ</th><th>رقم التوثيق</th><th></th></tr></thead><tbody>
+    ${certs.map(c => `<tr>
+      <td>${M.esc(c.title)}<div class="tiny muted">${M.esc(c.subtitle || '')}</div></td>
+      <td class="small">${c.kind === 'book' ? 'كتاب مقروء' : 'محاضرة مسموعة'}</td>
+      <td class="num small">${M.fmtDate(c.date)}</td>
+      <td class="num tiny">${M.esc(c.code)}</td>
+      <td><a class="btn sm ghost" href="cert.html?id=${c.id}">عرض</a></td></tr>`).join('')}
+    </tbody></table>` : '<div class="empty">لم تصدر شهادة بعد — أتمّ كتابًا أو وثّق محاضرة.</div>';
+
+  const rows = data.books.map(b => ({ b, st: d.books[b.id] })).filter(x => x.st && x.st.read.length > 0 && x.st.read.length < x.b.pages);
+  document.getElementById('reading').innerHTML = rows.length ? `<div class="grid">${rows.map(({ b, st }) => {
+    const pct = Math.round(st.read.length / b.pages * 100);
+    return `<a class="card flat" href="reader.html?book=${b.id}" style="display:block">
+      <div style="display:flex;justify-content:space-between;gap:12px"><b>${M.esc(b.title)}</b><span class="small muted num">${pct}%</span></div>
+      <div class="bar" style="margin-top:10px"><i style="width:${pct}%"></i></div>
+      <div class="tiny muted" style="margin-top:6px">${M.fmt(st.read.length)} من ${M.fmt(b.pages)} صفحة</div></a>`;
+  }).join('')}</div>` : '<div class="empty">لا كتاب قيد القراءة حاليًا.</div>';
+
+  const done = data.books.filter(b => { const st = d.books[b.id]; return st && st.read.length >= b.pages; }).length;
+  document.getElementById('board').innerHTML = `
+    <thead><tr><th>المشارك</th><th>صفحات الأسبوع</th><th>سماع الأسبوع</th><th>كتب مكتملة</th></tr></thead>
+    <tbody><tr><td>${M.esc(nm)}</td><td class="num">${M.fmt(s.week.pages)}</td>
+      <td class="num">${M.fmtDur(s.week.minutes)}</td><td class="num">${M.fmt(done)}</td></tr></tbody>`;
+})();
+</script>
+</body>
+</html>

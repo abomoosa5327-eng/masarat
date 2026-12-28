@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المسار السماعي — مسارات</title>
+<meta name="description" content="الصق رابط محاضرة من يوتيوب أو بودكاست، فيُحسب عنوانها ومُلقيها ومدتها، وتُضاف دقائقها إلى رصيدك وتصدر لك شهادتها.">
+<link rel="icon" href="assets/img/logo.jpg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<script src="assets/js/core.js"></script>
+
+<section class="section tight" style="background:linear-gradient(180deg,#0B2347,#123366);color:#fff;padding:38px 0">
+  <div class="wrap">
+    <span class="kicker" style="color:#E4CD9C">المسار السماعي</span>
+    <h1 style="color:#fff;margin-bottom:6px">وثّق ما سمعت</h1>
+    <p style="color:#D6E1F0;max-width:62ch;margin:0">الصق رابط المحاضرة من يوتيوب أو البودكاست أو أي منصة صوتية، وسنستخرج العنوان والمُلقي والمدة، ثم تُحسب الدقائق في رصيدك وتصدر شهادتك.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid c2" style="align-items:start">
+      <div class="card">
+        <h3>أضف محاضرة</h3>
+        <div class="field"><label class="f">رابط المحاضرة</label>
+          <input class="i" id="url" dir="ltr" placeholder="https://www.youtube.com/watch?v=…">
+        </div>
+        <button class="btn block" id="fetchBtn">استخراج بيانات المحاضرة</button>
+        <p class="tiny muted" style="margin-top:10px">إن لم تُستخرج البيانات تلقائيًا، يمكنك إدخال العنوان والمدة يدويًا.</p>
+        <div id="result" style="margin-top:16px"></div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <h3>محاضرات مقترحة</h3>
+          <p class="small muted">قسم المحاضرات المقترحة قيد الإعداد من فريق المنصة، وستُضاف المواد المعتمدة هنا مع روابط مصادرها.</p>
+          <div class="empty small">لا توجد محاضرات مقترحة بعد</div>
+        </div>
+        <div class="card">
+          <h3>سجل السماع</h3>
+          <div id="log"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+paintChrome('listen');
+let MEDIA = null;
+
+function log() {
+  const items = M.load().listens;
+  const el = document.getElementById('log');
+  if (!items.length) { el.innerHTML = '<div class="empty small">لم تسجّل محاضرة بعد.</div>'; return; }
+  el.innerHTML = `<table class="t"><thead><tr><th>المحاضرة</th><th>المُلقي</th><th>المدة</th><th></th></tr></thead><tbody>
+    ${items.slice(0, 12).map(x => `<tr><td>${M.esc(x.title)}</td><td class="small muted">${M.esc(x.speaker || '—')}</td>
+      <td class="num">${M.fmtDur(x.minutes)}</td><td><a class="small" href="${M.esc(x.url)}" target="_blank" rel="noopener">المصدر</a></td></tr>`).join('')}
+  </tbody></table>`;
+}
+
+document.getElementById('fetchBtn').onclick = async () => {
+  const url = document.getElementById('url').value.trim();
+  const box = document.getElementById('result');
+  if (!/^https?:\/\//i.test(url)) { box.innerHTML = '<div class="notice">ألصق رابطًا صحيحًا يبدأ بـ https://</div>'; return; }
+  box.innerHTML = '<div class="notice blue">جارٍ استخراج بيانات المحاضرة…</div>';
+  let d = null;
+  try {
+    const r = await fetch('/api/media?url=' + encodeURIComponent(url));
+    if (r.ok) d = await r.json();
+  } catch (e) {}
+  if (d && d.ok) { MEDIA = d; box.innerHTML = card(d); }
+  else { box.innerHTML = manual(url); }
+  bindSave(url);
+};
+
+function card(d) {
+  return `<div class="notice blue">
+    <b>${M.esc(d.title)}</b><br>
+    <span class="small">${M.esc(d.author || 'مُلقي غير محدد')} · ${d.minutes ? M.fmtDur(d.minutes) : 'مدة غير متاحة'} · ${M.esc(d.provider || '')}</span>
+  </div>
+  <button class="btn gold block" style="margin-top:12px" id="saveBtn">أضف إلى إنجازي</button>`;
+}
+function manual(url) {
+  return `<div class="notice">تعذّر الاستخراج التلقائي. أدخل البيانات يدويًا:</div>
+    <div class="field"><label class="f">عنوان المحاضرة</label><input class="i" id="mTitle"></div>
+    <div class="field"><label class="f">المُلقي</label><input class="i" id="mSpeaker"></div>
+    <div class="field"><label class="f">المدة بالدقائق</label><input class="i num" id="mMin" inputmode="numeric" placeholder="60"></div>
+    <button class="btn gold block" id="saveBtn">أضف إلى إنجازي</button>`;
+}
+function bindSave(url) {
+  const btn = document.getElementById('saveBtn'); if (!btn) return;
+  btn.onclick = () => {
+    let title, speaker, minutes;
+    if (MEDIA && MEDIA.ok) { title = MEDIA.title; speaker = MEDIA.author; minutes = MEDIA.minutes || 0; }
+    else {
+      title = document.getElementById('mTitle').value.trim();
+      speaker = document.getElementById('mSpeaker').value.trim();
+      minutes = Number(document.getElementById('mMin').value) || 0;
+      if (!title) { document.getElementById('mTitle').focus(); return; }
+    }
+    const item = { id: 'l' + Date.now().toString(36), url, title, speaker, minutes, addedAt: new Date().toISOString(), provider: (MEDIA && MEDIA.provider) || '' };
+    const data = M.load(); data.listens.unshift(item); M.save();
+    if (minutes) M.bump('minutes', minutes);
+    const cert = M.addCert({ kind: 'lecture', title, subtitle: speaker || '', minutes });
+    MEDIA = null;
+    rateModal(item, cert);
+  };
+}
+
+function rateModal(item, cert) {
+  document.body.insertAdjacentHTML('beforeend', `
+  <div class="modal open" id="rate"><div class="box">
+    <h3>ماذا استفدت من هذه المحاضرة؟</h3>
+    <div class="field"><label class="f">تقييمك</label>
+      <div class="stars" id="stars">${[1, 2, 3, 4, 5].map(i => `<button data-v="${i}">★</button>`).join('')}</div></div>
+    <div class="field"><label class="f">الفائدة</label>
+      <textarea class="i" id="benefit" placeholder="اكتب ما استفدته…"></textarea></div>
+    <div class="actions">
+      <button class="btn gold" id="saveRate">حفظ وإظهار الشهادة</button>
+      <button class="btn ghost" onclick="location.href='cert.html?id=${cert.id}'">تخطّي</button>
+    </div></div></div>`);
+  let rating = 0;
+  const stars = document.getElementById('stars');
+  stars.querySelectorAll('button').forEach(b => b.onclick = () => {
+    rating = Number(b.dataset.v);
+    stars.querySelectorAll('button').forEach(x => x.classList.toggle('on', Number(x.dataset.v) <= rating));
+  });
+  document.getElementById('saveRate').onclick = () => {
+    item.rating = rating; item.benefit = document.getElementById('benefit').value.trim();
+    M.save(); location.href = 'cert.html?id=' + cert.id;
+  };
+}
+log();
+</script>
+</body>
+</html>

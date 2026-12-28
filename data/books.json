@@ -1,0 +1,154 @@
+{
+ "sections": [
+  {
+   "id": "quran",
+   "title": "القرآن وعلومه"
+  }
+ ],
+ "books": [
+  {
+   "id": "bahth-istiqra",
+   "title": "البحث والاستقراء في بدع القراء",
+   "author": "د. محمد بن موسى آل نصر",
+   "section": "quran",
+   "pages": 114,
+   "ext": "png",
+   "cover": "books/bahth-istiqra/cover.webp"
+  },
+  {
+   "id": "tahdhir-takalluf",
+   "title": "التحذير من التكلف في قراءة القرآن الكريم",
+   "author": "القاسم",
+   "section": "quran",
+   "pages": 71,
+   "ext": "png",
+   "cover": "books/tahdhir-takalluf/cover.webp"
+  },
+  {
+   "id": "naqawa-ijma",
+   "title": "النُّقاوة من الإجماع في التفسير",
+   "author": "وليد بن عبد الله العاصمي",
+   "section": "quran",
+   "pages": 26,
+   "ext": "webp",
+   "cover": "books/naqawa-ijma/cover.webp"
+  },
+  {
+   "id": "bida-qurra-bakr",
+   "title": "بدع القراء القديمة والمعاصرة",
+   "author": "بكر بن عبد الله أبو زيد",
+   "section": "quran",
+   "pages": 62,
+   "ext": "png",
+   "cover": "books/bida-qurra-bakr/cover.webp"
+  },
+  {
+   "id": "bida-qurra",
+   "title": "بدع القراء",
+   "author": "",
+   "section": "quran",
+   "pages": 109,
+   "ext": "png",
+   "cover": "books/bida-qurra/cover.webp"
+  },
+  {
+   "id": "baad-gharib-quran",
+   "title": "بعض غريب القرآن",
+   "author": "فوائد قرآنية",
+   "section": "quran",
+   "pages": 174,
+   "ext": "webp",
+   "cover": "books/baad-gharib-quran/cover.webp"
+  },
+  {
+   "id": "bitaqat-suwar",
+   "title": "بطاقات سور القرآن",
+   "author": "",
+   "section": "quran",
+   "pages": 161,
+   "ext": "webp",
+   "cover": "books/bitaqat-suwar/cover.webp"
+  },
+  {
+   "id": "tahdhib-tibyan",
+   "title": "تهذيب التبيان في آداب حملة القرآن",
+   "author": "النووي",
+   "section": "quran",
+   "pages": 116,
+   "ext": "png",
+   "cover": "books/tahdhib-tibyan/cover.webp"
+  },
+  {
+   "id": "shadha-yasmin",
+   "title": "شذا الياسمين من أخبار المعاصرين في قراءة القرآن وقيام الليل",
+   "author": "العنزي",
+   "section": "quran",
+   "pages": 368,
+   "ext": "png",
+   "cover": "books/shadha-yasmin/cover.webp"
+  },
+  {
+   "id": "tahzib-quran",
+   "title": "تحزيب القرآن",
+   "author": "د. عبد العزيز بن علي الحربي",
+   "section": "quran",
+   "pages": 285,
+   "ext": "png",
+   "cover": "books/tahzib-quran/cover.webp"
+  },
+  {
+   "id": "maani-kalimat",
+   "title": "معاني كلمات القرآن المصورة",
+   "author": "",
+   "section": "quran",
+   "pages": 139,
+   "ext": "webp",
+   "cover": "books/maani-kalimat/cover.webp"
+  },
+  {
+   "id": "mukhtasar-akhlaq",
+   "title": "مختصر أخلاق حملة القرآن",
+   "author": "أشرف عليه د. خالد بن عثمان السبت",
+   "section": "quran",
+   "pages": 42,
+   "ext": "png",
+   "cover": "books/mukhtasar-akhlaq/cover.webp"
+  },
+  {
+   "id": "khamsimia-kalima",
+   "title": "500 كلمة قرآنية تُفهم خطأ",
+   "author": "",
+   "section": "quran",
+   "pages": 281,
+   "ext": "png",
+   "cover": "books/khamsimia-kalima/cover.webp"
+  },
+  {
+   "id": "gharib-quran-color",
+   "title": "غريب القرآن (ملوّن)",
+   "author": "مركز تفسير",
+   "section": "quran",
+   "pages": 343,
+   "ext": "png",
+   "cover": "books/gharib-quran-color/cover.webp"
+  },
+  {
+   "id": "mukhtasar-minhaj",
+   "title": "مختصر المنهاج لتفسير ابن كثير",
+   "author": "",
+   "section": "quran",
+   "pages": 604,
+   "ext": "png",
+   "cover": "books/mukhtasar-minhaj/cover.webp"
+  },
+  {
+   "id": "mukhtasar-tafsir",
+   "title": "المختصر في التفسير",
+   "author": "مركز تفسير",
+   "section": "quran",
+   "pages": 792,
+   "ext": "png",
+   "cover": "books/mukhtasar-tafsir/cover.webp"
+  }
+ ]
+}
