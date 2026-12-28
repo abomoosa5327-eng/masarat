@@ -331,4 +331,4 @@ footer.site .copy{border-top:1px solid var(--line);margin-top:26px;padding-top:1
 .tbl td{padding:12px 8px;border-bottom:1px solid var(--line)}
 .tbl tr:last-child td{border-bottom:0}
 .tbl td.num{font-variant-numeric:tabular-nums;color:var(--blue-72)}
-@media (max-width:520px){.tbl{font-size:13.5px}.tbl th,.tbl td{padding:9px 5px}}
+@media (max-width:520px){.tbl{font-size:13px}.tbl th,.tbl td{padding:9px 4px;white-space:nowrap}}
