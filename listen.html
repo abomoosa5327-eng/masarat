@@ -63,6 +63,67 @@ function log() {
   </tbody></table>`;
 }
 
+
+function ytVideoId(url) {
+  try {
+    const u = new URL(url);
+    if (/youtu\.be$/.test(u.hostname)) return u.pathname.slice(1).split('/')[0];
+    if (u.searchParams.get('v')) return u.searchParams.get('v');
+    const m = u.pathname.match(/\/(shorts|embed|live)\/([\w-]{6,})/);
+    return m ? m[2] : null;
+  } catch (e) { return null; }
+}
+function loadYT() {
+  if (window.YT && window.YT.Player) return Promise.resolve();
+  if (window.__ytP) return window.__ytP;
+  window.__ytP = new Promise(res => {
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { if (prev) prev(); res(); };
+    const s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    s.onerror = () => res();
+    document.head.appendChild(s);
+    setTimeout(res, 8000);
+  });
+  return window.__ytP;
+}
+async function ytDuration(url) {
+  const id = ytVideoId(url);
+  if (!id) return null;
+  await loadYT();
+  if (!window.YT || !window.YT.Player) return null;
+  return new Promise(resolve => {
+    const host = document.createElement('div');
+    host.style.cssText = 'position:fixed;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;inset-inline-start:-9999px';
+    document.body.appendChild(host);
+    let done = false;
+    const finish = v => { if (done) return; done = true; try { player && player.destroy(); } catch (e) {} host.remove(); resolve(v); };
+    let player = null;
+    try {
+      player = new window.YT.Player(host, {
+        videoId: id,
+        playerVars: { autoplay: 0, controls: 0, rel: 0 },
+        events: {
+          onReady: () => {
+            let tries = 0;
+            const tick = () => {
+              tries++;
+              let d = 0;
+              try { d = player.getDuration() || 0; } catch (e) {}
+              if (d > 0) { finish(d > 43200 ? null : Math.max(1, Math.round(d / 60))); return; }
+              if (tries > 16) { finish(null); return; }
+              setTimeout(tick, 500);
+            };
+            setTimeout(tick, 600);
+          },
+          onError: () => finish(null)
+        }
+      });
+    } catch (e) { finish(null); }
+    setTimeout(() => finish(null), 14000);
+  });
+}
+
 document.getElementById('fetchBtn').onclick = async () => {
   const url = document.getElementById('url').value.trim();
   const box = document.getElementById('result');
@@ -73,13 +134,26 @@ document.getElementById('fetchBtn').onclick = async () => {
     const r = await fetch('/api/media?url=' + encodeURIComponent(url));
     if (r.ok) d = await r.json();
   } catch (e) {}
-  if (d && d.ok) { MEDIA = d; box.innerHTML = card(d); }
-  else { MEDIA = null; box.innerHTML = manual(); }
+  if (d && d.ok) {
+    MEDIA = d;
+    if (!d.minutes && /youtu/.test(d.host || '')) {
+      box.innerHTML = card(d, true);
+      const mins = await ytDuration(url);
+      if (mins) { MEDIA.minutes = mins; box.innerHTML = card(MEDIA); }
+      else { box.innerHTML = card(MEDIA); }
+    } else {
+      box.innerHTML = card(d);
+    }
+  } else { MEDIA = null; box.innerHTML = manual(); }
   bindSave(url);
 };
 
-function card(d) {
+function card(d, probing) {
   const hasDur = d.minutes && d.minutes > 0;
+  if (probing) {
+    return `<div class="notice blue"><b>${M.esc(d.title)}</b><br>
+      <span class="small">${M.esc(d.author || 'مُلقي غير محدد')} · جارٍ تحديد المدة من المشغّل…</span></div>`;
+  }
   return `<div class="notice blue">
       <b>${M.esc(d.title)}</b><br>
       <span class="small">${M.esc(d.author || 'مُلقي غير محدد')} · ${hasDur ? M.fmtDur(d.minutes) : 'المدة غير متاحة'}</span>

@@ -52,7 +52,9 @@ async function ytPlayer(videoId, key, ver) {
       const j = await r.json();
       const d = (j && j.videoDetails) || {};
       if (d.lengthSeconds) {
-        return { minutes: Math.max(1, Math.round(Number(d.lengthSeconds) / 60)), title: d.title || '', author: d.author || '' };
+        const secs = Number(d.lengthSeconds);
+        if (secs > 43200) return null;
+        return { minutes: Math.max(1, Math.round(secs / 60)), title: d.title || '', author: d.author || '' };
       }
     } catch (e) {}
   }
@@ -76,7 +78,7 @@ async function fromYouTube(url) {
     const v = html.match(/"INNERTUBE_CLIENT_VERSION":"([^"]+)"/);
     if (t) title = decode(t[1]);
     if (a) author = decode(a[1]);
-    if (len) minutes = Math.max(1, Math.round(Number(len[1]) / 60));
+    if (len && Number(len[1]) <= 43200) minutes = Math.max(1, Math.round(Number(len[1]) / 60));
     if (k) key = k[1];
     if (v) ver = v[1];
   } catch (e) {}
