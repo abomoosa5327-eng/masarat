@@ -32,6 +32,7 @@
       <span class="kicker">الحساب</span>
       <h1 style="font-size:clamp(28px,5vw,40px);margin-bottom:10px">حسابك في مسارين</h1>
       <p class="lead" style="margin:0">يُحفظ تقدمك وشهاداتك وإنجازاتك في حسابك، فتجدها في أي متصفح تدخل منه.</p>
+      <p class="small" id="nextNote" style="margin:10px 0 0;color:var(--blue-72);display:none">بعد الدخول تعود إلى ما كنت فيه مباشرة.</p>
     </div>
   </div>
 </section>
@@ -96,7 +97,9 @@ tabLog.onclick = () => { tabLog.classList.add('on'); tabReg.classList.remove('on
 function afterAuth(r) {
   Auth.set(r.token);
   try { localStorage.setItem('masarayn.v2', JSON.stringify(r.state)); } catch (e) {}
-  location.replace('index.html');
+  const nx = new URLSearchParams(location.search).get('next');
+  const dest = (nx && nx.charAt(0) === '/' && nx.slice(0, 2) !== '//') ? nx : '/';
+  location.replace(dest);
 }
 
 document.getElementById('formReg').addEventListener('submit', async e => {
@@ -129,6 +132,11 @@ document.getElementById('formLog').addEventListener('submit', async e => {
   if (r.ok) return afterAuth(r);
   showMsg(msg, r.message || 'اسم المستخدم أو كلمة السر غير صحيحة.');
 });
+
+(function () {
+  const nx = new URLSearchParams(location.search).get('next');
+  if (nx && nx.charAt(0) === '/') document.getElementById('nextNote').style.display = '';
+})();
 
 (async () => {
   if (!Auth.get()) return;

@@ -83,7 +83,8 @@ function starsHtml() {
     <span>${icon('pages')} ${M.fmt(BOOK.pages)} صفحة</span>
     <span>${icon('chart')} ${pct}% مكتمل</span>
     ${s && s.finished ? `<span>${icon('cert')} شهادة صادرة</span>` : ''}`;
-  document.getElementById('readBtn').href = `reader.html?book=${encodeURIComponent(BOOK.id)}`;
+  const readHref = `/reader?book=${encodeURIComponent(BOOK.id)}`;
+  document.getElementById('readBtn').href = Auth.get() ? readHref : Auth.loginUrl(readHref);
   document.getElementById('readBtn').textContent = read ? (read >= BOOK.pages ? 'إعادة القراءة' : 'أكمل القراءة') : 'ابدأ القراءة';
 
   const st = document.getElementById('stars'); st.innerHTML = starsHtml();

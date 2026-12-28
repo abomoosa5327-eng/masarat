@@ -125,6 +125,7 @@ function paintChrome(active) {
     ['achievements.html', 'إنجازاتي', 'ach', 'cert']
   ];
   const nm = M.name();
+  const guest = !(typeof Auth !== 'undefined' && Auth.get());
   const head = `
   <header class="topbar"><div class="wrap">
     <a class="brand" href="index.html">
@@ -133,11 +134,14 @@ function paintChrome(active) {
     </a>
     <nav class="nav">
       ${nav.map(([h, t, k]) => `<a href="${h}" class="${k === active ? 'active' : ''}">${t}</a>`).join('')}
-      <button class="who" id="whoBtn" title="ملفي">
+      ${guest
+        ? `<a class="who" id="whoBtn" href="account.html" title="دخول"><span class="avatar">${icon('user', 'ico')}</span><span class="whoname">دخول</span></a>
+           <a class="who mobi" id="whoBtn2" href="account.html" title="دخول"><span class="avatar">${icon('user', 'ico')}</span></a>`
+        : `<button class="who" id="whoBtn" title="ملفي">
         <span class="avatar">${M.esc(M.initials())}</span>
-        <span class="whoname">${nm ? M.esc(nm.split(' ')[0]) : 'سجّل اسمك'}</span>
+        <span class="whoname">${nm ? M.esc(nm.split(' ')[0]) : 'حسابي'}</span>
       </button>
-      <button class="who mobi" id="whoBtn2" title="ملفي"><span class="avatar">${M.esc(M.initials())}</span></button>
+      <button class="who mobi" id="whoBtn2" title="ملفي"><span class="avatar">${M.esc(M.initials())}</span></button>`}
     </nav>
   </div></header>`;
   const foot = `
@@ -229,15 +233,24 @@ const Auth = (() => {
       try { await api('/api/state', { method: 'PUT', body: JSON.stringify({ state: M.load() }) }); } catch (e) {}
     }, 1000);
   }
-  return { get, set, clear, api, logout, push };
+  const loginUrl = next => '/account?next=' + encodeURIComponent(next || (location.pathname + location.search));
+  const go = next => { location.href = loginUrl(next); };
+  const guest = () => !get();
+  return { get, set, clear, api, logout, push, loginUrl, go, guest };
 })();
 
-function openProfile() { location.href = 'account.html'; }
+function openProfile() {
+  if (typeof Auth !== 'undefined' && !Auth.get()) { Auth.go(); return; }
+  location.href = 'account.html';
+}
 
 (async () => {
   const path = location.pathname.replace(/\/+$/, '');
   if (/\/account(\.html)?$/.test(path)) return;
-  if (!Auth.get()) { location.replace('account.html'); return; }
+  if (!Auth.get()) {
+    if (/\/(reader|achievements|cert)(\.html)?$/.test(path)) location.replace(Auth.loginUrl(path + location.search));
+    return;
+  }
   const r = await Auth.api('/api/state');
   if (r.status === 401) { Auth.clear(); location.replace('account.html'); return; }
   if (r.ok && r.state) {

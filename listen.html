@@ -130,6 +130,7 @@ async function ytDuration(url) {
 }
 
 document.getElementById('fetchBtn').onclick = async () => {
+  if (!Auth.get()) { Auth.go('/listen'); return; }
   const url = document.getElementById('url').value.trim();
   const box = document.getElementById('result');
   if (!/^https?:\/\//i.test(url)) { box.innerHTML = '<div class="notice err">ألصق رابطًا صحيحًا يبدأ بـ https://</div>'; return; }
@@ -187,6 +188,7 @@ function bindSave(url) {
   if (titleInput) titleInput.addEventListener('input', refresh);
   refresh();
   btn.onclick = () => {
+    if (!Auth.get()) { Auth.go('/listen'); return; }
     const minutes = (MEDIA && MEDIA.minutes > 0) ? MEDIA.minutes : (Number(minInput && minInput.value) || 0);
     if (!minutes) return;
     let title, speaker;
