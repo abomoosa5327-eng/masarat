@@ -3,26 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>المكتبة — مسارات</title>
-<meta name="description" content="مكتبة مسارات القرائية: كتب تُقرأ داخل المنصة صفحةً بعد صفحة، مع عدّاد الصفحات وشهادة بعد كل كتاب.">
-<link rel="icon" href="assets/img/logo.jpg">
+<title>المكتبة — مسارين</title>
+<meta name="description" content="مكتبة مسارين القرائية: كتب تُقرأ داخل المنصة صفحةً بعد صفحة، مع عدّاد الصفحات وشهادة بعد كل كتاب.">
+<meta name="theme-color" content="#003595">
+<link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 <script src="assets/js/core.js"></script>
 
-<section class="section tight" style="background:linear-gradient(180deg,#0B2347,#123366);color:#fff;padding:38px 0">
-  <div class="wrap">
-    <span class="kicker" style="color:#E4CD9C">المكتبة</span>
-    <h1 style="color:#fff;margin-bottom:6px">المسار القرائي</h1>
-    <p style="color:#D6E1F0;max-width:62ch;margin:0">اختر كتابًا واقرأه داخل المنصة. تُحسب لك كل صفحة تمرّ عليها، وتُفتح لك الشهادة بعد إتمام الكتاب والقسم.</p>
+<section class="bookhero" style="padding:40px 0 46px">
+  <div class="wrap" style="grid-template-columns:1fr">
+    <div>
+      <span class="kicker" style="color:#F0DFB8">المكتبة</span>
+      <h1>المسار القرائي</h1>
+      <p style="color:#D3DDEE;max-width:62ch;margin:0">اختر كتابًا واقرأه داخل المنصة. تُحسب لك كل صفحة تمرّ عليها، وتُفتح لك الشهادة بعد إتمام الكتاب والقسم.</p>
+    </div>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
     <div class="toolbar">
-      <div class="search"><span>🔎</span><input id="q" placeholder="ابحث باسم الكتاب أو المؤلف"></div>
+      <div class="search"><span id="sicon"></span><input id="q" placeholder="ابحث باسم الكتاب أو المؤلف"></div>
       <button class="chip active" data-f="all">كل الكتب</button>
       <button class="chip" data-f="progress">قيد القراءة</button>
       <button class="chip" data-f="done">مكتملة</button>
@@ -34,8 +38,9 @@
 
 <script>
 paintChrome('books');
+document.getElementById('sicon').innerHTML = icon('search');
 let ALL = [], FILTER = 'all';
-function st(b) { const s = M.load().books[b.id]; return s || null; }
+const st = b => M.load().books[b.id] || null;
 function render() {
   const q = document.getElementById('q').value.trim();
   let list = ALL.filter(b => !q || (b.title + ' ' + (b.author || '')).includes(q));
@@ -45,10 +50,9 @@ function render() {
     const s = st(b); const read = s ? s.read.length : 0;
     const pct = Math.round(read / b.pages * 100);
     const done = read >= b.pages;
-    return `<a class="bookcard" href="reader.html?book=${encodeURIComponent(b.id)}">
+    return `<a class="bookcard" href="book.html?id=${encodeURIComponent(b.id)}">
       <div class="thumb"><img loading="lazy" src="${b.cover}" alt="${M.esc(b.title)}">
-        ${done ? '<span class="pill ok" style="position:absolute;top:10px;inset-inline-start:10px">مكتمل ✓</span>' : ''}
-      </div>
+        ${done ? '<span class="pill ok onThumb">مكتمل</span>' : ''}</div>
       <div class="body">
         <div class="t">${M.esc(b.title)}</div>
         <div class="a">${M.esc(b.author || 'قسم القرآن وعلومه')}</div>

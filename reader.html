@@ -3,21 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>القراءة — مسارات</title>
-<link rel="icon" href="assets/img/logo.jpg">
+<title>القراءة — مسارين</title>
+<meta name="theme-color" content="#08152C">
+<link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="reader">
 <script src="assets/js/core.js"></script>
 
-<div class="topbar"><div class="wrap" style="min-height:58px">
-  <a class="brand" href="index.html" style="color:#fff"><img src="assets/img/logo.jpg" alt=""><b style="font-family:var(--display);font-size:1.1rem">مسارات</b></a>
-  <div class="rbar" style="flex:1">
-    <span class="title" id="bTitle">…</span>
-    <span class="prog"><i id="bar" style="width:0%"></i></span>
-    <span class="cnt num" id="cnt" dir="ltr">—</span>
-  </div>
-  <a class="btn sm ghost" style="border-color:rgba(255,255,255,.3);color:#fff" href="books.html">المكتبة</a>
+<div class="rbar"><div class="wrap">
+  <a class="rback" id="backLink" href="books.html"><span id="backIcon"></span> الكتاب</a>
+  <span class="title" id="bTitle">…</span>
+  <span class="prog"><i id="bar" style="width:0%"></i></span>
+  <span class="cnt num" id="cnt">—</span>
 </div></div>
 
 <div class="stage">
@@ -26,9 +25,9 @@
 </div>
 
 <div class="pager"><div class="in">
-  <button class="btn sm ghost" style="border-color:rgba(255,255,255,.25);color:#fff" id="prev">السابق</button>
+  <button class="btn sm onDark" id="prev">السابق</button>
   <input class="jump num" id="jump" inputmode="numeric" value="1">
-  <span class="lbl" dir="ltr">/ <span id="total" class="num">—</span></span>
+  <span class="lbl">/ <span id="total" class="num">—</span></span>
   <button class="btn sm gold" id="next">التالي</button>
   <button class="btn sm line" id="finishBtn" style="display:none">أتممت الكتاب</button>
 </div></div>
@@ -37,8 +36,9 @@
 const params = new URLSearchParams(location.search);
 const slug = params.get('book');
 let BOOK = null, page = 1, readSet = new Set();
+document.getElementById('backIcon').innerHTML = icon('arrowR');
 
-function src(p) { return `books/${BOOK.id}/p-${String(p).padStart(4, '0')}.${BOOK.ext}`; }
+const src = p => `books/${BOOK.id}/p-${String(p).padStart(4, '0')}.${BOOK.ext}`;
 function paint() {
   const box = document.getElementById('pagebox');
   box.classList.add('loading');
@@ -56,14 +56,15 @@ function paint() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
   try { history.replaceState(null, '', `?book=${BOOK.id}&p=${page}`); } catch (e) {}
 }
-function go(p) { page = Math.min(Math.max(1, p), BOOK.pages); paint(); }
+const go = p => { page = Math.min(Math.max(1, p), BOOK.pages); paint(); };
 
 (async () => {
   const data = await (await fetch('data/books.json')).json();
   BOOK = data.books.find(b => b.id === slug);
   if (!BOOK) { document.getElementById('bTitle').textContent = 'الكتاب غير موجود'; return; }
-  document.title = BOOK.title + ' — مسارات';
+  document.title = BOOK.title + ' — مسارين';
   document.getElementById('bTitle').textContent = BOOK.title;
+  document.getElementById('backLink').href = 'book.html?id=' + encodeURIComponent(BOOK.id);
   document.getElementById('total').textContent = M.fmt(BOOK.pages);
   const s = M.bookState(BOOK.id);
   readSet = new Set(s.read);
@@ -89,9 +90,7 @@ function go(p) { page = Math.min(Math.max(1, p), BOOK.pages); paint(); }
   document.getElementById('finishBtn').onclick = oathModal;
 })();
 
-/* القسم والتعهّد */
 function oathModal() {
-  const nm = M.name();
   document.body.insertAdjacentHTML('beforeend', `
   <div class="modal open" id="oath"><div class="box">
     <h3>قسم وتعهّد</h3>
@@ -101,7 +100,7 @@ function oathModal() {
     </div>
     <div class="field" style="margin-top:16px">
       <label class="f">الاسم كما سيظهر في الشهادة</label>
-      <input class="i" id="oathName" value="${M.esc(nm)}" placeholder="اكتب اسمك الكامل">
+      <input class="i" id="oathName" value="${M.esc(M.name())}" placeholder="اكتب اسمك الكامل">
     </div>
     <label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-top:6px">
       <input type="checkbox" id="oathOk" style="margin-top:6px">
@@ -115,9 +114,9 @@ function oathModal() {
   const ok = document.getElementById('oathOk'), go = document.getElementById('oathGo');
   ok.onchange = () => go.disabled = !ok.checked;
   go.onclick = () => {
-    const nm2 = document.getElementById('oathName').value.trim();
-    if (!nm2) { document.getElementById('oathName').focus(); return; }
-    M.setName(nm2);
+    const nm = document.getElementById('oathName').value.trim();
+    if (!nm) { document.getElementById('oathName').focus(); return; }
+    M.setName(nm);
     const s = M.bookState(BOOK.id);
     s.oath = new Date().toISOString();
     s.finished = s.finished || new Date().toISOString();
@@ -132,10 +131,9 @@ function rateModal(cert) {
   document.body.insertAdjacentHTML('beforeend', `
   <div class="modal open" id="rate"><div class="box">
     <h3>قيّم الأثر الذي استفدت منه</h3>
-    <p class="muted small">تقييمك يظهر لغيرك من القراء.</p>
+    <p class="muted small">يظهر تقييمك لكل المشاركين تحت صفحة الكتاب.</p>
     <div class="field"><label class="f">تقييمك للكتاب</label>
-      <div class="stars" id="stars">${[1, 2, 3, 4, 5].map(i => `<button data-v="${i}">★</button>`).join('')}</div>
-    </div>
+      <div class="stars" id="stars">${[1, 2, 3, 4, 5].map(i => `<button data-v="${i}">${icon('star')}</button>`).join('')}</div></div>
     <div class="field"><label class="f">ماذا استفدت من هذا الكتاب؟</label>
       <textarea class="i" id="benefit" placeholder="اكتب أثر الكتاب فيك، أو فائدة وقفت عليها…"></textarea></div>
     <div class="actions">
@@ -149,10 +147,15 @@ function rateModal(cert) {
     rating = Number(b.dataset.v);
     stars.querySelectorAll('button').forEach(x => x.classList.toggle('on', Number(x.dataset.v) <= rating));
   });
-  document.getElementById('saveRate').onclick = () => {
-    const s = M.bookState(BOOK.id);
-    s.rating = rating; s.benefit = document.getElementById('benefit').value.trim();
-    M.save();
+  document.getElementById('saveRate').onclick = async () => {
+    const text = document.getElementById('benefit').value.trim();
+    const s = M.bookState(BOOK.id); s.rating = rating; s.benefit = text; M.save();
+    try {
+      await fetch('/api/reviews', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ book: BOOK.id, name: M.name(), rating, text })
+      });
+    } catch (e) {}
     location.href = 'cert.html?id=' + cert.id;
   };
 }

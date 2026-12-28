@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>شهادة إنجاز — مسارات</title>
-<link rel="icon" href="assets/img/logo.jpg">
+<title>شهادة إنجاز — مسارين</title>
+<meta name="theme-color" content="#003595">
+<link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
   .certwrap{max-width:860px;margin:30px auto 10px}
@@ -39,9 +40,9 @@ if (!cert) {
     : `لاستماعه إلى محاضرة`;
   const detail = cert.kind === 'book' ? `${M.fmt(cert.pages)} صفحة` : M.fmtDur(cert.minutes);
   document.getElementById('certBox').innerHTML = `
-    <div class="tiny" style="letter-spacing:3px;color:var(--gold-3)">منصة مسارات</div>
+    <div class="tiny" style="letter-spacing:3px;color:var(--gold-3)">منصة مسارين</div>
     <h2>شهادة إنجاز</h2>
-    <p class="muted small" style="margin:0">تشهد منصة «مسارات» بأن</p>
+    <p class="muted small" style="margin:0">تشهد منصة «مسارين» بأن</p>
     <div class="name">${M.esc(nm)}</div>
     <p class="what" style="margin:0">${what}</p>
     <div class="book">${M.esc(cert.title)}</div>
@@ -51,7 +52,7 @@ if (!cert) {
         <div class="tiny">التاريخ</div><div class="num">${M.fmtDate(cert.date)}</div>
         <div class="tiny" style="margin-top:8px">رقم التوثيق</div><div class="num tiny">${M.esc(cert.code)}</div>
       </div>
-      <div class="seal">مسارات<br>${detail}</div>
+      <div class="seal">مسارين<br>${detail}</div>
     </div>`;
   document.title = 'شهادة إنجاز — ' + cert.title;
 }
@@ -68,11 +69,11 @@ document.getElementById('png').onclick = async () => {
   x.strokeStyle = '#C09A55'; x.lineWidth = 3; x.strokeRect(56, 56, W - 112, H - 112);
   x.textAlign = 'center'; x.direction = 'rtl';
   x.fillStyle = '#8C6A2B'; x.font = '600 26px "IBM Plex Sans Arabic",sans-serif';
-  x.fillText('منصة مسارات', W / 2, 150);
+  x.fillText('منصة مسارين', W / 2, 150);
   x.fillStyle = '#0B2347'; x.font = '700 74px Amiri,serif';
   x.fillText('شهادة إنجاز', W / 2, 240);
   x.fillStyle = '#5E6B7B'; x.font = '400 28px "IBM Plex Sans Arabic",sans-serif';
-  x.fillText(cert.kind === 'book' ? 'تشهد منصة مسارات بأن' : 'تشهد منصة مسارات بأن', W / 2, 300);
+  x.fillText(cert.kind === 'book' ? 'تشهد منصة مسارين بأن' : 'تشهد منصة مسارين بأن', W / 2, 300);
   x.fillStyle = '#113160'; x.font = '700 66px Amiri,serif';
   x.fillText(nm, W / 2, 390);
   x.fillStyle = '#15212F'; x.font = '400 30px "IBM Plex Sans Arabic",sans-serif';
@@ -86,9 +87,9 @@ document.getElementById('png').onclick = async () => {
   x.textAlign = 'right'; x.fillStyle = '#5E6B7B'; x.font = '400 24px "IBM Plex Sans Arabic",sans-serif';
   x.fillText('التاريخ: ' + M.fmtDate(cert.date), W - 110, H - 150);
   x.fillText('رقم التوثيق: ' + cert.code, W - 110, H - 110);
-  x.textAlign = 'left'; x.fillText('masarat', 110, H - 110);
+  x.textAlign = 'left'; x.fillText('masarayn', 110, H - 110);
   const a = document.createElement('a');
-  a.download = 'masarat-certificate.png';
+  a.download = 'masarayn-certificate.png';
   a.href = c.toDataURL('image/png'); a.click();
 };
 </script>

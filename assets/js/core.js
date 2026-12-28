@@ -1,28 +1,33 @@
-/* مسارات — النواة المشتركة */
+/* مسارين — النواة المشتركة */
+const BRAND = 'مسارين';
+const BRAND_EN = 'Masarayn';
+
 const M = (() => {
-  const KEY = 'masarat.v1';
-  const DEF = { profile: { name: '' }, books: {}, listens: [], daily: {}, certs: [], seeded: false };
+  const KEY = 'masarayn.v2';
+  const OLD = 'masarat.v1';
+  const DEF = { profile: { name: '' }, books: {}, listens: [], daily: {}, certs: [] };
   let data = null;
 
   function load() {
     if (data) return data;
-    try { data = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); }
-    catch (e) { data = Object.assign({}, DEF); }
+    try {
+      let raw = localStorage.getItem(KEY);
+      if (!raw) raw = localStorage.getItem(OLD); // ترحيل بيانات النسخة السابقة
+      data = Object.assign({}, DEF, JSON.parse(raw || '{}'));
+    } catch (e) { data = Object.assign({}, DEF); }
     data.books = data.books || {}; data.listens = data.listens || [];
     data.daily = data.daily || {}; data.certs = data.certs || [];
     return data;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(load())); } catch (e) {} }
-  function reset() { data = Object.assign({}, DEF); save(); }
 
   const pad = n => String(n).padStart(2, '0');
   function dayKey(d = new Date()) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
   function parseDay(k) { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); }
-
-  function startOfWeek(d = new Date()) { // الأسبوع يبدأ السبت
+  function startOfWeek(d = new Date()) {
     const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-    const diff = (x.getDay() + 1) % 7; // السبت = 0
-    x.setDate(x.getDate() - diff); return x;
+    x.setDate(x.getDate() - ((x.getDay() + 1) % 7));
+    return x;
   }
   function sums() {
     const d = load().daily, now = new Date();
@@ -69,9 +74,9 @@ const M = (() => {
   function setName(v) { load().profile.name = v.trim(); save(); }
   function initials() { const n = name(); return n ? n.split(' ').slice(0, 2).map(w => w[0]).join('') : '؟'; }
 
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-  function fmt(n) { return new Intl.NumberFormat('en-US').format(n || 0); }
-  function fmtDate(iso) { const d = new Date(iso); return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`; }
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = n => new Intl.NumberFormat('en-US').format(n || 0);
+  const fmtDate = iso => { const d = new Date(iso); return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`; };
   function fmtDur(min) {
     min = Math.round(min || 0);
     const h = Math.floor(min / 60), m = min % 60;
@@ -79,54 +84,84 @@ const M = (() => {
     if (h) return `${fmt(h)} ساعة`;
     return `${m} دقيقة`;
   }
-  function arNum(n) { return fmt(n); }
-
-  return { load, save, reset, dayKey, startOfWeek, sums, bump, bookState, markPage, addCert, name, setName, initials, esc, fmt, fmtDate, fmtDur, code };
+  return { load, save, dayKey, startOfWeek, sums, bump, bookState, markPage, addCert, name, setName, initials, esc, fmt, fmtDate, fmtDur, code };
 })();
 
-/* الترويسة والتذييل */
+/* أيقونات SVG */
+const ICONS = {
+  book: '<path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v16H5.5A2.5 2.5 0 0 0 3 21.5zM21 5.5A2.5 2.5 0 0 0 18.5 3H13v16h5.5A2.5 2.5 0 0 1 21 21.5z"/>',
+  head: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13.5" width="4.5" height="7" rx="2"/><rect x="17" y="13.5" width="4.5" height="7" rx="2"/>',
+  cert: '<circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5 7 22l5-2.5L17 22l-1.5-8.5"/>',
+  check: '<path d="m4 12.5 5 5L20 6.5"/>',
+  star: '<path d="m12 3.6 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.8l5.9-.9z"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  pages: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>',
+  arrowR: '<path d="M14 6l6 6-6 6M20 12H4"/>',
+  arrowL: '<path d="M10 6l-6 6 6 6M4 12h16"/>',
+  print: '<path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 16h10v5H7z"/>',
+  download: '<path d="M12 3v12M7 11l5 5 5-5M4 21h16"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/>',
+  quote: '<path d="M9 7H5v5h4v5H5M19 7h-4v5h4v5h-4"/>',
+  spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>'
+};
+function icon(name, cls = 'ico') {
+  return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
+}
+function starRow(n, cls = 'stars-static') {
+  return `<span class="${cls}" aria-label="${n} من 5">${[1, 2, 3, 4, 5].map(i => `<svg class="ico ${i <= n ? 'on' : ''}" viewBox="0 0 24 24" fill="${i <= n ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m12 3.6 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.8l5.9-.9z"/></svg>`).join('')}</span>`;
+}
+
+/* الترويسة والتذييل وشريط التنقل السفلي */
 function paintChrome(active) {
   const nav = [
-    ['index.html', 'الرئيسية', 'home'],
-    ['books.html', 'المكتبة', 'books'],
-    ['listen.html', 'المسار السماعي', 'listen'],
-    ['achievements.html', 'إنجازاتي', 'ach']
+    ['index.html', 'الرئيسية', 'home', 'book'],
+    ['books.html', 'المكتبة', 'books', 'pages'],
+    ['listen.html', 'المسار السماعي', 'listen', 'head'],
+    ['achievements.html', 'إنجازاتي', 'ach', 'cert']
   ];
   const nm = M.name();
   const head = `
   <header class="topbar"><div class="wrap">
     <a class="brand" href="index.html">
-      <img src="assets/img/logo.jpg" alt="شعار مسارات">
-      <span><b>مسارات</b><span>مسار قرائي · مسار سماعي</span></span>
+      <span class="brandmark">${icon('book', 'ico')}</span>
+      <span class="brandtxt"><b>مسارين</b><span>مسار قرائي · مسار سماعي</span></span>
     </a>
     <nav class="nav">
       ${nav.map(([h, t, k]) => `<a href="${h}" class="${k === active ? 'active' : ''}">${t}</a>`).join('')}
       <button class="who" id="whoBtn" title="ملفي">
         <span class="avatar">${M.esc(M.initials())}</span>
-        <span>${nm ? M.esc(nm.split(' ')[0]) : 'سجّل اسمك'}</span>
+        <span class="whoname">${nm ? M.esc(nm.split(' ')[0]) : 'سجّل اسمك'}</span>
       </button>
     </nav>
   </div></header>`;
   const foot = `
   <footer class="site"><div class="wrap">
-    <div>
-      <h4>مسارات</h4>
-      <p class="small" style="max-width:36ch">منصة تُثبت مقروءاتك ومسموعاتك، وتحسب صفحاتك ودقائقك، وتصدر لك شهادة بعد كل كتاب ومحاضرة.</p>
+    <div class="fcol">
+      <div class="fbrand"><span class="brandmark sm">${icon('book', 'ico')}</span><b>مسارين</b></div>
+      <p class="small">منصة تُثبت مقروءاتك ومسموعاتك، وتحسب صفحاتك ودقائقك، وتصدر لك شهادة بعد كل كتاب ومحاضرة.</p>
     </div>
-    <div>
+    <div class="fcol">
       <h4>المسارات</h4>
       <a href="books.html">المكتبة القرائية</a>
       <a href="listen.html">المحاضرات السماعية</a>
       <a href="achievements.html">إنجازاتي وشهاداتي</a>
     </div>
-    <div>
-      <h4>تنبيه</h4>
-      <a href="#" onclick="openProfile();return false;">تعديل ملفي</a>
+    <div class="fcol">
+      <h4>ملفي</h4>
+      <a href="#" onclick="openProfile();return false;">تعديل الاسم</a>
       <a href="#" onclick="exportData();return false;">نسخة من بياناتي</a>
-      <span class="tiny" style="display:block;margin-top:8px">البيانات محفوظة على جهازك.</span>
+      <span class="tiny">البيانات محفوظة على جهازك.</span>
     </div>
-    <div class="copy">مسارات — جميع الحقوق محفوظة ${new Date().getFullYear()}</div>
-  </div></footer>`;
+    <div class="copy">مسارين — جميع الحقوق محفوظة ${new Date().getFullYear()}</div>
+  </div></footer>
+  <nav class="tabbar">
+    ${nav.map(([h, t, k, ic]) => `<a href="${h}" class="${k === active ? 'active' : ''}">${icon(ic, 'ico')}<span>${t.replace('المسار السماعي', 'السماعي')}</span></a>`).join('')}
+  </nav>`;
   document.body.insertAdjacentHTML('afterbegin', head);
   document.body.insertAdjacentHTML('beforeend', foot);
   document.getElementById('whoBtn').addEventListener('click', openProfile);
@@ -134,18 +169,17 @@ function paintChrome(active) {
 
 function openProfile() {
   const nm = M.name();
-  const html = `
+  document.body.insertAdjacentHTML('beforeend', `
   <div class="modal open" id="profModal"><div class="box">
-    <h3>ملفي في مسارات</h3>
-    <p class="muted small">الاسم الذي يظهر على شهاداتك.</p>
+    <h3>ملفي في مسارين</h3>
+    <p class="muted small">الاسم الذي يظهر على شهاداتك وتقييماتك.</p>
     <div class="field"><label class="f">الاسم الكامل</label>
       <input class="i" id="pfName" value="${M.esc(nm)}" placeholder="مثال: عبد الله محمد"></div>
     <div class="actions">
       <button class="btn" onclick="saveProfile()">حفظ</button>
       <button class="btn ghost" onclick="closeModal('profModal')">إغلاق</button>
     </div>
-  </div></div>`;
-  document.body.insertAdjacentHTML('beforeend', html);
+  </div></div>`);
   const inp = document.getElementById('pfName'); inp.focus();
   inp.addEventListener('keydown', e => { if (e.key === 'Enter') saveProfile(); });
 }
@@ -158,5 +192,5 @@ function closeModal(id) { const el = document.getElementById(id); if (el) el.rem
 function exportData() {
   const blob = new Blob([JSON.stringify(M.load(), null, 1)], { type: 'application/json' });
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = 'masarat-backup.json'; a.click();
+  a.href = URL.createObjectURL(blob); a.download = 'masarayn-backup.json'; a.click();
 }

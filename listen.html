@@ -3,19 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>المسار السماعي — مسارات</title>
+<title>المسار السماعي — مسارين</title>
 <meta name="description" content="الصق رابط محاضرة من يوتيوب أو بودكاست، فيُحسب عنوانها ومُلقيها ومدتها، وتُضاف دقائقها إلى رصيدك وتصدر لك شهادتها.">
-<link rel="icon" href="assets/img/logo.jpg">
+<meta name="theme-color" content="#003595">
+<link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 <script src="assets/js/core.js"></script>
 
-<section class="section tight" style="background:linear-gradient(180deg,#0B2347,#123366);color:#fff;padding:38px 0">
-  <div class="wrap">
-    <span class="kicker" style="color:#E4CD9C">المسار السماعي</span>
-    <h1 style="color:#fff;margin-bottom:6px">وثّق ما سمعت</h1>
-    <p style="color:#D6E1F0;max-width:62ch;margin:0">الصق رابط المحاضرة من يوتيوب أو البودكاست أو أي منصة صوتية، وسنستخرج العنوان والمُلقي والمدة، ثم تُحسب الدقائق في رصيدك وتصدر شهادتك.</p>
+<section class="bookhero" style="padding:40px 0 46px">
+  <div class="wrap" style="grid-template-columns:1fr">
+    <div>
+      <span class="kicker" style="color:#F0DFB8">المسار السماعي</span>
+      <h1>وثّق ما سمعت</h1>
+      <p style="color:#D3DDEE;max-width:62ch;margin:0">الصق رابط المحاضرة من يوتيوب أو البودكاست أو أي منصة صوتية، وسنستخرج العنوان والمُلقي والمدة، ثم تُحسب الدقائق في رصيدك وتصدر شهادتك.</p>
+    </div>
   </div>
 </section>
 
@@ -28,14 +32,13 @@
           <input class="i" id="url" dir="ltr" placeholder="https://www.youtube.com/watch?v=…">
         </div>
         <button class="btn block" id="fetchBtn">استخراج بيانات المحاضرة</button>
-        <p class="tiny muted" style="margin-top:10px">إن لم تُستخرج البيانات تلقائيًا، يمكنك إدخال العنوان والمدة يدويًا.</p>
         <div id="result" style="margin-top:16px"></div>
       </div>
       <div>
         <div class="card" style="margin-bottom:16px">
           <h3>محاضرات مقترحة</h3>
           <p class="small muted">قسم المحاضرات المقترحة قيد الإعداد من فريق المنصة، وستُضاف المواد المعتمدة هنا مع روابط مصادرها.</p>
-          <div class="empty small">لا توجد محاضرات مقترحة بعد</div>
+          <div class="empty">لا توجد محاضرات مقترحة بعد</div>
         </div>
         <div class="card">
           <h3>سجل السماع</h3>
@@ -53,7 +56,7 @@ let MEDIA = null;
 function log() {
   const items = M.load().listens;
   const el = document.getElementById('log');
-  if (!items.length) { el.innerHTML = '<div class="empty small">لم تسجّل محاضرة بعد.</div>'; return; }
+  if (!items.length) { el.innerHTML = '<div class="empty">لم تسجّل محاضرة بعد.</div>'; return; }
   el.innerHTML = `<table class="t"><thead><tr><th>المحاضرة</th><th>المُلقي</th><th>المدة</th><th></th></tr></thead><tbody>
     ${items.slice(0, 12).map(x => `<tr><td>${M.esc(x.title)}</td><td class="small muted">${M.esc(x.speaker || '—')}</td>
       <td class="num">${M.fmtDur(x.minutes)}</td><td><a class="small" href="${M.esc(x.url)}" target="_blank" rel="noopener">المصدر</a></td></tr>`).join('')}
@@ -63,7 +66,7 @@ function log() {
 document.getElementById('fetchBtn').onclick = async () => {
   const url = document.getElementById('url').value.trim();
   const box = document.getElementById('result');
-  if (!/^https?:\/\//i.test(url)) { box.innerHTML = '<div class="notice">ألصق رابطًا صحيحًا يبدأ بـ https://</div>'; return; }
+  if (!/^https?:\/\//i.test(url)) { box.innerHTML = '<div class="notice err">ألصق رابطًا صحيحًا يبدأ بـ https://</div>'; return; }
   box.innerHTML = '<div class="notice blue">جارٍ استخراج بيانات المحاضرة…</div>';
   let d = null;
   try {
@@ -71,38 +74,49 @@ document.getElementById('fetchBtn').onclick = async () => {
     if (r.ok) d = await r.json();
   } catch (e) {}
   if (d && d.ok) { MEDIA = d; box.innerHTML = card(d); }
-  else { box.innerHTML = manual(url); }
+  else { MEDIA = null; box.innerHTML = manual(); }
   bindSave(url);
 };
 
 function card(d) {
+  const hasDur = d.minutes && d.minutes > 0;
   return `<div class="notice blue">
-    <b>${M.esc(d.title)}</b><br>
-    <span class="small">${M.esc(d.author || 'مُلقي غير محدد')} · ${d.minutes ? M.fmtDur(d.minutes) : 'مدة غير متاحة'} · ${M.esc(d.provider || '')}</span>
-  </div>
-  <button class="btn gold block" style="margin-top:12px" id="saveBtn">أضف إلى إنجازي</button>`;
+      <b>${M.esc(d.title)}</b><br>
+      <span class="small">${M.esc(d.author || 'مُلقي غير محدد')} · ${hasDur ? M.fmtDur(d.minutes) : 'المدة غير متاحة'}</span>
+    </div>
+    ${hasDur ? '' : `<div class="field" style="margin-top:12px"><label class="f">أدخل مدة المحاضرة بالدقائق لتُحسب في رصيدك</label>
+      <input class="i num" id="mMin" inputmode="numeric" placeholder="60"></div>`}
+    <button class="btn gold block" style="margin-top:12px" id="saveBtn" ${hasDur ? '' : 'disabled'}>أضف إلى إنجازي</button>`;
 }
-function manual(url) {
+function manual() {
   return `<div class="notice">تعذّر الاستخراج التلقائي. أدخل البيانات يدويًا:</div>
     <div class="field"><label class="f">عنوان المحاضرة</label><input class="i" id="mTitle"></div>
     <div class="field"><label class="f">المُلقي</label><input class="i" id="mSpeaker"></div>
     <div class="field"><label class="f">المدة بالدقائق</label><input class="i num" id="mMin" inputmode="numeric" placeholder="60"></div>
-    <button class="btn gold block" id="saveBtn">أضف إلى إنجازي</button>`;
+    <button class="btn gold block" id="saveBtn" disabled>أضف إلى إنجازي</button>`;
 }
 function bindSave(url) {
   const btn = document.getElementById('saveBtn'); if (!btn) return;
+  const minInput = document.getElementById('mMin');
+  const titleInput = document.getElementById('mTitle');
+  const refresh = () => {
+    const okTitle = MEDIA ? true : !!(titleInput && titleInput.value.trim());
+    const okMin = Number(minInput && minInput.value) > 0;
+    btn.disabled = !(okTitle && okMin);
+  };
+  if (minInput) minInput.addEventListener('input', refresh);
+  if (titleInput) titleInput.addEventListener('input', refresh);
+  refresh();
   btn.onclick = () => {
-    let title, speaker, minutes;
-    if (MEDIA && MEDIA.ok) { title = MEDIA.title; speaker = MEDIA.author; minutes = MEDIA.minutes || 0; }
-    else {
-      title = document.getElementById('mTitle').value.trim();
-      speaker = document.getElementById('mSpeaker').value.trim();
-      minutes = Number(document.getElementById('mMin').value) || 0;
-      if (!title) { document.getElementById('mTitle').focus(); return; }
-    }
+    const minutes = Number(minInput && minInput.value) || 0;
+    if (!minutes) return;
+    let title, speaker;
+    if (MEDIA) { title = MEDIA.title; speaker = MEDIA.author; }
+    else { title = titleInput.value.trim(); speaker = document.getElementById('mSpeaker').value.trim(); }
+    if (!title) return;
     const item = { id: 'l' + Date.now().toString(36), url, title, speaker, minutes, addedAt: new Date().toISOString(), provider: (MEDIA && MEDIA.provider) || '' };
     const data = M.load(); data.listens.unshift(item); M.save();
-    if (minutes) M.bump('minutes', minutes);
+    M.bump('minutes', minutes);
     const cert = M.addCert({ kind: 'lecture', title, subtitle: speaker || '', minutes });
     MEDIA = null;
     rateModal(item, cert);
@@ -114,7 +128,7 @@ function rateModal(item, cert) {
   <div class="modal open" id="rate"><div class="box">
     <h3>ماذا استفدت من هذه المحاضرة؟</h3>
     <div class="field"><label class="f">تقييمك</label>
-      <div class="stars" id="stars">${[1, 2, 3, 4, 5].map(i => `<button data-v="${i}">★</button>`).join('')}</div></div>
+      <div class="stars" id="stars">${[1, 2, 3, 4, 5].map(i => `<button data-v="${i}">${icon('star')}</button>`).join('')}</div></div>
     <div class="field"><label class="f">الفائدة</label>
       <textarea class="i" id="benefit" placeholder="اكتب ما استفدته…"></textarea></div>
     <div class="actions">

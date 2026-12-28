@@ -1,0 +1,16 @@
+{
+  "name": "مسارين — مسار قرائي ومسار سماعي",
+  "short_name": "مسارين",
+  "description": "أثبت مقروءاتك ومسموعاتك، واحسب صفحاتك وساعاتك، واستلم شهادة بعد كل كتاب ومحاضرة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F7F2EC",
+  "theme_color": "#003595",
+  "icons": [
+    { "src": "/assets/img/mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/assets/img/icon.png", "sizes": "180x180", "type": "image/png", "purpose": "maskable" }
+  ]
+}
