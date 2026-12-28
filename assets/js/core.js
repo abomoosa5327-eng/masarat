@@ -72,7 +72,7 @@ const M = (() => {
   }
   function name() { return (load().profile.name || '').trim(); }
   function setName(v) { load().profile.name = v.trim(); save(); }
-  function initials() { const n = name(); return n ? n.split(' ').slice(0, 2).map(w => w[0]).join('') : '؟'; }
+  function initials() { const n = name(); return n ? n.trim()[0] : '؟'; }
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = n => new Intl.NumberFormat('en-US').format(n || 0);
