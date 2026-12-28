@@ -182,7 +182,7 @@ function bindSave(url) {
   if (titleInput) titleInput.addEventListener('input', refresh);
   refresh();
   btn.onclick = () => {
-    const minutes = Number(minInput && minInput.value) || 0;
+    const minutes = (MEDIA && MEDIA.minutes > 0) ? MEDIA.minutes : (Number(minInput && minInput.value) || 0);
     if (!minutes) return;
     let title, speaker;
     if (MEDIA) { title = MEDIA.title; speaker = MEDIA.author; }
