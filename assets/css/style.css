@@ -324,3 +324,11 @@ footer.site .copy{border-top:1px solid var(--line);margin-top:26px;padding-top:1
   .topbar,.tabbar,.pager,footer.site,.no-print{display:none !important}
   body{background:#fff;padding:0}
 }
+
+/* جدول الترتيب */
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:right;color:var(--slate);font-weight:700;font-size:13px;padding:10px 8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 8px;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.num{font-variant-numeric:tabular-nums;color:var(--blue-72)}
+@media (max-width:520px){.tbl{font-size:13.5px}.tbl th,.tbl td{padding:9px 5px}}

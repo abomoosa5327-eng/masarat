@@ -19,7 +19,7 @@ const M = (() => {
     data.daily = data.daily || {}; data.certs = data.certs || [];
     return data;
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(load())); } catch (e) {} }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(load())); } catch (e) {} try { if (typeof Auth !== 'undefined') Auth.push(); } catch (e) {} }
 
   const pad = n => String(n).padStart(2, '0');
   function dayKey(d = new Date()) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
@@ -154,9 +154,9 @@ function paintChrome(active) {
     </div>
     <div class="fcol">
       <h4>ملفي</h4>
-      <a href="#" onclick="openProfile();return false;">تعديل الاسم</a>
+      <a href="account.html">حسابي</a>
       <a href="#" onclick="exportData();return false;">نسخة من بياناتي</a>
-      <span class="tiny">البيانات محفوظة على جهازك.</span>
+      <span class="tiny">بياناتك محفوظة في حسابك.</span>
     </div>
     <div class="copy">مسارين — جميع الحقوق محفوظة ${new Date().getFullYear()}</div>
   </div></footer>
@@ -196,3 +196,57 @@ function exportData() {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = 'masarayn-backup.json'; a.click();
 }
+
+
+/* ——— الحسابات ——— */
+const Auth = (() => {
+  const TK = 'msn.token';
+  const get = () => { try { return localStorage.getItem(TK) || ''; } catch (e) { return ''; } };
+  const set = t => { try { localStorage.setItem(TK, t); } catch (e) {} };
+  const clear = () => { try { localStorage.removeItem(TK); } catch (e) {} };
+  async function api(path, opts) {
+    opts = opts || {};
+    const headers = Object.assign({}, opts.headers || {});
+    if (get()) headers['authorization'] = 'Bearer ' + get();
+    if (opts.body) headers['content-type'] = 'application/json';
+    const r = await fetch(path, Object.assign({}, opts, { headers }));
+    let data = {};
+    try { data = await r.json(); } catch (e) {}
+    data.status = r.status;
+    return data;
+  }
+  async function logout() {
+    try { await api('/api/auth/logout', { method: 'POST' }); } catch (e) {}
+    clear();
+    try { localStorage.removeItem('masarayn.v2'); } catch (e) {}
+    location.replace('account.html');
+  }
+  let t = null;
+  function push() {
+    clearTimeout(t);
+    t = setTimeout(async () => {
+      if (!get()) return;
+      try { await api('/api/state', { method: 'PUT', body: JSON.stringify({ state: M.load() }) }); } catch (e) {}
+    }, 1000);
+  }
+  return { get, set, clear, api, logout, push };
+})();
+
+function openProfile() { location.href = 'account.html'; }
+
+(async () => {
+  const page = (location.pathname.split('/').pop() || 'index.html');
+  if (page === 'account.html') return;
+  if (!Auth.get()) { location.replace('account.html'); return; }
+  const r = await Auth.api('/api/state');
+  if (r.status === 401) { Auth.clear(); location.replace('account.html'); return; }
+  if (r.ok && r.state) {
+    const fresh = JSON.stringify(r.state);
+    let cached = '';
+    try { cached = localStorage.getItem('masarayn.v2') || ''; } catch (e) {}
+    if (fresh !== cached) {
+      try { localStorage.setItem('masarayn.v2', fresh); } catch (e) {}
+      if (cached && !sessionStorage.getItem('msn.synced')) { sessionStorage.setItem('msn.synced', '1'); location.reload(); }
+    }
+  }
+})();

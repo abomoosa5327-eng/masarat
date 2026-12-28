@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الحساب — مسارين</title>
+<meta name="description" content="أنشئ حسابك في مسارين ليُحفظ تقدمك وشهاداتك في حسابك.">
+<meta property="og:image" content="https://masareen-2.pages.dev/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C4D97">
+<link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.tabs{display:flex;gap:8px;background:var(--blue-5);padding:6px;border-radius:14px;margin-bottom:22px}
+.tabs button{flex:1;border:0;background:transparent;font:inherit;font-weight:700;color:var(--blue-72);padding:12px;border-radius:10px;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--blue-82);box-shadow:0 4px 12px rgba(3,42,98,.08)}
+.msg{margin-top:14px;font-size:14px;padding:12px 14px;border-radius:10px;display:none}
+.msg.err{display:block;background:#FDF0F0;color:#A32222;border:1px solid #F3D2D2}
+.msg.ok{display:block;background:#EDF7EE;color:#1F6B2E;border:1px solid #CFE7D3}
+.hint{font-size:12.5px;color:var(--slate);margin-top:6px}
+.pill{display:inline-block;background:var(--blue-5);color:var(--blue-72);border-radius:999px;padding:4px 12px;font-size:13px}
+</style>
+</head>
+<body>
+<script src="assets/js/core.js"></script>
+
+<section class="hero" style="padding:44px 0 34px">
+  <div class="wrap" style="grid-template-columns:1fr;max-width:600px">
+    <div>
+      <span class="kicker">الحساب</span>
+      <h1 style="font-size:clamp(28px,5vw,40px);margin-bottom:10px">حسابك في مسارين</h1>
+      <p class="lead" style="margin:0">يُحفظ تقدمك وشهاداتك وإنجازاتك في حسابك، فتجدها في أي متصفح تدخل منه.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap" style="max-width:600px">
+
+    <div class="card" id="authCard">
+      <div class="tabs">
+        <button id="tabReg" class="on" type="button">إنشاء حساب</button>
+        <button id="tabLog" type="button">تسجيل الدخول</button>
+      </div>
+
+      <form id="formReg" autocomplete="on">
+        <div class="field"><label class="f" for="rName">الاسم الكامل</label>
+          <input class="i" id="rName" name="name" type="text" maxlength="60" placeholder="مثال: عبد الله محمد" autocomplete="name">
+          <div class="hint">هذا الاسم هو الذي يُطبع على شهاداتك.</div></div>
+        <div class="field"><label class="f" for="rUser">اسم المستخدم</label>
+          <input class="i" id="rUser" name="username" type="text" maxlength="24" dir="ltr" placeholder="abdullah_99" autocomplete="username">
+          <div class="hint">حروف إنجليزية أو أرقام أو شرطة سفلية، ستة أحرف على الأقل، ولا يتكرر بين المشاركين.</div></div>
+        <div class="field"><label class="f" for="rPass">كلمة السر</label>
+          <input class="i" id="rPass" name="password" type="password" maxlength="100" dir="ltr" placeholder="٨ أحرف على الأقل" autocomplete="new-password">
+          <div class="hint">ثمانية أحرف على الأقل.</div></div>
+        <button class="btn" id="btnReg" type="submit" style="width:100%;margin-top:8px">إنشاء الحساب</button>
+        <div class="msg" id="msgReg"></div>
+      </form>
+
+      <form id="formLog" autocomplete="on" style="display:none">
+        <div class="field"><label class="f" for="lUser">اسم المستخدم</label>
+          <input class="i" id="lUser" name="username" type="text" maxlength="24" dir="ltr" placeholder="abdullah_99" autocomplete="username"></div>
+        <div class="field"><label class="f" for="lPass">كلمة السر</label>
+          <input class="i" id="lPass" name="password" type="password" maxlength="100" dir="ltr" autocomplete="current-password"></div>
+        <button class="btn" id="btnLog" type="submit" style="width:100%;margin-top:8px">تسجيل الدخول</button>
+        <div class="msg" id="msgLog"></div>
+      </form>
+    </div>
+
+    <div class="card" id="accCard" style="display:none">
+      <div class="sec-head" style="margin-bottom:14px"><div><h2 style="font-size:22px">حسابي</h2>
+        <p style="margin:0">مسجّل الدخول باسم <b id="accName">—</b> · <span class="pill" id="accUser" dir="ltr">—</span></p></div></div>
+      <div class="stats" id="accStats" style="margin:16px 0"></div>
+      <div class="actions" style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn" href="achievements.html">إنجازاتي وشهاداتي</a>
+        <a class="btn ghost" href="index.html">الرئيسية</a>
+        <button class="btn line" id="btnOut" type="button">تسجيل الخروج</button>
+      </div>
+    </div>
+
+    <p class="tiny" style="text-align:center;margin-top:18px;color:var(--slate)">كلمة السر محفوظة مشفّرة، ولا تُعرض لأحد.</p>
+  </div>
+</section>
+
+<script>
+function showMsg(el, text, kind) { el.textContent = text; el.className = 'msg ' + (kind || 'err'); }
+function busy(btn, on, label) { btn.disabled = on; if (label) btn.textContent = label; }
+
+const tabReg = document.getElementById('tabReg'), tabLog = document.getElementById('tabLog');
+const formReg = document.getElementById('formReg'), formLog = document.getElementById('formLog');
+tabReg.onclick = () => { tabReg.classList.add('on'); tabLog.classList.remove('on'); formReg.style.display = ''; formLog.style.display = 'none'; };
+tabLog.onclick = () => { tabLog.classList.add('on'); tabReg.classList.remove('on'); formLog.style.display = ''; formReg.style.display = 'none'; };
+
+function afterAuth(r) {
+  Auth.set(r.token);
+  try { localStorage.setItem('masarayn.v2', JSON.stringify(r.state)); } catch (e) {}
+  location.replace('index.html');
+}
+
+document.getElementById('formReg').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = document.getElementById('msgReg'), btn = document.getElementById('btnReg');
+  const name = document.getElementById('rName').value.trim();
+  const username = document.getElementById('rUser').value.trim().toLowerCase();
+  const password = document.getElementById('rPass').value;
+
+  if (name.length < 2) return showMsg(msg, 'اكتب اسمك كما تريده أن يظهر في الشهادة.');
+  if (!/^[a-z0-9_]{6,24}$/.test(username)) return showMsg(msg, 'اسم المستخدم بالحروف الإنجليزية أو الأرقام فقط، وستة أحرف على الأقل.');
+  if (password.length < 8) return showMsg(msg, 'كلمة السر ثمانية أحرف على الأقل.');
+
+  busy(btn, true, 'جارٍ الإنشاء…');
+  const r = await Auth.api('/api/auth/register', { method: 'POST', body: JSON.stringify({ name, username, password }) });
+  busy(btn, false, 'إنشاء الحساب');
+  if (r.ok) return afterAuth(r);
+  showMsg(msg, r.message || 'تعذّر إنشاء الحساب، حاول مرة أخرى.');
+});
+
+document.getElementById('formLog').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = document.getElementById('msgLog'), btn = document.getElementById('btnLog');
+  const username = document.getElementById('lUser').value.trim().toLowerCase();
+  const password = document.getElementById('lPass').value;
+  if (!username || !password) return showMsg(msg, 'اكتب اسم المستخدم وكلمة السر.');
+  busy(btn, true, 'جارٍ الدخول…');
+  const r = await Auth.api('/api/auth/login', { method: 'POST', body: JSON.stringify({ username, password }) });
+  busy(btn, false, 'تسجيل الدخول');
+  if (r.ok) return afterAuth(r);
+  showMsg(msg, r.message || 'اسم المستخدم أو كلمة السر غير صحيحة.');
+});
+
+(async () => {
+  if (!Auth.get()) return;
+  const r = await Auth.api('/api/me');
+  if (!r.ok) { Auth.clear(); return; }
+  document.getElementById('authCard').style.display = 'none';
+  document.getElementById('accCard').style.display = '';
+  document.getElementById('accName').textContent = r.user.name;
+  document.getElementById('accUser').textContent = r.user.username;
+  try { localStorage.setItem('masarayn.v2', JSON.stringify(r.state)); } catch (e) {}
+  const s = M.sums();
+  document.getElementById('accStats').innerHTML = [
+    ['اليوم', s.today], ['هذا الأسبوع', s.week], ['هذا الشهر', s.month], ['هذه السنة', s.year]
+  ].map(function (pair) {
+    return '<div class="stat"><div class="k">' + pair[0] + '</div><div class="v num">' + M.fmt(pair[1].pages) + '</div><div class="s">صفحة · ' + M.fmtDur(pair[1].minutes) + '</div></div>';
+  }).join('');
+})();
+
+document.getElementById('btnOut').onclick = () => Auth.logout();
+</script>
+</body>
+</html>
