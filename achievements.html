@@ -49,7 +49,7 @@
         <div class="sec-head"><div><h2>لوحة المشاركين</h2></div></div>
         <div class="card">
           <table class="t" id="board"></table>
-          <p class="tiny muted" style="margin:12px 0 0">تظهر هنا حصيلة المشاركين على هذا الجهاز. ترتيب المشاركين على مستوى المنصة يُفتح مع نظام الحسابات في المرحلة القادمة.</p>
+          <p class="tiny muted" style="margin:12px 0 0">ترتيب المشاركين على مستوى المنصة بحسب الصفحات المقروءة، ثم دقائق السماع.</p>
         </div>
       </div>
     </div>
@@ -95,10 +95,18 @@ paintChrome('ach');
   }).join('')}</div>` : '<div class="empty">لا كتاب قيد القراءة حاليًا.</div>';
 
   const done = data.books.filter(b => { const st = d.books[b.id]; return st && st.read.length >= b.pages; }).length;
-  document.getElementById('board').innerHTML = `
-    <thead><tr><th>المشارك</th><th>صفحات الأسبوع</th><th>سماع الأسبوع</th><th>كتب مكتملة</th></tr></thead>
-    <tbody><tr><td>${M.esc(nm)}</td><td class="num">${M.fmt(s.week.pages)}</td>
-      <td class="num">${M.fmtDur(s.week.minutes)}</td><td class="num">${M.fmt(done)}</td></tr></tbody>`;
+  const box = document.getElementById('board');
+  Auth.api('/api/leaderboard').then(function (r) {
+    if (!r.ok) { box.innerHTML = '<tbody><tr><td>تعذّر تحميل الترتيب.</td></tr></tbody>'; return; }
+    const rows = (r.items || []).slice(0, 20);
+    if (!rows.length) { box.innerHTML = '<tbody><tr><td>لا مشاركين بعد.</td></tr></tbody>'; return; }
+    box.innerHTML = '<thead><tr><th>الترتيب</th><th>المشارك</th><th>الصفحات</th><th>الدقائق</th><th>الشهادات</th></tr></thead><tbody>' +
+      rows.map(function (x) {
+        const me = r.user === x.username ? ' style="font-weight:700;color:var(--blue-82)"' : '';
+        return '<tr' + me + '><td class="num">' + x.rank + '</td><td>' + M.esc(x.name) + '</td><td class="num">' + M.fmt(x.pages) +
+          '</td><td class="num">' + M.fmt(x.minutes) + '</td><td class="num">' + M.fmt(x.certs_count) + '</td></tr>';
+      }).join('') + '</tbody>';
+  });
 })();
 </script>
 </body>
