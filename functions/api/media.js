@@ -46,6 +46,26 @@ async function fromYouTube(url) {
     if (a) author = decode(a[1]);
     if (len) minutes = Math.max(1, Math.round(Number(len[1]) / 60));
   } catch (e) {}
+  if (!minutes) {
+    try {
+      const k = html.match(/"INNERTUBE_API_KEY":"([^"]+)"/);
+      const v = html.match(/"INNERTUBE_CLIENT_VERSION":"([^"]+)"/);
+      if (k && v) {
+        const pr = await fetch('https://www.youtube.com/youtubei/v1/player?prettyPrint=false&key=' + k[1], {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'user-agent': UA, 'accept-language': 'ar,en;q=0.8' },
+          body: JSON.stringify({ videoId: id, context: { client: { clientName: 'WEB', clientVersion: v[1], hl: 'ar' } } })
+        });
+        if (pr.ok) {
+          const pj = await pr.json();
+          const d = (pj && pj.videoDetails) || {};
+          if (d.lengthSeconds) minutes = Math.max(1, Math.round(Number(d.lengthSeconds) / 60));
+          if (!title && d.title) title = d.title;
+          if (!author && d.author) author = d.author;
+        }
+      }
+    } catch (e) {}
+  }
   if (!title || !minutes) {
     try {
       const r2 = await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id));
