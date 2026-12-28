@@ -235,8 +235,8 @@ const Auth = (() => {
 function openProfile() { location.href = 'account.html'; }
 
 (async () => {
-  const page = (location.pathname.split('/').pop() || 'index.html');
-  if (page === 'account.html') return;
+  const path = location.pathname.replace(/\/+$/, '');
+  if (/\/account(\.html)?$/.test(path)) return;
   if (!Auth.get()) { location.replace('account.html'); return; }
   const r = await Auth.api('/api/state');
   if (r.status === 401) { Auth.clear(); location.replace('account.html'); return; }
