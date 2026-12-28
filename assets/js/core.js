@@ -128,7 +128,7 @@ function paintChrome(active) {
   const head = `
   <header class="topbar"><div class="wrap">
     <a class="brand" href="index.html">
-      <span class="brandmark">${icon('book', 'ico')}</span>
+      <img class="brandmark-img" src="assets/img/icon-192.png" alt="مسارين">
       <span class="brandtxt"><b>مسارين</b><span>مسار قرائي · مسار سماعي</span></span>
     </a>
     <nav class="nav">
@@ -143,7 +143,7 @@ function paintChrome(active) {
   const foot = `
   <footer class="site"><div class="wrap">
     <div class="fcol">
-      <div class="fbrand"><span class="brandmark sm">${icon('book', 'ico')}</span><b>مسارين</b></div>
+      <div class="fbrand"><img class="brandmark-img sm" src="assets/img/icon-192.png" alt="مسارين"><b>مسارين</b></div>
       <p class="small">منصة تُثبت مقروءاتك ومسموعاتك، وتحسب صفحاتك ودقائقك، وتصدر لك شهادة بعد كل كتاب ومحاضرة.</p>
     </div>
     <div class="fcol">

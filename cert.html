@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>شهادة إنجاز — مسارين</title>
 <meta name="theme-color" content="#003595">
-<link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
   .certwrap{max-width:860px;margin:30px auto 10px}
@@ -40,7 +41,7 @@ if (!cert) {
     : `لاستماعه إلى محاضرة`;
   const detail = cert.kind === 'book' ? `${M.fmt(cert.pages)} صفحة` : M.fmtDur(cert.minutes);
   document.getElementById('certBox').innerHTML = `
-    <div class="tiny" style="letter-spacing:3px;color:var(--gold-3)">منصة مسارين</div>
+    <img class="cert-logo" src="assets/img/icon-192.png" alt="مسارين"><div class="c-kicker">منصة مسارين</div>
     <h2>شهادة إنجاز</h2>
     <p class="muted small" style="margin:0">تشهد منصة «مسارين» بأن</p>
     <div class="name">${M.esc(nm)}</div>
