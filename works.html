@@ -49,10 +49,11 @@ function render() {
         <span class="pill lilac">${M.fmt((a.books || []).length)} كتابًا</span>
       </div>
       <div style="margin-top:14px">
-        ${(a.books || []).map(b => `<div class="vol" style="background:#fff">
+        ${(a.books || []).map(b => `<a class="vol" href="book.html?id=${encodeURIComponent(b.id)}" style="background:#fff">
           <span class="n">${icon('book')}</span>
-          <span class="tt"><b>${M.esc(b.title)}</b>${b.note ? `<span>${M.esc(b.note)}</span>` : ''}</span>
-        </div>`).join('')}
+          <span class="tt"><b>${M.esc(b.title)}</b>${b.pages ? `<span>${M.fmt(b.pages)} صفحة</span>` : (b.note ? `<span>${M.esc(b.note)}</span>` : '')}</span>
+          <span class="btn sm ghost" style="margin-inline-start:auto">اقرأ</span>
+        </a>`).join('')}
       </div>
     </div>`).join('') : '<div class="empty">لا نتائج مطابقة.</div>';
 }

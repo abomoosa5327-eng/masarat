@@ -680,6 +680,686 @@
    "ext": "webp",
    "bundle": 8,
    "cover": "books/dawawin-12/cover.webp"
+  },
+  {
+   "id": "wk-3802",
+   "title": "الطريق إلى القرآن",
+   "author": "إبراهيم السكران",
+   "section": "works",
+   "pages": 128,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3802/cover.webp"
+  },
+  {
+   "id": "wk-3804",
+   "title": "رقائق القرآن",
+   "author": "إبراهيم السكران",
+   "section": "works",
+   "pages": 176,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3804/cover.webp"
+  },
+  {
+   "id": "wk-3806",
+   "title": "مسلكيات",
+   "author": "إبراهيم السكران",
+   "section": "works",
+   "pages": 188,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3806/cover.webp"
+  },
+  {
+   "id": "wk-3814",
+   "title": "الماجريات",
+   "author": "إبراهيم السكران",
+   "section": "works",
+   "pages": 343,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3814/cover.webp"
+  },
+  {
+   "id": "wk-3816",
+   "title": "سلطة الثقافة الغالبة",
+   "author": "إبراهيم السكران",
+   "section": "works",
+   "pages": 250,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3816/cover.webp"
+  },
+  {
+   "id": "wk-3818",
+   "title": "مآلات الخطاب المدني",
+   "author": "إبراهيم السكران",
+   "section": "works",
+   "pages": 359,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3818/cover.webp"
+  },
+  {
+   "id": "wk-3820",
+   "title": "التأويل الحداثي للتراث (التقنيات والاستمدادات)",
+   "author": "إبراهيم السكران",
+   "section": "works",
+   "pages": 448,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3820/cover.webp"
+  },
+  {
+   "id": "wk-3822",
+   "title": "الأسهم المختلطة (حكم تداول أسهم الشركات المتعاملة ببعض المعاملات غير المشروعة)",
+   "author": "إبراهيم السكران",
+   "section": "works",
+   "pages": 85,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3822/cover.webp"
+  },
+  {
+   "id": "wk-3824",
+   "title": "الأسهم المختلطة (حكم تداول أسهم الشركات المتعاملة ببعض المعاملات غير المشروعة)",
+   "author": "إبراهيم السكران",
+   "section": "works",
+   "pages": 202,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3824/cover.webp"
+  },
+  {
+   "id": "wk-3826",
+   "title": "رحلة الحروف (مجموع تغريدات الشيخ إبراهيم السكران)",
+   "author": "إبراهيم السكران",
+   "section": "works",
+   "pages": 419,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3826/cover.webp"
+  },
+  {
+   "id": "wk-3830",
+   "title": "سابغات (كيف نتعامل مع الشبهات الفكرية المعاصرة)",
+   "author": "أحمد السيد",
+   "section": "works",
+   "pages": 176,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3830/cover.webp"
+  },
+  {
+   "id": "wk-3832",
+   "title": "سابغات (كيف نتعامل مع الشبهات الفكرية المعاصرة)",
+   "author": "أحمد السيد",
+   "section": "works",
+   "pages": 98,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3832/cover.webp"
+  },
+  {
+   "id": "wk-3834",
+   "title": "تثبيت حجية السنة ونقض أصول المنكرين",
+   "author": "أحمد السيد",
+   "section": "works",
+   "pages": 132,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3834/cover.webp"
+  },
+  {
+   "id": "wk-3836",
+   "title": "أصول الخطأ في الشبهات المثارة ضد الإسلان وثوابته",
+   "author": "أحمد السيد",
+   "section": "works",
+   "pages": 55,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3836/cover.webp"
+  },
+  {
+   "id": "wk-3838",
+   "title": "كامل الصورة (لتعزيز اليقين وتثبيت الثوابت)",
+   "author": "أحمد السيد",
+   "section": "works",
+   "pages": 168,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3838/cover.webp"
+  },
+  {
+   "id": "wk-3840",
+   "title": "كامل الصورة (لتعزيز اليقين وتثبيت الثوابت)",
+   "author": "أحمد السيد",
+   "section": "works",
+   "pages": 129,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3840/cover.webp"
+  },
+  {
+   "id": "wk-3842",
+   "title": "التفكير الناقد للجيل الصاعد",
+   "author": "أحمد السيد",
+   "section": "works",
+   "pages": 57,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3842/cover.webp"
+  },
+  {
+   "id": "wk-3844",
+   "title": "كتب أخرى [هنا](https://t.me/a3malkamila/10408)",
+   "author": "أحمد السيد",
+   "section": "works",
+   "pages": 143,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3844/cover.webp"
+  },
+  {
+   "id": "wk-3848",
+   "title": "ينبوع الغواية الفكرية (غلبة المزاج الليبرالي.. وأثره في تشكيل الفكر والتصورات)",
+   "author": "عبدالله العجيري",
+   "section": "works",
+   "pages": 621,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3848/cover.webp"
+  },
+  {
+   "id": "wk-3850",
+   "title": "ميليشيا الإلحاد (مدخل لفهم الإلحاد الجديد",
+   "author": "عبدالله العجيري",
+   "section": "works",
+   "pages": 241,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3850/cover.webp"
+  },
+  {
+   "id": "wk-3852",
+   "title": "شموع النهار (إطلالة على الجدل الديني الإلحادي المعاصر في مسألة الوجود الإلهي)",
+   "author": "عبدالله العجيري",
+   "section": "works",
+   "pages": 289,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3852/cover.webp"
+  },
+  {
+   "id": "wk-3854",
+   "title": "زخرف القول (معالجة لأبرز المقولات المؤسسة للانحراف الفكري المعاصر) - عبد الله العجيري | [فهد العجلان](https://t.me/a3malkamila/3917)",
+   "author": "عبدالله العجيري",
+   "section": "works",
+   "pages": 345,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3854/cover.webp"
+  },
+  {
+   "id": "wk-3856",
+   "title": "المنشقون (تنقيب عن مفهوم الخوارج بين النص والتاريخ)",
+   "author": "عبدالله العجيري",
+   "section": "works",
+   "pages": 237,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3856/cover.webp"
+  },
+  {
+   "id": "wk-3858",
+   "title": "معالم ومنارات في تنزيل نصوص الفتن والملاحم وأشراط الساعة على الوقائع والحوادث",
+   "author": "عبدالله العجيري",
+   "section": "works",
+   "pages": 223,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3858/cover.webp"
+  },
+  {
+   "id": "wk-3860",
+   "title": "خرافة السر (قراءة تحليلية لكتاب (السر) و(قانون الجذب)",
+   "author": "عبدالله العجيري",
+   "section": "works",
+   "pages": 249,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3860/cover.webp"
+  },
+  {
+   "id": "wk-3862",
+   "title": "خرافة السر (قراءة تحليلية لكتاب (السر) و(قانون الجذب)",
+   "author": "عبدالله العجيري",
+   "section": "works",
+   "pages": 87,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3862/cover.webp"
+  },
+  {
+   "id": "wk-3866",
+   "title": "من عبث الرواية (نظرات من واقع الرواية السعودية)",
+   "author": "عبدالله العجيري",
+   "section": "works",
+   "pages": 184,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3866/cover.webp"
+  },
+  {
+   "id": "wk-3870",
+   "title": "هيروشيما (حكايا ستة ناجين من كارثة القنبلة الذرية) - جون هيرسي، ترجمة: عبدالله العجيري",
+   "author": "عبدالله العجيري",
+   "section": "works",
+   "pages": 290,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3870/cover.webp"
+  },
+  {
+   "id": "wk-3874",
+   "title": "ظاهرة نقد الدين في الفكر الغربي الحديث",
+   "author": "سلطان العميري",
+   "section": "works",
+   "pages": 633,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3874/cover.webp"
+  },
+  {
+   "id": "wk-3875",
+   "title": "ظاهرة نقد الدين في الفكر الغربي الحديث",
+   "author": "سلطان العميري",
+   "section": "works",
+   "pages": 721,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3875/cover.webp"
+  },
+  {
+   "id": "wk-3877",
+   "title": "فضاءات الحرية (بحث في مفهوم الحرية في الإسلام وفلسفتها وأبعادها وحدودها)",
+   "author": "سلطان العميري",
+   "section": "works",
+   "pages": 611,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3877/cover.webp"
+  },
+  {
+   "id": "wk-3879",
+   "title": "إشكالة الإعذار بالجهل في البحث العقدي (الاتجاهات، البنية الاستدلالية، الأصول المنهجية)\n- الطبعة الرابعة -",
+   "author": "سلطان العميري",
+   "section": "works",
+   "pages": 352,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3879/cover.webp"
+  },
+  {
+   "id": "wk-3881",
+   "title": "التفسير السياسي للقضايا العقدية في الفكر العربي",
+   "author": "سلطان العميري",
+   "section": "works",
+   "pages": 235,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3881/cover.webp"
+  },
+  {
+   "id": "wk-3883",
+   "title": "التفسير السياسي للقضايا العقدية في الفكر العربي",
+   "author": "سلطان العميري",
+   "section": "works",
+   "pages": 314,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3883/cover.webp"
+  },
+  {
+   "id": "wk-3885",
+   "title": "إضاءات في التحرير العقدي",
+   "author": "سلطان العميري",
+   "section": "works",
+   "pages": 290,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3885/cover.webp"
+  },
+  {
+   "id": "wk-3887",
+   "title": "الحد الأرسطي: أصوله ولوازمه وآثاره على العقيدة الإسلامية",
+   "author": "سلطان العميري",
+   "section": "works",
+   "pages": 577,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3887/cover.webp"
+  },
+  {
+   "id": "wk-3889",
+   "title": "صناعة التفكير العقدي - تحرير -\n\nكتاب [العقود الذهبية هنا](https://t.me/a3malkamila/9876)",
+   "author": "سلطان العميري",
+   "section": "works",
+   "pages": 521,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3889/cover.webp"
+  },
+  {
+   "id": "wk-3893",
+   "title": "براهين وجود الله (في النفس والعقل والعلم)",
+   "author": "سامي عامري",
+   "section": "works",
+   "pages": 752,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3893/cover.webp"
+  },
+  {
+   "id": "wk-3895",
+   "title": "براهين النبوة (والرد على اعتراضات المستشرقين والمنصرين)",
+   "author": "سامي عامري",
+   "section": "works",
+   "pages": 654,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3895/cover.webp"
+  },
+  {
+   "id": "wk-3897",
+   "title": "فمن خلق الله؟ (الرد على الشبهة الإلحادية: \"إذا كان لكل مخلوق خالق، فمن إذن خلق الله؟!\" في ضوء التحقيق الفلسفي والنقد الكوسمولوجي)",
+   "author": "سامي عامري",
+   "section": "works",
+   "pages": 263,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3897/cover.webp"
+  },
+  {
+   "id": "wk-3899",
+   "title": "مشكلة الشر ووجود الله (الرد على ابرز شبهات الملاحدة)",
+   "author": "سامي عامري",
+   "section": "works",
+   "pages": 232,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3899/cover.webp"
+  },
+  {
+   "id": "wk-3901",
+   "title": "لماذا يطلب الله من البشر عبادته؟ (الرد على شبهة غياب الحكمة عن أمر الله البشر أن يعبدوه)",
+   "author": "سامي عامري",
+   "section": "works",
+   "pages": 73,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3901/cover.webp"
+  },
+  {
+   "id": "wk-3905",
+   "title": "استعادة النصل الأصلي للإنجيل (في ضوء قواعد النقد الأدنى.. إشكالية التاربخ والمنهج)",
+   "author": "سامي عامري",
+   "section": "works",
+   "pages": 361,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3905/cover.webp"
+  },
+  {
+   "id": "wk-3907",
+   "title": "العالمانية طاعون العصر (كشف المصطلح وفضح الدلالة)",
+   "author": "سامي عامري",
+   "section": "works",
+   "pages": 337,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3907/cover.webp"
+  },
+  {
+   "id": "wk-3909",
+   "title": "الحجاب.. شريعة الله في الإسلام واليهودية والنصرانية",
+   "author": "سامي عامري",
+   "section": "works",
+   "pages": 143,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3909/cover.webp"
+  },
+  {
+   "id": "wk-3911",
+   "title": "المرأة بين إشراقات الإسلام وافتراءات المنصرين",
+   "author": "سامي عامري",
+   "section": "works",
+   "pages": 854,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3911/cover.webp"
+  },
+  {
+   "id": "wk-3913",
+   "title": "جهالات وأضاليل.. نقض افتراءات عبدالمجيد الشرفي على السنة النبوية",
+   "author": "سامي عامري",
+   "section": "works",
+   "pages": 153,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3913/cover.webp"
+  },
+  {
+   "id": "wk-3915",
+   "title": "سقوط النصرانية (نقض أهم عقيدة عند النصارى: قيامة المسيح المصلوب من الموت)",
+   "author": "سامي عامري",
+   "section": "works",
+   "pages": 90,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3915/cover.webp"
+  },
+  {
+   "id": "wk-3919",
+   "title": "التسليم للنص الشرعي والمعارضات الفكرية المعاصرة",
+   "author": "فهد العجلان",
+   "section": "works",
+   "pages": 281,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3919/cover.webp"
+  },
+  {
+   "id": "wk-3921",
+   "title": "معركة النص (مع التحريف المعاصر للأحكام والمفاهيم الشرعية)",
+   "author": "فهد العجلان",
+   "section": "works",
+   "pages": 294,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3921/cover.webp"
+  },
+  {
+   "id": "wk-3923",
+   "title": "التأول في إباحة الدماء (المفهوم، والحدود، والضمانات الشرعية)",
+   "author": "فهد العجلان",
+   "section": "works",
+   "pages": 143,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3923/cover.webp"
+  },
+  {
+   "id": "wk-3925",
+   "title": "التحريم والتجريم (في بيان العلاقة بين التحريم الشرعي والتجريم القانوني)",
+   "author": "فهد العجلان",
+   "section": "works",
+   "pages": 210,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3925/cover.webp"
+  },
+  {
+   "id": "wk-3927",
+   "title": "الانتخابات وأحكامها في الفقه الإسلامي \n - ط. كنوز إشبيليا -",
+   "author": "فهد العجلان",
+   "section": "works",
+   "pages": 516,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3927/cover.webp"
+  },
+  {
+   "id": "wk-3929",
+   "title": "سؤالات تحكيم الشريعة - فهد العجلان |مشاري الشثري",
+   "author": "فهد العجلان",
+   "section": "works",
+   "pages": 140,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3929/cover.webp"
+  },
+  {
+   "id": "wk-3931",
+   "title": "زخرف القول (معالجة لأبرز المقولات الموسسة للانحراف الفكري المعاصر) - عبد الله العجيري | فهد العجلان",
+   "author": "فهد العجلان",
+   "section": "works",
+   "pages": 345,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3931/cover.webp"
+  },
+  {
+   "id": "wk-3935",
+   "title": "التبرج المسيّس (التغير الثقافي والاجتماعي في السعودية على ضوء سياسات مكافحة الإرهاب)",
+   "author": "عبدالله الوهيبي",
+   "section": "works",
+   "pages": 183,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3935/cover.webp"
+  },
+  {
+   "id": "wk-3937",
+   "title": "حول الاستشراق الجديد (مقدمات أولية)",
+   "author": "عبدالله الوهيبي",
+   "section": "works",
+   "pages": 185,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3937/cover.webp"
+  },
+  {
+   "id": "wk-3939",
+   "title": "حول الاستشراق الجديد (مقدمات أولية)",
+   "author": "عبدالله الوهيبي",
+   "section": "works",
+   "pages": 48,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3939/cover.webp"
+  },
+  {
+   "id": "wk-3943",
+   "title": "ميراث الصمت والملكوت",
+   "author": "عبدالله الهدلق",
+   "section": "works",
+   "pages": 182,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3943/cover.webp"
+  },
+  {
+   "id": "wk-3945",
+   "title": "الهادي والهاذي (ابن تيمية.. جلَّاد الحكمة المصلوبة)",
+   "author": "عبدالله الهدلق",
+   "section": "works",
+   "pages": 93,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3945/cover.webp"
+  },
+  {
+   "id": "wk-3949",
+   "title": "ﻋﺼﺮ ﺍﻹﺳﻼﻣﻴﻴﻦ ﺍﻟﺠﺪﺩ (ﺭﺅﻳﺔ ﻷﺑﻌﺎﺩ ﺍﻟﻤﻌﺮﻛﺔ ﺍﻟﻔﻜﺮﻳﺔ ﻭﺍﻟﺴﻴﺎﺳﻴﺔ ﻓﻲ ﺣﻘﺒﺔ ﺍﻟﺜﻮﺭﺍﺕ ﺍﻟﻌﺮﺑﻴﺔ)",
+   "author": "وليد الهويريني",
+   "section": "works",
+   "pages": 187,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3949/cover.webp"
+  },
+  {
+   "id": "wk-3951",
+   "title": "الحراك الفكري السعودي (أوراق فكرية من سجلاته التاريخية)",
+   "author": "وليد الهويريني",
+   "section": "works",
+   "pages": 325,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3951/cover.webp"
+  },
+  {
+   "id": "wk-3953",
+   "title": "ﺗﺤﻮﻻﺕ ﺍﻹﺳﻼﻣﻴﻴﻦ (ﻣﻦ ﻟﻬﻴﺐ ﺳﺒﺘﻤﺒﺮ ﺇﻟﻰ ﺭﺑﻴﻊ ﺍﻟﺜﻮﺭﺍﺕ)",
+   "author": "وليد الهويريني",
+   "section": "works",
+   "pages": 134,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3953/cover.webp"
+  },
+  {
+   "id": "wk-3955",
+   "title": "خارطة الدم (ﻫﻞ ﺑﺪﺃ ﺍﻟﻌﻢ ﺳﺎﻡ ﻓﻲ ﺗﻘﺴﻴﻢ ﺃﺭﺽ ﺍﻹﺳﻼﻡ؟)\n\nكتب أخرى [هنا](https://t.me/a3malkamila/10097)",
+   "author": "وليد الهويريني",
+   "section": "works",
+   "pages": 218,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3955/cover.webp"
+  },
+  {
+   "id": "wk-3959",
+   "title": "لعلهم يتفكرون (قراءة تفكرية في آيات الكتاب العزيز) - الجزء الأول -",
+   "author": "عبدالله القرشي",
+   "section": "works",
+   "pages": 185,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3959/cover.webp"
+  },
+  {
+   "id": "wk-3961",
+   "title": "لعلهم يتفكرون (قراءة تفكرية في آيات الكتاب العزيز) - الجزء الثاني -",
+   "author": "عبدالله القرشي",
+   "section": "works",
+   "pages": 162,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3961/cover.webp"
+  },
+  {
+   "id": "wk-3963",
+   "title": "التفكير الفقهي في المعاملات المعاصرة (بين مراعاة شكل العقود المالية وحقيقتها.. نماذج تطبيقية)",
+   "author": "عبدالله القرشي",
+   "section": "works",
+   "pages": 271,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3963/cover.webp"
+  },
+  {
+   "id": "wk-3965",
+   "title": "إشكالية الحيل في البحث الفقي (موقف المذاهب الفقهية من الحيل الربوية - دراسة حالة -)",
+   "author": "عبدالله القرشي",
+   "section": "works",
+   "pages": 497,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3965/cover.webp"
   }
  ]
 }
