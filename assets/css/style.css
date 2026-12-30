@@ -572,3 +572,13 @@ html,body{max-width:100%;overflow-x:hidden}
 @media(max-width:520px){#board th:nth-child(5),#board td:nth-child(5){display:none}}
 .stars.static span svg{fill:none;stroke:currentColor;color:rgba(255,255,255,.4)}
 .stars.static span.on svg{fill:var(--gold-11);stroke:var(--gold-11);color:var(--gold-11)}
+/* محتوى داخل الأشرطة الزرقاء يفضل مقروء */
+.band-blue .card,.band-blue .card h1,.band-blue .card h2,.band-blue .card h3,.band-blue .card h4,
+.band-blue .card p,.band-blue .card .small,.band-blue .card .tiny,.band-blue .card .muted,.band-blue .card a{color:var(--ink)}
+.band-blue .card a{color:var(--blue)}
+.band-blue .card .tiny.muted,.band-blue .card .muted{color:var(--slate)}
+.band-blue .empty{color:rgba(255,255,255,.85)}
+.band-blue .chip{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}
+.band-blue .search{background:#fff}
+.card.deep .vol,.card.deep .vol b,.card.deep .vol span,.card.deep .vol .tt{color:var(--ink)}
+.card.deep .vol .n{background:var(--blue-5);color:var(--blue)}

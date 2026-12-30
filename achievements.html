@@ -84,24 +84,41 @@ paintChrome('ach');
   }
 
   const certs = d.certs;
+  window.CERT_LIMIT = 5;
+  window.CERT_ALL = certs;
+  paintCerts();
+  function paintCerts() {
+  const certs = window.CERT_ALL, lim = window.CERT_LIMIT;
   document.getElementById('certs').innerHTML = certs.length ? `<div class="card deep" style="overflow-x:auto"><table class="t certs">
     <thead><tr><th>الشهادة</th><th>النوع</th><th>التاريخ</th><th>رقم التوثيق</th><th></th></tr></thead><tbody>
-    ${certs.map(c => `<tr>
+    ${certs.slice(0, lim).map(c => `<tr>
       <td>${M.esc(c.title)}<div class="tiny muted">${M.esc(c.subtitle || '')}</div></td>
       <td class="small">${c.kind === 'book' ? 'كتاب مقروء' : 'محاضرة مسموعة'}</td>
       <td class="num small">${M.fmtDate(c.date)}</td>
       <td class="num tiny">${M.esc(c.code)}</td>
       <td><a class="btn sm ghost" href="cert.html?id=${c.id}">عرض</a></td></tr>`).join('')}
-    </tbody></table></div>` : '<div class="empty">لم تصدر شهادة بعد — أتمّ كتابًا أو وثّق محاضرة.</div>';
+    </tbody></table></div>` + (certs.length > lim ? `<div class="moreWrap"><button class="btn ghost" id="certMore">المزيد (${M.fmt(certs.length - lim)} متبقٍ)</button></div>` : '')
+    : '<div class="empty">لم تصدر شهادة بعد — أتمّ كتابًا أو وثّق محاضرة.</div>';
+  const cb = document.getElementById('certMore');
+  if (cb) cb.onclick = () => { window.CERT_LIMIT += 5; paintCerts(); };
+  }
 
-  const rows = M.allBooks(data.books).map(b => ({ b, st: d.books[b.id] })).filter(x => x.st && x.st.read.length > 0 && x.st.read.length < x.b.pages);
-  document.getElementById('reading').innerHTML = rows.length ? `<div class="grid">${rows.map(({ b, st }) => {
+  const allRows = M.allBooks(data.books).map(b => ({ b, st: d.books[b.id] })).filter(x => x.st && x.st.read.length > 0 && x.st.read.length < x.b.pages);
+  window.READ_ALL = allRows; window.READ_LIMIT = 6;
+  paintReading();
+  function paintReading() {
+  const rows = window.READ_ALL, lim = window.READ_LIMIT;
+  document.getElementById('reading').innerHTML = rows.length ? `<div class="grid">${rows.slice(0, lim).map(({ b, st }) => {
     const pct = Math.round(st.read.length / b.pages * 100);
     return `<a class="card deep" href="reader.html?book=${b.id}" style="display:block">
       <div style="display:flex;justify-content:space-between;gap:12px"><b>${M.esc(b.title)}</b><span class="small muted num">${pct}%</span></div>
       <div class="bar" style="margin-top:10px"><i style="width:${pct}%"></i></div>
       <div class="tiny muted" style="margin-top:6px">${M.fmt(st.read.length)} من ${M.fmt(b.pages)} صفحة</div></a>`;
-  }).join('')}</div>` : '<div class="empty">لا كتاب قيد القراءة حاليًا.</div>';
+  }).join('')}</div>` + (rows.length > lim ? `<div class="moreWrap"><button class="btn ghost" id="readMore">المزيد (${M.fmt(rows.length - lim)} متبقٍ)</button></div>` : '')
+    : '<div class="empty">لا كتاب قيد القراءة حاليًا.</div>';
+  const rb = document.getElementById('readMore');
+  if (rb) rb.onclick = () => { window.READ_LIMIT += 6; paintReading(); };
+  }
 
   const done = data.books.filter(b => { const st = d.books[b.id]; return st && st.read.length >= b.pages; }).length;
   const box = document.getElementById('board');

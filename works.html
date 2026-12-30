@@ -39,14 +39,14 @@ function render() {
   const q = document.getElementById('q').value.trim();
   const list = DATA.authors.filter(a => !q || a.name.includes(q) || (a.books || []).some(b => b.title.includes(q)));
   document.getElementById('authors').innerHTML = list.length ? list.map(a => `
-    <div class="card tint-lilac" style="margin-bottom:16px">
+    <div class="card deep" style="margin-bottom:16px">
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
         <div class="ic" style="margin:0">${icon('user')}</div>
         <div style="flex:1;min-width:180px">
           <h3 style="margin:0">${M.esc(a.name)}</h3>
           ${a.bio ? `<p class="small muted" style="margin:4px 0 0">${M.esc(a.bio)}</p>` : ''}
         </div>
-        <span class="pill lilac">${M.fmt((a.books || []).length)} كتابًا</span>
+        <span class="pill">${M.fmt((a.books || []).length)} كتابًا</span>
       </div>
       <div style="margin-top:14px">
         ${(a.books || []).map(b => `<a class="vol" href="book.html?id=${encodeURIComponent(b.id)}" style="background:#fff">
