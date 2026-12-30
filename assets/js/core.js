@@ -5,7 +5,7 @@ const BRAND_EN = 'Masarayn';
 const M = (() => {
   const KEY = 'masarayn.v2';
   const OLD = 'masarat.v1';
-  const DEF = { profile: { name: '' }, books: {}, listens: [], daily: {}, certs: [] };
+  const DEF = { profile: { name: '', avatar: '' }, books: {}, listens: [], daily: {}, certs: [], custom: [] };
   let data = null;
 
   function load() {
@@ -16,7 +16,8 @@ const M = (() => {
       data = Object.assign({}, DEF, JSON.parse(raw || '{}'));
     } catch (e) { data = Object.assign({}, DEF); }
     data.books = data.books || {}; data.listens = data.listens || [];
-    data.daily = data.daily || {}; data.certs = data.certs || [];
+    data.daily = data.daily || {}; data.certs = data.certs || []; data.custom = data.custom || [];
+    data.profile = data.profile || { name: '', avatar: '' };
     return data;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(load())); } catch (e) {} try { if (typeof Auth !== 'undefined') Auth.push(); } catch (e) {} }
@@ -26,7 +27,7 @@ const M = (() => {
   function parseDay(k) { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); }
   function startOfWeek(d = new Date()) {
     const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-    x.setDate(x.getDate() - ((x.getDay() + 1) % 7));
+    x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); // بداية الأسبوع: الاثنين
     return x;
   }
   function sums() {
@@ -35,6 +36,7 @@ const M = (() => {
     const out = { today: { pages: 0, minutes: 0 }, week: { pages: 0, minutes: 0 }, month: { pages: 0, minutes: 0 }, year: { pages: 0, minutes: 0 } };
     const tk = dayKey(now);
     for (const [k, v] of Object.entries(d)) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) continue;
       const dt = parseDay(k);
       const add = o => { o.pages += v.pages || 0; o.minutes += v.minutes || 0; };
       if (k === tk) add(out.today);
@@ -55,6 +57,7 @@ const M = (() => {
     if (!d.books[slug]) d.books[slug] = { read: [], last: 1, started: Date.now(), finished: null, oath: null, rating: 0, benefit: '' };
     return d.books[slug];
   }
+  function pagesTotal(b) { return Number(b && b.pages) || 0; }
   function markPage(slug, page) {
     const st = bookState(slug);
     if (!st.read.includes(page)) { st.read.push(page); st.read.sort((a, b) => a - b); bump('pages', 1); }
@@ -74,6 +77,46 @@ const M = (() => {
   function setName(v) { load().profile.name = v.trim(); save(); }
   function initials() { const n = name(); return n ? n.trim()[0] : '؟'; }
 
+
+  function avatar() { return load().profile.avatar || ''; }
+  function setAvatar(v) { load().profile.avatar = v || ''; save(); }
+  function shortName() {
+    const n = name();
+    if (!n) return 'حسابي';
+    const parts = n.split(/\s+/).filter(Boolean);
+    return parts.slice(0, 2).join(' ');
+  }
+  function avatarHtml(cls) {
+    const a = avatar();
+    if (a) return `<span class="avatar has-img ${cls || ''}"><img src="${esc(a)}" alt=""></span>`;
+    return `<span class="avatar ${cls || ''}">${esc(initials())}</span>`;
+  }
+  /* الكتب الخاصة بالقارئ (مقرءاتي) */
+  function customs() { return load().custom || []; }
+  function customById(id) { return customs().find(b => b.id === id) || null; }
+  function addCustom(b) {
+    const d = load();
+    b.id = b.id || ('c' + Date.now().toString(36));
+    b.read = b.read || [];
+    b.last = b.last || 1;
+    b.created = b.created || Date.now();
+    d.custom.push(b); save(); return b;
+  }
+  function updateCustom(id, patch) {
+    const d = load(); const i = d.custom.findIndex(b => b.id === id);
+    if (i < 0) return null;
+    d.custom[i] = Object.assign({}, d.custom[i], patch); save(); return d.custom[i];
+  }
+  function delCustom(id) {
+    const d = load(); d.custom = d.custom.filter(b => b.id !== id); save();
+  }
+  function allBooks(platform) {
+    return (platform || []).concat(customs().map(b => ({
+      id: b.id, title: b.title, author: b.author || '', section: 'mine',
+      pages: Number(b.pages) || 0, cover: b.cover || '', custom: true, note: b.note || ''
+    })));
+  }
+
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = n => new Intl.NumberFormat('en-US').format(n || 0);
   const fmtDate = iso => { const d = new Date(iso); return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`; };
@@ -84,7 +127,7 @@ const M = (() => {
     if (h) return `${fmt(h)} ساعة`;
     return `${m} دقيقة`;
   }
-  return { load, save, dayKey, startOfWeek, sums, bump, bookState, markPage, addCert, name, setName, initials, esc, fmt, fmtDate, fmtDur, code };
+  return { load, save, dayKey, startOfWeek, sums, bump, bookState, pagesTotal, markPage, addCert, name, setName, initials, avatar, setAvatar, shortName, avatarHtml, customs, customById, addCustom, updateCustom, delCustom, allBooks, esc, fmt, fmtDate, fmtDur, code };
 })();
 
 /* أيقونات SVG */
@@ -121,6 +164,7 @@ function paintChrome(active) {
   const nav = [
     ['index.html', 'الرئيسية', 'home', 'book'],
     ['books.html', 'المكتبة', 'books', 'pages'],
+    ['ask.html', 'اسألني', 'ask', 'search'],
     ['listen.html', 'المسار السماعي', 'listen', 'head'],
     ['achievements.html', 'إنجازاتي', 'ach', 'cert']
   ];
@@ -138,10 +182,10 @@ function paintChrome(active) {
         ? `<a class="who" id="whoBtn" href="account.html" title="دخول"><span class="avatar">${icon('user', 'ico')}</span><span class="whoname">دخول</span></a>
            <a class="who mobi" id="whoBtn2" href="account.html" title="دخول"><span class="avatar">${icon('user', 'ico')}</span></a>`
         : `<button class="who" id="whoBtn" title="ملفي">
-        <span class="avatar">${M.esc(M.initials())}</span>
-        <span class="whoname">${nm ? M.esc(nm.split(' ')[0]) : 'حسابي'}</span>
+        ${M.avatarHtml('avatar')}
+        <span class="whoname">${M.esc(M.shortName())}</span>
       </button>
-      <button class="who mobi" id="whoBtn2" title="ملفي"><span class="avatar">${M.esc(M.initials())}</span></button>`}
+      <button class="who mobi" id="whoBtn2" title="ملفي">${M.avatarHtml('avatar')}</button>`}
     </nav>
   </div></header>`;
   const foot = `

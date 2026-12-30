@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الأعمال الكاملة — مسارين</title>
+<meta name="theme-color" content="#003595">
+<link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<script src="assets/js/core.js"></script>
+
+<section class="bookhero" style="padding:40px 0 34px">
+  <div class="wrap" style="grid-template-columns:1fr">
+    <div>
+      <span class="kicker">قسم مستقل</span>
+      <h1>الأعمال الكاملة</h1>
+      <p style="color:var(--slate);max-width:66ch;margin:0" id="intro">أعمال كاملة لمؤلفين في مجالات فكرية وثقافية وأدبية: تدخل فتجد أسماء المؤلفين، وتحت كل مؤلف كتبه.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:26px">
+  <div class="wrap">
+    <div class="toolbar"><div class="search"><span id="sicon"></span><input id="q" placeholder="ابحث باسم مؤلف أو كتاب"></div></div>
+    <div id="authors"></div>
+  </div>
+</section>
+
+<script>
+paintChrome('none');
+document.getElementById('sicon').innerHTML = icon('search');
+let DATA = { authors: [] };
+
+function render() {
+  const q = document.getElementById('q').value.trim();
+  const list = DATA.authors.filter(a => !q || a.name.includes(q) || (a.books || []).some(b => b.title.includes(q)));
+  document.getElementById('authors').innerHTML = list.length ? list.map(a => `
+    <div class="card tint-lilac" style="margin-bottom:16px">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <div class="ic" style="margin:0">${icon('user')}</div>
+        <div style="flex:1;min-width:180px">
+          <h3 style="margin:0">${M.esc(a.name)}</h3>
+          ${a.bio ? `<p class="small muted" style="margin:4px 0 0">${M.esc(a.bio)}</p>` : ''}
+        </div>
+        <span class="pill lilac">${M.fmt((a.books || []).length)} كتابًا</span>
+      </div>
+      <div style="margin-top:14px">
+        ${(a.books || []).map(b => `<div class="vol" style="background:#fff">
+          <span class="n">${icon('book')}</span>
+          <span class="tt"><b>${M.esc(b.title)}</b>${b.note ? `<span>${M.esc(b.note)}</span>` : ''}</span>
+        </div>`).join('')}
+      </div>
+    </div>`).join('') : '<div class="empty">لا نتائج مطابقة.</div>';
+}
+
+(async () => {
+  try { DATA = await (await fetch('data/works.json')).json(); } catch (e) {}
+  if (DATA.intro) document.getElementById('intro').textContent = DATA.intro;
+  if (!DATA.authors || !DATA.authors.length) {
+    document.getElementById('authors').innerHTML = '<div class="empty">قائمة المؤلفين تُضاف تدريجيًا من قناة «الأعمال الكاملة». تُحدَّث هذه الصفحة تلقائيًا عند إضافة كل مؤلف وكتبه.</div>';
+    return;
+  }
+  render();
+  document.getElementById('q').addEventListener('input', render);
+})();
+</script>
+</body>
+</html>

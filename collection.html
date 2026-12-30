@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المجموعة — مسارين</title>
+<meta name="theme-color" content="#04305F">
+<link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<script src="assets/js/core.js"></script>
+
+<section class="section" style="padding:30px 0 10px">
+  <div class="wrap"><div id="hero"></div></div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="wrap"><div id="groups"></div></div>
+</section>
+
+<script>
+paintChrome('books');
+const cid = new URLSearchParams(location.search).get('id');
+(async () => {
+  const data = await (await fetch('data/books.json')).json();
+  const c = (data.collections || []).find(x => x.id === cid);
+  if (!c) { document.getElementById('hero').innerHTML = '<div class="empty">المجموعة غير موجودة.</div>'; return; }
+  document.title = c.title + ' — مسارين';
+  const byId = {};
+  data.books.forEach(b => byId[b.id] = b);
+  const all = c.groups.reduce((a, g) => a.concat(g.books), []);
+  const total = all.reduce((s, id) => s + (byId[id] ? byId[id].pages : 0), 0);
+  const read = all.reduce((s, id) => { const x = M.load().books[id]; return s + (x ? x.read.length : 0); }, 0);
+  const pct = total ? Math.round(read / total * 100) : 0;
+  document.getElementById('hero').innerHTML = `
+    <div class="coll-hero"><div class="inner">
+      <img src="${c.cover}" alt="${M.esc(c.title)}">
+      <div>
+        <span class="badge" style="color:#F4DFAD">${M.esc(c.count)}</span>
+        <h1>${M.esc(c.title)}</h1>
+        <p>${M.esc(c.intro)}</p>
+        <div class="kpis">
+          <span>${M.fmt(all.length)} مجلدًا</span><span>${M.fmt(total)} صفحة</span>
+          <span>${c.author ? M.esc(c.author) : ''}</span>
+          <span>أنجزت ${pct}%</span>
+        </div>
+        <div class="bar" style="margin-top:16px;background:rgba(255,255,255,.25)"><i style="width:${pct}%;background:linear-gradient(90deg,#F4DFAD,#C9A24B)"></i></div>
+      </div>
+    </div></div>`;
+  document.getElementById('groups').innerHTML = c.groups.map((g, gi) => `
+    <div class="volgroup">
+      <h3>${M.esc(g.title)}</h3>
+      ${g.desc ? `<p class="small muted" style="margin:6px 0 16px">${M.esc(g.desc)}</p>` : ''}
+      ${g.books.map((id, i) => {
+        const b = byId[id]; if (!b) return '';
+        const x = M.load().books[id]; const r = x ? x.read.length : 0;
+        const p = Math.round(r / b.pages * 100);
+        return `<a class="vol" href="book.html?id=${encodeURIComponent(id)}">
+          <span class="n">${M.fmt(gi === 0 ? i + 1 : i + 9)}</span>
+          <span class="tt"><b>${M.esc(b.title)}</b><span>${M.fmt(b.pages)} صفحة${r ? ' · ' + p + '%' : ''}</span></span>
+          <span class="pct">${r ? (r >= b.pages ? 'مكتمل' : 'قيد القراءة') : 'ابدأ'}</span>
+        </a>`;
+      }).join('')}
+    </div>`).join('');
+})();
+</script>
+</body>
+</html>

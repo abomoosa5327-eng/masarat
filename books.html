@@ -18,7 +18,7 @@
 <body>
 <script src="assets/js/core.js"></script>
 
-<section class="bookhero" style="padding:40px 0 46px">
+<section class="bookhero" style="padding:40px 0 40px">
   <div class="wrap" style="grid-template-columns:1fr">
     <div>
       <span class="kicker">المكتبة</span>
@@ -28,14 +28,18 @@
   </div>
 </section>
 
-<section class="section">
+<section class="band band-sky" style="padding:26px 0 10px">
   <div class="wrap">
     <div class="toolbar">
       <div class="search"><span id="sicon"></span><input id="q" placeholder="ابحث باسم الكتاب أو المؤلف"></div>
-      <button class="chip active" data-f="all">كل الكتب</button>
-      <button class="chip" data-f="progress">قيد القراءة</button>
-      <button class="chip" data-f="done">مكتملة</button>
     </div>
+    <div class="toolbar" id="chips"></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:26px">
+  <div class="wrap">
+    <div id="colls"></div>
     <div class="grid c4" id="grid"></div>
     <p class="small muted center" id="count" style="margin-top:18px"></p>
   </div>
@@ -44,37 +48,70 @@
 <script>
 paintChrome('books');
 document.getElementById('sicon').innerHTML = icon('search');
-let ALL = [], FILTER = 'all';
+let ALL = [], SECTIONS = [], COLLS = [], FILTER = 'all';
 const st = b => M.load().books[b.id] || null;
+
+function renderChips() {
+  const items = [['all', 'كل الكتب'], ['progress', 'قيد القراءة'], ['done', 'مكتملة']]
+    .concat(SECTIONS.map(s => [s.id, s.title]))
+    .concat([['mine', 'مقرءاتي الخاصة']]);
+  document.getElementById('chips').innerHTML = items.map(([k, t]) =>
+    `<button class="chip${FILTER === k ? ' active' : ''}" data-f="${k}">${t}</button>`).join('');
+  document.querySelectorAll('.chip').forEach(c => c.onclick = () => { FILTER = c.dataset.f; renderChips(); render(); });
+}
+
 function render() {
   const q = document.getElementById('q').value.trim();
-  let list = ALL.filter(b => !q || (b.title + ' ' + (b.author || '')).includes(q));
+  let list = ALL.filter(b => !q || (b.title + ' ' + (b.author || '') + ' ' + (b.subtitle || '')).includes(q));
   if (FILTER === 'progress') list = list.filter(b => { const s = st(b); return s && s.read.length > 0 && s.read.length < b.pages; });
-  if (FILTER === 'done') list = list.filter(b => { const s = st(b); return s && s.read.length >= b.pages; });
+  else if (FILTER === 'done') list = list.filter(b => { const s = st(b); return s && s.read.length >= b.pages; });
+  else if (FILTER !== 'all') list = list.filter(b => b.section === FILTER);
+
+  const colls = COLLS.filter(c => !q && (FILTER === 'all' || c.id === FILTER));
+  document.getElementById('colls').innerHTML = colls.map(c => {
+    const books = ALL.filter(b => b.collection === c.id);
+    const total = books.reduce((s, b) => s + b.pages, 0);
+    const read = books.reduce((s, b) => { const x = st(b); return s + (x ? x.read.length : 0); }, 0);
+    const pct = total ? Math.round(read / total * 100) : 0;
+    return `<a class="card tint-sky" href="collection.html?id=${c.id}" style="display:block;margin-bottom:18px">
+      <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+        <img src="${c.cover}" alt="" style="width:96px;border-radius:10px;box-shadow:var(--shadow-1)">
+        <div style="flex:1;min-width:220px">
+          <h3 style="margin-bottom:4px">${M.esc(c.title)}</h3>
+          <p class="small muted" style="margin:0">${M.esc(c.intro)}</p>
+          <div class="bar" style="margin-top:12px"><i style="width:${pct}%"></i></div>
+          <div class="tiny muted" style="margin-top:6px">${M.fmt(books.length)} مجلدًا · ${M.fmt(total)} صفحة · أنجزت ${pct}%</div>
+        </div>
+        <span class="btn sm ghost">تصفّح المجموعة</span>
+      </div></a>`;
+  }).join('');
+
   document.getElementById('grid').innerHTML = list.map(b => {
     const s = st(b); const read = s ? s.read.length : 0;
     const pct = Math.round(read / b.pages * 100);
     const done = read >= b.pages;
-    return `<a class="bookcard" href="book.html?id=${encodeURIComponent(b.id)}">
+    const href = b.custom ? `reader.html?book=${encodeURIComponent(b.id)}` : `book.html?id=${encodeURIComponent(b.id)}`;
+    const sec = SECTIONS.find(x => x.id === b.section);
+    return `<a class="bookcard" href="${href}">
       <div class="thumb"><img loading="lazy" src="${b.cover}" alt="${M.esc(b.title)}">
-        ${done ? '<span class="pill ok onThumb">مكتمل</span>' : ''}</div>
+        ${done ? '<span class="pill ok onThumb">مكتمل</span>' : (b.custom ? '<span class="pill lilac onThumb">كتابي</span>' : '')}</div>
       <div class="body">
         <div class="t">${M.esc(b.title)}</div>
-        <div class="a">${M.esc(b.author || 'قسم القرآن وعلومه')}</div>
+        <div class="a">${M.esc(b.author || (sec ? sec.title : ''))}</div>
         <div class="bar" style="margin-top:8px"><i style="width:${pct}%"></i></div>
         <div class="meta"><span>${M.fmt(b.pages)} صفحة</span><span>${read ? pct + '%' : 'لم يبدأ'}</span></div>
       </div></a>`;
   }).join('') || '<div class="empty" style="grid-column:1/-1">لا توجد كتب مطابقة.</div>';
   document.getElementById('count').textContent = `${M.fmt(list.length)} كتابًا`;
 }
+
 (async () => {
   const data = await (await fetch('data/books.json')).json();
-  ALL = data.books; render();
+  SECTIONS = data.sections || [];
+  COLLS = data.collections || [];
+  ALL = M.allBooks(data.books);
+  renderChips(); render();
   document.getElementById('q').addEventListener('input', render);
-  document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
-    document.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
-    c.classList.add('active'); FILTER = c.dataset.f; render();
-  }));
 })();
 </script>
 </body>

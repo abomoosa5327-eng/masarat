@@ -2,7 +2,118 @@
  "sections": [
   {
    "id": "quran",
-   "title": "القرآن وعلومه"
+   "title": "القرآن وعلومه",
+   "desc": "تفسير وعلوم قرآن وآداب حملة القرآن",
+   "color": "sky",
+   "icon": "book"
+  },
+  {
+   "id": "kholasa",
+   "title": "الخلاصة العلمية",
+   "desc": "٢٤ مجلدًا: العلوم الأساسية والعلوم المساندة",
+   "color": "mint",
+   "icon": "pages",
+   "collection": "kholasa"
+  },
+  {
+   "id": "hadith",
+   "title": "الحديث وعلومه",
+   "desc": "دواوين السنة الثمانية عشر — ١٢ مجلدًا",
+   "color": "sand",
+   "icon": "cert",
+   "collection": "dawawin"
+  },
+  {
+   "id": "works",
+   "title": "الأعمال الكاملة",
+   "desc": "ثقافية فكرية أدبية — مؤلفون وكتبهم",
+   "color": "lilac",
+   "icon": "quote",
+   "page": "works.html"
+  },
+  {
+   "id": "mine",
+   "title": "مقرءاتي الخاصة",
+   "desc": "أضف كتبك من عندك وتُحسب صفحاتها في إنجازك",
+   "color": "rose",
+   "icon": "user",
+   "page": "custom.html"
+  }
+ ],
+ "collections": [
+  {
+   "id": "kholasa",
+   "title": "الخلاصة العلمية",
+   "count": "٢٤ مجلدًا",
+   "author": "مركز المنهاج للإشراف والتدريب التربوي",
+   "cover": "books/_coll/kholasa.webp",
+   "intro": "موسوعة علمية مؤصلة تجمع بين العلوم الأساسية والعلوم المساندة؛ لتقديم زبدة العلوم الشرعية والمهارية بأسلوب ميسّر.",
+   "groups": [
+    {
+     "title": "العلوم الأساسية",
+     "desc": "٨ مجلدات: تفسير القرآن وتدبره، العقيدة، شروح أحاديث الأحكام (بلوغ المرام وعمدة الأحكام)، الفقه المقارن، السيرة النبوية، والأحكام الشرعية.",
+     "books": [
+      "kholasa-b1",
+      "kholasa-b2",
+      "kholasa-b3",
+      "kholasa-b4",
+      "kholasa-b5",
+      "kholasa-b6",
+      "kholasa-b7",
+      "kholasa-b8"
+     ]
+    },
+    {
+     "title": "العلوم المساندة",
+     "desc": "١٦ مجلدًا: علوم الآلة (علوم القرآن وأصول التفسير، مصطلح الحديث، التخريج، أصول الفقه، القواعد الفقهية، المواريث، النحو)، والتاريخ الإسلامي، والخطب المنبرية، والمصطلحات المهمة، وعلوم مهارية معاصرة (التربية، الاقتصاد، الإدارة، الإعلام، الحاسب الآلي).",
+     "books": [
+      "kholasa-s1",
+      "kholasa-s2",
+      "kholasa-s3",
+      "kholasa-s4",
+      "kholasa-s5",
+      "kholasa-s6",
+      "kholasa-s7",
+      "kholasa-s8",
+      "kholasa-s9",
+      "kholasa-s10",
+      "kholasa-s11",
+      "kholasa-s12",
+      "kholasa-s13",
+      "kholasa-s14",
+      "kholasa-s15",
+      "kholasa-s16"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dawawin",
+   "title": "دواوين السنة الثمانية عشر",
+   "count": "١٢ مجلدًا",
+   "author": "يحيى بن عبد العزيز اليحيى",
+   "cover": "books/dawawin-01/cover.webp",
+   "intro": "مشروع جامع للسنة: الجمع بين الصحيحين، ومفردات الصحيحين، وزوائد الدواوين والمسانيد والمعاجم، مرتبة على الأبواب.",
+   "groups": [
+    {
+     "title": "المجلدات",
+     "desc": "",
+     "books": [
+      "dawawin-01",
+      "dawawin-02",
+      "dawawin-03",
+      "dawawin-04",
+      "dawawin-05",
+      "dawawin-06",
+      "dawawin-07",
+      "dawawin-08",
+      "dawawin-09",
+      "dawawin-10",
+      "dawawin-11",
+      "dawawin-12"
+     ]
+    }
+   ]
   }
  ],
  "books": [
@@ -149,6 +260,426 @@
    "pages": 792,
    "ext": "png",
    "cover": "books/mukhtasar-tafsir/cover.webp"
+  },
+  {
+   "id": "kholasa-b1",
+   "title": "القرآن تفسيرًا وتدبرًا وعملًا",
+   "author": "مركز المنهاج للإشراف والتدريب التربوي",
+   "subtitle": "العلوم الأساسية · ١",
+   "section": "kholasa",
+   "collection": "kholasa",
+   "pages": 1221,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/kholasa-b1/cover.webp"
+  },
+  {
+   "id": "kholasa-b2",
+   "title": "شرح تسهيل العقيدة الإسلامية",
+   "author": "مركز المنهاج للإشراف والتدريب التربوي",
+   "subtitle": "العلوم الأساسية · ٢",
+   "section": "kholasa",
+   "collection": "kholasa",
+   "pages": 575,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/kholasa-b2/cover.webp"
+  },
+  {
+   "id": "kholasa-b3",
+   "title": "خلاصة الكلام في شرح بلوغ المرام (١)",
+   "author": "مركز المنهاج للإشراف والتدريب التربوي",
+   "subtitle": "العلوم الأساسية · ٣",
+   "section": "kholasa",
+   "collection": "kholasa",
+   "pages": 696,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/kholasa-b3/cover.webp"
+  },
+  {
+   "id": "kholasa-b4",
+   "title": "خلاصة الكلام في شرح بلوغ المرام (٢)",
+   "author": "مركز المنهاج للإشراف والتدريب التربوي",
+   "subtitle": "العلوم الأساسية · ٤",
+   "section": "kholasa",
+   "collection": "kholasa",
+   "pages": 776,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/kholasa-b4/cover.webp"
+  },
+  {
+   "id": "kholasa-b5",
+   "title": "الخلاصة في فقه الكتاب وصحيح السنة (١)",
+   "author": "مركز المنهاج للإشراف والتدريب التربوي",
+   "subtitle": "العلوم الأساسية · ٥",
+   "section": "kholasa",
+   "collection": "kholasa",
+   "pages": 898,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/kholasa-b5/cover.webp"
+  },
+  {
+   "id": "kholasa-b6",
+   "title": "الخلاصة في فقه الكتاب وصحيح السنة (٢)",
+   "author": "مركز المنهاج للإشراف والتدريب التربوي",
+   "subtitle": "العلوم الأساسية · ٦",
+   "section": "kholasa",
+   "collection": "kholasa",
+   "pages": 992,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/kholasa-b6/cover.webp"
+  },
+  {
+   "id": "kholasa-b7",
+   "title": "صفوة السيرة النبوية في ضوء المصادر",
+   "author": "مركز المنهاج للإشراف والتدريب التربوي",
+   "subtitle": "العلوم الأساسية · ٧",
+   "section": "kholasa",
+   "collection": "kholasa",
+   "pages": 824,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/kholasa-b7/cover.webp"
+  },
+  {
+   "id": "kholasa-b8",
+   "title": "الخلاصة في الأحكام الشرعية",
+   "author": "مركز المنهاج للإشراف والتدريب التربوي",
+   "subtitle": "العلوم الأساسية · ٨",
+   "section": "kholasa",
+   "collection": "kholasa",
+   "pages": 976,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/kholasa-b8/cover.webp"
+  },
+  {
+   "id": "kholasa-s1",
+   "title": "الخلاصة في علوم القرآن وأصول التفسير",
+   "author": "مركز المنهاج للإشراف والتدريب التربوي",
+   "subtitle": "العلوم المساندة · ١",
+   "section": "kholasa",
+   "collection": "kholasa",
+   "pages": 592,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/kholasa-s1/cover.webp"
+  },
+  {
+   "id": "kholasa-s2",
+   "title": "الخلاصة في مصطلح الحديث",
+   "author": "مركز المنهاج للإشراف والتدريب التربوي",
+   "subtitle": "العلوم المساندة · ٢",
+   "section": "kholasa",
+   "collection": "kholasa",
+   "pages": 256,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/kholasa-s2/cover.webp"
+  },
+  {
+   "id": "kholasa-s3",
+   "title": "الخلاصة في علم التخريج",
+   "author": "مركز المنهاج للإشراف والتدريب التربوي",
+   "subtitle": "العلوم المساندة · ٣",
+   "section": "kholasa",
+   "collection": "kholasa",
+   "pages": 152,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/kholasa-s3/cover.webp"
+  },
+  {
+   "id": "kholasa-s4",
+   "title": "أصول الفقه الذي لا يسع الفقيه جهله",
+   "author": "مركز المنهاج للإشراف والتدريب التربوي",
+   "subtitle": "العلوم المساندة · ٤",
+   "section": "kholasa",
+   "collection": "kholasa",
+   "pages": 536,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/kholasa-s4/cover.webp"
+  },
+  {
+   "id": "kholasa-s5",
+   "title": "الممتع في القواعد الفقهية",
+   "author": "مركز المنهاج للإشراف والتدريب التربوي",
+   "subtitle": "العلوم المساندة · ٥",
+   "section": "kholasa",
+   "collection": "kholasa",
+   "pages": 520,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/kholasa-s5/cover.webp"
+  },
+  {
+   "id": "kholasa-s6",
+   "title": "مباحث في علم المواريث",
+   "author": "مركز المنهاج للإشراف والتدريب التربوي",
+   "subtitle": "العلوم المساندة · ٦",
+   "section": "kholasa",
+   "collection": "kholasa",
+   "pages": 200,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/kholasa-s6/cover.webp"
+  },
+  {
+   "id": "kholasa-s7",
+   "title": "التحفة السنية بشرح المقدمة الآجرومية",
+   "author": "مركز المنهاج للإشراف والتدريب التربوي",
+   "subtitle": "العلوم المساندة · ٧",
+   "section": "kholasa",
+   "collection": "kholasa",
+   "pages": 265,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/kholasa-s7/cover.webp"
+  },
+  {
+   "id": "kholasa-s8",
+   "title": "موجز التاريخ الإسلامي",
+   "author": "مركز المنهاج للإشراف والتدريب التربوي",
+   "subtitle": "العلوم المساندة · ٨",
+   "section": "kholasa",
+   "collection": "kholasa",
+   "pages": 560,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/kholasa-s8/cover.webp"
+  },
+  {
+   "id": "kholasa-s9",
+   "title": "الخلاصة في الخطب المنبرية (١)",
+   "author": "مركز المنهاج للإشراف والتدريب التربوي",
+   "subtitle": "العلوم المساندة · ٩",
+   "section": "kholasa",
+   "collection": "kholasa",
+   "pages": 832,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/kholasa-s9/cover.webp"
+  },
+  {
+   "id": "kholasa-s10",
+   "title": "الخلاصة في الخطب المنبرية (٢)",
+   "author": "مركز المنهاج للإشراف والتدريب التربوي",
+   "subtitle": "العلوم المساندة · ١٠",
+   "section": "kholasa",
+   "collection": "kholasa",
+   "pages": 864,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/kholasa-s10/cover.webp"
+  },
+  {
+   "id": "kholasa-s11",
+   "title": "الخلاصة الملمة في المصطلحات المهمة",
+   "author": "مركز المنهاج للإشراف والتدريب التربوي",
+   "subtitle": "العلوم المساندة · ١١",
+   "section": "kholasa",
+   "collection": "kholasa",
+   "pages": 176,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/kholasa-s11/cover.webp"
+  },
+  {
+   "id": "kholasa-s12",
+   "title": "الخلاصة في التربية",
+   "author": "مركز المنهاج للإشراف والتدريب التربوي",
+   "subtitle": "العلوم المساندة · ١٢",
+   "section": "kholasa",
+   "collection": "kholasa",
+   "pages": 384,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/kholasa-s12/cover.webp"
+  },
+  {
+   "id": "kholasa-s13",
+   "title": "الخلاصة في الاقتصاد",
+   "author": "مركز المنهاج للإشراف والتدريب التربوي",
+   "subtitle": "العلوم المساندة · ١٣",
+   "section": "kholasa",
+   "collection": "kholasa",
+   "pages": 232,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/kholasa-s13/cover.webp"
+  },
+  {
+   "id": "kholasa-s14",
+   "title": "الخلاصة في الإدارة",
+   "author": "مركز المنهاج للإشراف والتدريب التربوي",
+   "subtitle": "العلوم المساندة · ١٤",
+   "section": "kholasa",
+   "collection": "kholasa",
+   "pages": 384,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/kholasa-s14/cover.webp"
+  },
+  {
+   "id": "kholasa-s15",
+   "title": "الخلاصة في الإعلام",
+   "author": "مركز المنهاج للإشراف والتدريب التربوي",
+   "subtitle": "العلوم المساندة · ١٥",
+   "section": "kholasa",
+   "collection": "kholasa",
+   "pages": 600,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/kholasa-s15/cover.webp"
+  },
+  {
+   "id": "kholasa-s16",
+   "title": "الخلاصة في الحاسب الآلي والإنترنت",
+   "author": "مركز المنهاج للإشراف والتدريب التربوي",
+   "subtitle": "العلوم المساندة · ١٦",
+   "section": "kholasa",
+   "collection": "kholasa",
+   "pages": 424,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/kholasa-s16/cover.webp"
+  },
+  {
+   "id": "dawawin-01",
+   "title": "الجمع بين الصحيحين (١)",
+   "author": "يحيى بن عبد العزيز اليحيى",
+   "section": "hadith",
+   "collection": "dawawin",
+   "pages": 206,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/dawawin-01/cover.webp"
+  },
+  {
+   "id": "dawawin-02",
+   "title": "الجمع بين الصحيحين (٢)",
+   "author": "يحيى بن عبد العزيز اليحيى",
+   "section": "hadith",
+   "collection": "dawawin",
+   "pages": 194,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/dawawin-02/cover.webp"
+  },
+  {
+   "id": "dawawin-03",
+   "title": "الجمع بين الصحيحين (٣)",
+   "author": "يحيى بن عبد العزيز اليحيى",
+   "section": "hadith",
+   "collection": "dawawin",
+   "pages": 212,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/dawawin-03/cover.webp"
+  },
+  {
+   "id": "dawawin-04",
+   "title": "الجمع بين الصحيحين (٤)",
+   "author": "يحيى بن عبد العزيز اليحيى",
+   "section": "hadith",
+   "collection": "dawawin",
+   "pages": 174,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/dawawin-04/cover.webp"
+  },
+  {
+   "id": "dawawin-05",
+   "title": "مفردات البخاري — الجزء السادس",
+   "author": "يحيى بن عبد العزيز اليحيى",
+   "section": "hadith",
+   "collection": "dawawin",
+   "pages": 176,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/dawawin-05/cover.webp"
+  },
+  {
+   "id": "dawawin-06",
+   "title": "مفردات مسلم — الجزء السادس",
+   "author": "يحيى بن عبد العزيز اليحيى",
+   "section": "hadith",
+   "collection": "dawawin",
+   "pages": 214,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/dawawin-06/cover.webp"
+  },
+  {
+   "id": "dawawin-07",
+   "title": "زوائد الترمذي",
+   "author": "يحيى بن عبد العزيز اليحيى",
+   "section": "hadith",
+   "collection": "dawawin",
+   "pages": 225,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/dawawin-07/cover.webp"
+  },
+  {
+   "id": "dawawin-08",
+   "title": "زوائد النسائي وابن ماجه والدارمي",
+   "author": "يحيى بن عبد العزيز اليحيى",
+   "section": "hadith",
+   "collection": "dawawin",
+   "pages": 144,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/dawawin-08/cover.webp"
+  },
+  {
+   "id": "dawawin-09",
+   "title": "زوائد المسانيد الخمسة",
+   "author": "يحيى بن عبد العزيز اليحيى",
+   "section": "hadith",
+   "collection": "dawawin",
+   "pages": 315,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/dawawin-09/cover.webp"
+  },
+  {
+   "id": "dawawin-10",
+   "title": "زوائد أبي داود — الجزء الأول",
+   "author": "يحيى بن عبد العزيز اليحيى",
+   "section": "hadith",
+   "collection": "dawawin",
+   "pages": 283,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/dawawin-10/cover.webp"
+  },
+  {
+   "id": "dawawin-11",
+   "title": "زوائد أبي داود — الجزء الثاني",
+   "author": "يحيى بن عبد العزيز اليحيى",
+   "section": "hadith",
+   "collection": "dawawin",
+   "pages": 276,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/dawawin-11/cover.webp"
+  },
+  {
+   "id": "dawawin-12",
+   "title": "زوائد الصحاح والمعاجم الثلاثة",
+   "author": "يحيى بن عبد العزيز اليحيى",
+   "section": "hadith",
+   "collection": "dawawin",
+   "pages": 135,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/dawawin-12/cover.webp"
   }
  ]
 }

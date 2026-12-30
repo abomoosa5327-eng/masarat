@@ -22,6 +22,7 @@
     <span class="kicker">إنجازاتي</span>
     <h1 style="margin-bottom:6px">رصيدك العلمي</h1>
     <p style="color:var(--slate);margin:0" id="hello">—</p>
+    <p style="margin:10px 0 0"><a class="btn sm ghost" id="pubLink" href="#">سجلي العام كما يراه الآخرون</a></p>
   </div>
 </section>
 
@@ -64,14 +65,22 @@ paintChrome('ach');
   const d = M.load();
   const nm = M.name() || 'ضيف';
   document.getElementById('hello').textContent = `أهلًا ${nm} — هذا ما أثبتّه حتى الآن.`;
+  const u = (Auth.get() ? await Auth.api('/api/state') : null);
+  if (u && u.user && u.user.username) {
+    const a = document.getElementById('pubLink');
+    a.href = 'profile.html?u=' + encodeURIComponent(u.user.username);
+  } else { document.getElementById('pubLink').style.display = 'none'; }
+  const now = new Date(), wd = M.startOfWeek(now);
+  const fd = x => `${x.getDate()}/${x.getMonth() + 1}`;
   document.getElementById('statsRow').innerHTML = `
-    ${cell('اليوم', s.today.pages, s.today.minutes)}
-    ${cell('هذا الأسبوع', s.week.pages, s.week.minutes)}
-    ${cell('هذا الشهر', s.month.pages, s.month.minutes)}
-    ${cell('هذه السنة', s.year.pages, s.year.minutes)}`;
-  function cell(k, p, m) {
-    return `<div class="stat"><div class="k">${k}</div><div class="v num">${M.fmt(p)}</div>
-      <div class="u">صفحة · ${M.fmtDur(m)} سماع</div></div>`;
+    ${cell('اليوم', s.today.pages, s.today.minutes, 't-today', `تاريخ اليوم ${fd(now)}`)}
+    ${cell('هذا الأسبوع', s.week.pages, s.week.minutes, 't-week', `من ${fd(wd)} إلى ${fd(now)}`)}
+    ${cell('هذا الشهر', s.month.pages, s.month.minutes, 't-month', `شهر ${now.getMonth() + 1} / ${now.getFullYear()}`)}
+    ${cell('هذه السنة', s.year.pages, s.year.minutes, 't-year', `سنة ${now.getFullYear()}`)}`;
+  function cell(k, p, m, cls, sub) {
+    return `<div class="stat ${cls || ''}"><div class="k">${k}</div><div class="v num">${M.fmt(p)}</div>
+      <div class="u">صفحة · ${M.fmtDur(m)} سماع</div>
+      <div class="tiny muted" style="margin-top:4px">${sub || ''}</div></div>`;
   }
 
   const certs = d.certs;
@@ -85,7 +94,7 @@ paintChrome('ach');
       <td><a class="btn sm ghost" href="cert.html?id=${c.id}">عرض</a></td></tr>`).join('')}
     </tbody></table>` : '<div class="empty">لم تصدر شهادة بعد — أتمّ كتابًا أو وثّق محاضرة.</div>';
 
-  const rows = data.books.map(b => ({ b, st: d.books[b.id] })).filter(x => x.st && x.st.read.length > 0 && x.st.read.length < x.b.pages);
+  const rows = M.allBooks(data.books).map(b => ({ b, st: d.books[b.id] })).filter(x => x.st && x.st.read.length > 0 && x.st.read.length < x.b.pages);
   document.getElementById('reading').innerHTML = rows.length ? `<div class="grid">${rows.map(({ b, st }) => {
     const pct = Math.round(st.read.length / b.pages * 100);
     return `<a class="card flat" href="reader.html?book=${b.id}" style="display:block">

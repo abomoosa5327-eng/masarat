@@ -21,13 +21,13 @@
   <div class="wrap">
     <div class="cover"><img id="cover" alt=""></div>
     <div>
-      <span class="kicker">قسم القرآن وعلومه</span>
+      <span class="kicker" id="sect">قسم القرآن وعلومه</span>
       <h1 id="title">…</h1>
       <div class="by" id="by"></div>
       <div class="kpis" id="kpis"></div>
       <div class="acts">
         <a class="btn gold" id="readBtn">ابدأ القراءة</a>
-        <a class="btn ghost" href="books.html">المكتبة</a>
+        <a class="btn ghost" id="backBtn" href="books.html">المكتبة</a>
       </div>
     </div>
   </div>
@@ -42,16 +42,17 @@
         <div class="reviews" id="reviews"></div>
       </div>
       <div>
-        <div class="card" id="rateBox">
-          <h3>أضف تقييمك</h3>
-          <p class="small muted">رأيك يظهر لكل المشاركين تحت صفحة الكتاب.</p>
+        <div class="card tint-sky" id="rateBox">
+          <h3 id="rateTitle">أضف تقييمك</h3>
+          <p class="small muted">تقييم واحد لكل قارئ — يمكنك تعديله أو حذفه في أي وقت.</p>
           <div class="field"><label class="f">تقييمك</label><div class="stars" id="stars"></div></div>
           <div class="field"><label class="f">ماذا استفدت؟</label>
             <textarea class="i" id="benefit" placeholder="اكتب أثر الكتاب فيك أو فائدة وقفت عليها…"></textarea></div>
           <button class="btn block" id="send">إرسال التقييم</button>
-          <p class="tiny muted" style="margin:10px 0 0" id="rateNote">التقييم مرتبط باسمك في ملفك.</p>
+          <button class="btn block ghost" id="del" style="display:none;margin-top:8px">حذف تعليقي</button>
+          <p class="tiny muted" style="margin:10px 0 0" id="rateNote">التقييم مرتبط بحسابك في مسارين.</p>
         </div>
-        <div class="card" style="margin-top:16px">
+        <div class="card tint-sand" style="margin-top:16px">
           <h3>عن القراءة</h3>
           <p class="small muted" style="margin:0">تُحسب لك الصفحة التي تمرّ عليها مرة واحدة، ويُحفظ موضعك لتعود من حيث توقفت. الشهادة تُصدر بعد إتمام الكتاب والقسم.</p>
         </div>
@@ -63,20 +64,31 @@
 <script>
 paintChrome('books');
 const id = new URLSearchParams(location.search).get('id');
-let BOOK = null, rating = 0;
+let BOOK = null, rating = 0, MINE = null, SECTIONS = [];
 
 function starsHtml() {
   return [1, 2, 3, 4, 5].map(i => `<button data-v="${i}" aria-label="${i}">${icon('star')}</button>`).join('');
 }
+function paintStars() {
+  document.querySelectorAll('#stars button').forEach(x => x.classList.toggle('on', Number(x.dataset.v) <= rating));
+}
 
 (async () => {
   const data = await (await fetch('data/books.json')).json();
+  SECTIONS = data.sections || [];
   BOOK = data.books.find(b => b.id === id);
   if (!BOOK) { document.getElementById('title').textContent = 'الكتاب غير موجود'; return; }
   document.title = BOOK.title + ' — مسارين';
   document.getElementById('title').textContent = BOOK.title;
   document.getElementById('cover').src = BOOK.cover;
-  document.getElementById('by').textContent = BOOK.author || 'قسم القرآن وعلومه';
+  document.getElementById('by').textContent = (BOOK.subtitle ? BOOK.subtitle + ' · ' : '') + (BOOK.author || 'قسم القرآن وعلومه');
+  const sec = SECTIONS.find(s => s.id === BOOK.section);
+  document.getElementById('sect').textContent = sec ? sec.title : 'المكتبة';
+  if (BOOK.collection) {
+    const back = document.getElementById('backBtn');
+    back.href = 'collection.html?id=' + encodeURIComponent(BOOK.collection);
+    back.textContent = 'كل المجلدات';
+  }
   const s = M.load().books[BOOK.id];
   const read = s ? s.read.length : 0, pct = Math.round(read / BOOK.pages * 100);
   document.getElementById('kpis').innerHTML = `
@@ -88,33 +100,43 @@ function starsHtml() {
   document.getElementById('readBtn').textContent = read ? (read >= BOOK.pages ? 'إعادة القراءة' : 'أكمل القراءة') : 'ابدأ القراءة';
 
   const st = document.getElementById('stars'); st.innerHTML = starsHtml();
-  st.querySelectorAll('button').forEach(b => b.onclick = () => {
-    rating = Number(b.dataset.v);
-    st.querySelectorAll('button').forEach(x => x.classList.toggle('on', Number(x.dataset.v) <= rating));
-  });
+  st.querySelectorAll('button').forEach(b => b.onclick = () => { rating = Number(b.dataset.v); paintStars(); });
   if (s && s.benefit) document.getElementById('benefit').value = s.benefit;
-  if (s && s.rating) { rating = s.rating; st.querySelectorAll('button').forEach(x => x.classList.toggle('on', Number(x.dataset.v) <= rating)); }
+  if (s && s.rating) { rating = s.rating; paintStars(); }
 
   document.getElementById('send').onclick = async () => {
-    const nm = M.name();
     const text = document.getElementById('benefit').value.trim();
-    if (!nm) { openProfile(); return; }
+    if (!Auth.get()) { Auth.go(); return; }
     if (!rating && !text) { document.getElementById('benefit').focus(); return; }
-    const btn = document.getElementById('send'); btn.disabled = true; btn.textContent = 'جارٍ الإرسال…';
+    const btn = document.getElementById('send'); btn.disabled = true; btn.textContent = 'جارٍ الحفظ…';
     try {
       const r = await fetch('/api/reviews', {
-        method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ book: BOOK.id, name: nm, rating, text })
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: 'Bearer ' + Auth.get() },
+        body: JSON.stringify({ book: BOOK.id, rating, text })
       });
       const j = await r.json();
       if (!j.ok) throw new Error(j.error || 'failed');
       const bs = M.bookState(BOOK.id); bs.rating = rating; bs.benefit = text; M.save();
-      document.getElementById('rateNote').textContent = 'شكرًا لك، ظهر تقييمك للجميع.';
+      document.getElementById('rateNote').textContent = MINE ? 'تم تحديث تعليقك.' : 'شكرًا لك، ظهر تعليقك للجميع.';
       loadReviews();
     } catch (e) {
-      document.getElementById('rateNote').textContent = 'تعذّر الإرسال الآن، حاول مرة أخرى.';
+      document.getElementById('rateNote').textContent = 'تعذّر الحفظ الآن، حاول مرة أخرى.';
     }
     btn.disabled = false; btn.textContent = 'إرسال التقييم';
+  };
+
+  document.getElementById('del').onclick = async () => {
+    if (!confirm('حذف تعليقك على هذا الكتاب؟')) return;
+    try {
+      await fetch('/api/reviews?book=' + encodeURIComponent(BOOK.id), {
+        method: 'DELETE', headers: { authorization: 'Bearer ' + Auth.get() }
+      });
+      const bs = M.bookState(BOOK.id); bs.rating = 0; bs.benefit = ''; M.save();
+      rating = 0; document.getElementById('benefit').value = ''; paintStars();
+      loadReviews();
+      document.getElementById('rateNote').textContent = 'تم حذف تعليقك.';
+    } catch (e) {}
   };
   loadReviews();
 })();
@@ -122,15 +144,27 @@ function starsHtml() {
 async function loadReviews() {
   const box = document.getElementById('reviews'), sum = document.getElementById('rateSummary');
   try {
-    const j = await (await fetch('/api/reviews?book=' + encodeURIComponent(BOOK.id))).json();
+    const r = await fetch('/api/reviews?book=' + encodeURIComponent(BOOK.id), {
+      headers: Auth.get() ? { authorization: 'Bearer ' + Auth.get() } : {}
+    });
+    const j = await r.json();
     if (!j.ok) throw new Error('x');
+    MINE = j.mine || null;
+    const del = document.getElementById('del');
+    if (del) del.style.display = MINE ? '' : 'none';
+    document.getElementById('rateTitle').textContent = MINE ? 'عدّل تقييمك' : 'أضف تقييمك';
+    if (MINE) {
+      rating = MINE.rating || 0;
+      if (MINE.text) document.getElementById('benefit').value = MINE.text;
+      paintStars();
+    }
     if (!j.count) { sum.innerHTML = ''; box.innerHTML = '<div class="empty">لا توجد تقييمات بعد — كن أول من يقيّم هذا الكتاب.</div>'; return; }
     sum.innerHTML = `<div class="rate-summary">
         <div><div class="big num">${j.average}</div><div class="tiny muted">من 5</div></div>
         <div><div>${starRow(Math.round(j.average))}</div>
-        <div class="tiny muted">${M.fmt(j.count)} تقييمًا</div></div></div>`;
-    box.innerHTML = j.items.map(x => `<div class="review">
-        <div class="rhead"><span class="rname">${M.esc(x.name)}</span>${starRow(x.rating)}
+        <div class="tiny muted">${M.fmt(j.count)} تعليقًا</div></div></div>`;
+    box.innerHTML = j.items.map(x => `<div class="review${x.mine ? ' mine' : ''}">
+        <div class="rhead"><span class="rname">${M.esc(x.name)}${x.mine ? ' (أنت)' : ''}</span>${starRow(x.rating)}
           <span class="rdate num">${M.fmtDate(x.at)}</span></div>
         ${x.text ? `<p>${M.esc(x.text)}</p>` : ''}
       </div>`).join('');

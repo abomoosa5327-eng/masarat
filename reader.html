@@ -13,6 +13,17 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="assets/css/style.css">
+<style>
+  #stageInner{width:100%;display:flex;flex-direction:column;align-items:center}
+  .pagebox.sprite{position:relative;overflow:hidden;width:100%}
+  .pagebox.sprite img{position:absolute;inset-inline:0;top:0;width:100%;height:auto;will-change:transform;transition:transform .18s ease}
+  .pagebox.zoom{max-width:min(1400px,150vw)}
+  .counter{background:#fff;border-radius:18px;padding:26px 22px;max-width:520px;margin:0 auto;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+  .counter .big{font-family:var(--display);font-size:52px;color:var(--blue);line-height:1.1}
+  .counter .lbl{color:var(--slate);font-size:14px;margin-bottom:14px}
+  .counter .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .counter input{width:90px;text-align:center;direction:ltr}
+</style>
 </head>
 <body class="reader">
 <script src="assets/js/core.js"></script>
@@ -25,8 +36,9 @@
 </div></div>
 
 <div class="stage">
-  <div class="pagebox" id="pagebox"><img id="pageImg" alt="صفحة الكتاب"></div>
-  <p class="tiny" style="color:#9FB3CC;margin-top:14px" id="hint">استخدم الأسهم أو اسحب الصفحة للتنقل</p>
+  <div id="peekBar" style="display:none"></div>
+  <div id="stageInner"></div>
+  <p class="tiny" style="color:#9FB3CC;margin-top:14px" id="hint">استخدم الأسهم أو اسحب الصفحة للتنقل · اضغط على الصفحة للتكبير</p>
 </div>
 
 <div class="pager"><div class="in">
@@ -40,41 +52,162 @@
 <script>
 const params = new URLSearchParams(location.search);
 const slug = params.get('book');
-let BOOK = null, page = 1, readSet = new Set();
+let PEEK = params.get('peek') === '1';   // فتح من البحث: لا يُحسب في التقدم
+let BOOK = null, page = 1, readSet = new Set(), B = 8, curBundle = -1, loadedBundle = -1;
 document.getElementById('backIcon').innerHTML = icon('arrowR');
+const box = () => document.getElementById('pagebox');
 
-const src = p => `books/${BOOK.id}/p-${String(p).padStart(4, '0')}.${BOOK.ext}`;
-function paint() {
-  const box = document.getElementById('pagebox');
-  box.classList.add('loading');
-  const img = document.getElementById('pageImg');
-  img.onload = () => box.classList.remove('loading');
-  img.src = src(page);
-  document.getElementById('jump').value = page;
+function bundleSrc(i) { return `books/${BOOK.id}/b-${String(i).padStart(4, '0')}.webp`; }
+const plainSrc = p => `books/${BOOK.id}/p-${String(p).padStart(4, '0')}.${BOOK.ext || 'webp'}`;
+
+function paintProgress() {
   document.getElementById('cnt').textContent = `${M.fmt(page)} / ${M.fmt(BOOK.pages)}`;
-  document.getElementById('bar').style.width = (page / BOOK.pages * 100) + '%';
+  const jp = document.getElementById('jump'); if (jp) jp.value = page;
+  document.getElementById('bar').style.width = Math.min(100, page / BOOK.pages * 100) + '%';
   document.getElementById('prev').disabled = page <= 1;
   document.getElementById('next').disabled = page >= BOOK.pages;
-  const pre = new Image(); if (page < BOOK.pages) pre.src = src(page + 1);
-  M.markPage(BOOK.id, page); readSet.add(page);
   document.getElementById('finishBtn').style.display = readSet.size >= BOOK.pages ? '' : 'none';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
   try { history.replaceState(null, '', `?book=${BOOK.id}&p=${page}`); } catch (e) {}
 }
-const go = p => { page = Math.min(Math.max(1, p), BOOK.pages); paint(); };
+
+function markRead() {
+  if (PEEK) return;            // وضع البحث: لا تسجيل تقدم
+  M.markPage(BOOK.id, page); readSet.add(page);
+}
+
+/* ——— كتب المنصة (صور صفحات مجمّعة في ملفات) ——— */
+function paintSprite() {
+  const b = Math.floor((page - 1) / B) + 1, idx = (page - 1) % B;
+  const el = box();
+  if (!el) return;
+  el.classList.remove('loading');
+  const img = el.querySelector('img');
+  if (b !== curBundle) {
+    curBundle = b;
+    el.classList.add('loading');
+    img.onload = () => {
+      el.classList.remove('loading');
+      const h = img.naturalHeight / B;
+      el.style.aspectRatio = img.naturalWidth + ' / ' + h;
+      img.style.transform = `translateY(-${(idx * 100 / B)}%)`;
+      loadedBundle = b;
+    };
+    img.onerror = () => { el.classList.remove('loading'); };
+    img.src = bundleSrc(b);
+  } else {
+    img.style.transform = `translateY(-${(idx * 100 / B)}%)`;
+  }
+  if (idx >= B - 2 && b * B < BOOK.pages) { const pre = new Image(); pre.src = bundleSrc(b + 1); }
+  paintProgress();
+}
+
+function paintPlain() {
+  const el = box();
+  el.classList.add('loading');
+  const img = el.querySelector('img');
+  img.onload = () => el.classList.remove('loading');
+  img.src = plainSrc(page);
+  if (page < BOOK.pages) { const pre = new Image(); pre.src = plainSrc(page + 1); }
+  paintProgress();
+}
+
+/* ——— الكتب الخاصة: تسجيل الصفحات ——— */
+function paintCustom() {
+  const st = M.bookState(BOOK.id);
+  const read = st.read.length;
+  const lastPage = st.last || 1;
+  document.getElementById('stageInner').innerHTML = `
+    <div class="counter">
+      <div class="lbl">سجّل ما قرأته من «${M.esc(BOOK.title)}»</div>
+      <div class="big num">${M.fmt(read)}</div>
+      <div class="lbl">من ${M.fmt(BOOK.pages)} صفحة · آخر موضع ${M.fmt(lastPage)}</div>
+      <div class="bar" style="margin:14px 0 6px"><i style="width:${Math.min(100, read / BOOK.pages * 100)}%"></i></div>
+      <div class="row">
+        <button class="btn sm gold" data-add="1">+ صفحة</button>
+        <button class="btn sm gold" data-add="5">+ ٥ صفحات</button>
+        <button class="btn sm gold" data-add="10">+ ١٠ صفحات</button>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <input class="i num" id="upto" inputmode="numeric" placeholder="صفحة">
+        <button class="btn sm line" id="uptoBtn">سجّل حتى هذه الصفحة</button>
+      </div>
+      <p class="tiny muted" style="margin:12px 0 0">تُحسب كل صفحة تسجّلها في رصيدك اليومي والأسبوعي والشهري والسنوي.</p>
+    </div>`;
+  document.querySelectorAll('[data-add]').forEach(b => b.onclick = () => {
+    const n = Number(b.dataset.add);
+    for (let i = 0; i < n; i++) {
+      const p = st.last || 1;
+      if (p > BOOK.pages) break;
+      M.markPage(BOOK.id, p); readSet.add(p);
+      st.last = p + 1; M.save();
+    }
+    paintCustom();
+  });
+  document.getElementById('uptoBtn').onclick = () => {
+    const v = Math.min(BOOK.pages, Math.max(1, Number(document.getElementById('upto').value) || 0));
+    const from = st.last || 1;
+    for (let p = from; p <= v; p++) { M.markPage(BOOK.id, p); readSet.add(p); }
+    st.last = Math.max(st.last || 1, v + 1); M.save();
+    paintCustom();
+  };
+  document.getElementById('total').textContent = M.fmt(BOOK.pages);
+  document.getElementById('cnt').textContent = `${M.fmt(st.read.length)} / ${M.fmt(BOOK.pages)}`;
+  document.getElementById('bar').style.width = Math.min(100, st.read.length / BOOK.pages * 100) + '%';
+  document.getElementById('pager').style.display = 'none';
+  document.getElementById('hint').textContent = 'كل صفحة تسجّلها تُضاف إلى إنجازك.';
+}
+
+const go = p => {
+  page = Math.min(Math.max(1, p), BOOK.pages);
+  if (BOOK.custom) return;
+  markRead();
+  if (BOOK.bundle) paintSprite(); else paintPlain();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
 
 (async () => {
   const data = await (await fetch('data/books.json')).json();
-  BOOK = data.books.find(b => b.id === slug);
+  BOOK = data.books.find(b => b.id === slug) || M.customById(slug);
   if (!BOOK) { document.getElementById('bTitle').textContent = 'الكتاب غير موجود'; return; }
+  if (!BOOK.custom) BOOK = Object.assign({}, BOOK, { bundle: BOOK.bundle || 0 });
+  B = BOOK.bundle || 8;
   document.title = BOOK.title + ' — مسارين';
   document.getElementById('bTitle').textContent = BOOK.title;
-  document.getElementById('backLink').href = 'book.html?id=' + encodeURIComponent(BOOK.id);
+  document.getElementById('backLink').href = BOOK.custom ? 'custom.html' : 'book.html?id=' + encodeURIComponent(BOOK.id);
   document.getElementById('total').textContent = M.fmt(BOOK.pages);
   const s = M.bookState(BOOK.id);
   readSet = new Set(s.read);
   page = Math.min(Number(params.get('p')) || s.last || 1, BOOK.pages);
-  paint();
+
+  if (PEEK) {
+    const pb = document.getElementById('peekBar');
+    pb.style.display = 'block';
+    pb.innerHTML = `<div class="notice blue" style="max-width:640px;margin:0 auto 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center">
+      <span>أنت في وضع البحث: الصفحة مفتوحة للاطلاع فقط، ولا تُحسب في تقدمك.</span>
+      <button class="btn sm" id="startHere">ابدأ القراءة من هنا</button></div>`;
+    document.getElementById('startHere').onclick = () => {
+      PEEK = false; markRead();
+      pb.style.display = 'none';
+      try { history.replaceState(null, '', `?book=${BOOK.id}&p=${page}`); } catch (e) {}
+      paintProgress();
+    };
+  }
+  if (BOOK.custom) {
+    document.getElementById('pager').id = 'pager';
+    paintCustom();
+    return;
+  }
+  if (!document.getElementById('pager')) document.querySelector('.pager').id = 'pager';
+
+  document.getElementById('stageInner').innerHTML = `<div class="pagebox ${BOOK.bundle ? 'sprite' : ''}" id="pagebox"><img id="pageImg" alt="صفحة الكتاب"></div>`;
+  if (BOOK.bundle) {
+    const el = box();
+    el.style.aspectRatio = '640 / 900';
+    el.addEventListener('click', () => el.classList.toggle('zoom'));
+    go(page);
+  } else {
+    go(page);
+  }
 
   document.getElementById('next').onclick = () => go(page + 1);
   document.getElementById('prev').onclick = () => go(page - 1);
@@ -84,7 +217,7 @@ const go = p => { page = Math.min(Math.max(1, p), BOOK.pages); paint(); };
     if (e.key === 'ArrowRight') go(page - 1);
   });
   let x0 = null;
-  const st = document.getElementById('pagebox');
+  const st = document.getElementById('stageInner');
   st.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
   st.addEventListener('touchend', e => {
     if (x0 === null) return;
@@ -116,9 +249,9 @@ function oathModal() {
       <button class="btn ghost" onclick="closeModal('oath')">إلغاء</button>
     </div>
   </div></div>`);
-  const ok = document.getElementById('oathOk'), go = document.getElementById('oathGo');
-  ok.onchange = () => go.disabled = !ok.checked;
-  go.onclick = () => {
+  const ok = document.getElementById('oathOk'), btn = document.getElementById('oathGo');
+  ok.onchange = () => btn.disabled = !ok.checked;
+  btn.onclick = () => {
     const nm = document.getElementById('oathName').value.trim();
     if (!nm) { document.getElementById('oathName').focus(); return; }
     M.setName(nm);
@@ -133,20 +266,21 @@ function oathModal() {
 }
 
 function rateModal(cert) {
+  const mine = (M.bookState(BOOK.id).rating || 0);
   document.body.insertAdjacentHTML('beforeend', `
   <div class="modal open" id="rate"><div class="box">
     <h3>قيّم الأثر الذي استفدت منه</h3>
-    <p class="muted small">يظهر تقييمك لكل المشاركين تحت صفحة الكتاب.</p>
+    <p class="muted small">تقييم واحد لكل قارئ، ويظهر لكل المشاركين تحت صفحة الكتاب، ويمكنك تعديله لاحقًا.</p>
     <div class="field"><label class="f">تقييمك للكتاب</label>
-      <div class="stars" id="stars">${[1, 2, 3, 4, 5].map(i => `<button data-v="${i}">${icon('star')}</button>`).join('')}</div></div>
+      <div class="stars" id="stars">${[1, 2, 3, 4, 5].map(i => `<button data-v="${i}" class="${i <= mine ? 'on' : ''}">${icon('star')}</button>`).join('')}</div></div>
     <div class="field"><label class="f">ماذا استفدت من هذا الكتاب؟</label>
-      <textarea class="i" id="benefit" placeholder="اكتب أثر الكتاب فيك، أو فائدة وقفت عليها…"></textarea></div>
+      <textarea class="i" id="benefit" placeholder="اكتب أثر الكتاب فيك، أو فائدة وقفت عليها…">${M.esc(M.bookState(BOOK.id).benefit || '')}</textarea></div>
     <div class="actions">
       <button class="btn gold" id="saveRate">حفظ وإظهار الشهادة</button>
       <button class="btn ghost" onclick="location.href='cert.html?id=${cert.id}'">تخطّي</button>
     </div>
   </div></div>`);
-  let rating = 0;
+  let rating = mine;
   const stars = document.getElementById('stars');
   stars.querySelectorAll('button').forEach(b => b.onclick = () => {
     rating = Number(b.dataset.v);
@@ -157,8 +291,8 @@ function rateModal(cert) {
     const s = M.bookState(BOOK.id); s.rating = rating; s.benefit = text; M.save();
     try {
       await fetch('/api/reviews', {
-        method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ book: BOOK.id, name: M.name(), rating, text })
+        method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + Auth.get() },
+        body: JSON.stringify({ book: BOOK.id, rating, text })
       });
     } catch (e) {}
     location.href = 'cert.html?id=' + cert.id;

@@ -74,6 +74,14 @@
       <div class="sec-head" style="margin-bottom:14px"><div><h2 style="font-size:22px">حسابي</h2>
         <p style="margin:0">مسجّل الدخول باسم <b id="accName">—</b> · <span class="pill" id="accUser" dir="ltr">—</span></p></div></div>
       <div class="stats" id="accStats" style="margin:16px 0"></div>
+      <div style="display:flex;align-items:center;gap:14px;margin:4px 0 18px;flex-wrap:wrap">
+        <span id="accAvatar"></span>
+        <div>
+          <label class="f" style="margin:0 0 6px">الصورة الشخصية</label>
+          <input type="file" accept="image/*" id="avatarFile" class="i" style="padding:9px;max-width:260px">
+          <div class="hint">تظهر بجوار اسمك في الترويسة. تُضغط تلقائيًا.</div>
+        </div>
+      </div>
       <div class="actions" style="display:flex;gap:10px;flex-wrap:wrap">
         <a class="btn" href="achievements.html">إنجازاتي وشهاداتي</a>
         <a class="btn ghost" href="index.html">الرئيسية</a>
@@ -145,6 +153,22 @@ document.getElementById('formLog').addEventListener('submit', async e => {
   document.getElementById('authCard').style.display = 'none';
   document.getElementById('accCard').style.display = '';
   document.getElementById('accName').textContent = r.user.name;
+  const av = document.getElementById('accAvatar');
+  if (av) av.innerHTML = M.avatarHtml('avatar');
+  const af = document.getElementById('avatarFile');
+  if (af) af.onchange = async () => {
+    const f = af.files[0]; if (!f) return;
+    const img = new Image();
+    img.onload = () => {
+      const max = 240, rr = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * rr); c.height = Math.round(img.height * rr);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      M.setAvatar(c.toDataURL('image/webp', 0.75));
+      location.reload();
+    };
+    img.src = URL.createObjectURL(f);
+  };
   document.getElementById('accUser').textContent = r.user.username;
   try { localStorage.setItem('masarayn.v2', JSON.stringify(r.state)); } catch (e) {}
   const s = M.sums();

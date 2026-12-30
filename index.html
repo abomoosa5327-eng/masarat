@@ -32,8 +32,8 @@
         <a class="btn ghost" href="listen.html">أضف محاضرة سمعتها</a>
       </div>
       <div class="tracks">
-        <div class="track"><span class="ti" id="t1"></span><span><b>المسار القرائي</b><span>كتب تُقرأ داخل المنصة صفحةً بعد صفحة، وقسم وتعهّد قبل الشهادة.</span></span></div>
-        <div class="track"><span class="ti" id="t2"></span><span><b>المسار السماعي</b><span>الصق رابط يوتيوب أو بودكاست، فيُحسب العنوان والمُلقي والمدة تلقائيًا.</span></span></div>
+        <div class="track t-read"><span class="ti" id="t1"></span><span><b>المسار القرائي</b><span>كتب تُقرأ داخل المنصة صفحةً بعد صفحة، وقسم وتعهّد قبل الشهادة.</span></span></div>
+        <div class="track t-listen"><span class="ti" id="t2"></span><span><b>المسار السماعي</b><span>الصق رابط يوتيوب أو بودكاست، فيُحسب العنوان والمُلقي والمدة تلقائيًا.</span></span></div>
       </div>
     </div>
     <div class="hero-art"><img src="assets/img/logo.jpg" alt="شعار مسارين"></div>
@@ -50,17 +50,18 @@
   </div>
 </section>
 
-<section class="section">
+<section class="band band-sky">
   <div class="wrap">
     <div class="sec-head">
       <div><span class="kicker">الأقسام</span><h2>أقسام المكتبة</h2>
-      <p>تتوسّع الأقسام مع الوقت؛ قسم القرآن وعلومه مفتوح الآن، وقسمَا الخلاصات العلمية والحديث وعلومه قيد الإعداد.</p></div>
+      <p>خمسة أقسام: القرآن وعلومه، الخلاصة العلمية (٢٤ مجلدًا)، الحديث وعلومه، الأعمال الكاملة، ومقرءاتك الخاصة.</p></div>
+      <a class="btn sm ghost" href="books.html">كل الكتب</a>
     </div>
     <div class="grid c3" id="sectionsRow"></div>
   </div>
 </section>
 
-<section class="section" style="background:linear-gradient(180deg,#fff,var(--cream))">
+<section class="section">
   <div class="wrap">
     <div class="sec-head">
       <div><span class="kicker">المكتبة</span><h2>كتب مقترحة للبدء</h2></div>
@@ -70,24 +71,24 @@
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="sec-head"><div><span class="kicker">كيف تعمل</span><h2>أربع خطوات إلى شهادتك</h2></div></div>
-    <div class="grid c4" id="steps"></div>
-  </div>
-</section>
-
 <section class="section" style="padding-top:0">
   <div class="wrap">
-    <div class="card" style="background:linear-gradient(135deg,#0A1F44,#003595);color:#fff;border:0;padding:34px">
+    <div class="cta-band">
       <div class="grid c2" style="align-items:center">
         <div>
-          <h2 style="color:#fff;margin-bottom:8px">سمعت محاضرة اليوم؟ وثّقها في دقيقة</h2>
-          <p style="color:var(--slate);margin:0">الصق رابط المحاضرة من يوتيوب أو البودكاست، وسيظهر عنوانها ومُلقيها ومدتها، وتُضاف دقائقها إلى رصيدك وتصدر لك شهادتها.</p>
+          <h2>سمعت محاضرة اليوم؟ وثّقها في دقيقة</h2>
+          <p>الصق رابط المحاضرة من يوتيوب أو البودكاست، وسيظهر عنوانها ومُلقيها ومدتها، وتُضاف دقائقها إلى رصيدك وتصدر لك شهادتها.</p>
         </div>
         <div style="text-align:left"><a class="btn gold" href="listen.html">أضف محاضرة الآن</a></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="band band-sand">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="kicker">كيف تعمل</span><h2>أربع خطوات إلى شهادتك</h2></div></div>
+    <div class="grid c4" id="steps"></div>
   </div>
 </section>
 
@@ -104,34 +105,45 @@ document.getElementById('steps').innerHTML = [
 
 (async () => {
   const s = M.sums();
-  const cell = (k, p, m, gold) => `<div class="stat ${gold ? 'gold' : ''}"><div class="k">${k}</div>
-      <div class="v num">${M.fmt(p)}</div><div class="u">صفحة · ${M.fmtDur(m)} سماع</div></div>`;
+  const d = M.load();
+  const cell = (k, p, m, cls, sub) => `<div class="stat ${cls}"><div class="k">${k}</div>
+      <div class="v num">${M.fmt(p)}</div><div class="u">صفحة · ${M.fmtDur(m)} سماع</div>
+      <div class="tiny muted" style="margin-top:4px">${sub || ''}</div></div>`;
+  const now = new Date();
+  const wd = M.startOfWeek(now);
+  const fd = d2 => `${d2.getDate()}/${d2.getMonth() + 1}`;
   document.getElementById('statsRow').innerHTML =
-    cell('اليوم', s.today.pages, s.today.minutes, true) + cell('هذا الأسبوع', s.week.pages, s.week.minutes) +
-    cell('هذا الشهر', s.month.pages, s.month.minutes) + cell('هذه السنة', s.year.pages, s.year.minutes);
+    cell('اليوم', s.today.pages, s.today.minutes, 't-today', `تاريخ اليوم ${fd(now)}`) +
+    cell('هذا الأسبوع', s.week.pages, s.week.minutes, 't-week', `من ${fd(wd)} إلى ${fd(now)}`) +
+    cell('هذا الشهر', s.month.pages, s.month.minutes, 't-month', `شهر ${now.getMonth() + 1} / ${now.getFullYear()}`) +
+    cell('هذه السنة', s.year.pages, s.year.minutes, 't-year', `سنة ${now.getFullYear()}`);
 
-  document.getElementById('sectionsRow').innerHTML = [
-    { t: 'القرآن وعلومه', d: 'تفسير وعلوم قرآن وآداب حملة القرآن', n: 16, open: true },
-    { t: 'الخلاصات العلمية', d: 'خلاصات الكتب العلمية', n: 0, open: false },
-    { t: 'الحديث وعلومه', d: 'متون وشروح ومصطلح', n: 0, open: false }
-  ].map(x => `<div class="card">
-      <div class="ic">${icon(x.open ? 'book' : 'clock')}</div>
-      <h3>${x.t}</h3><p class="small muted">${x.d}</p>
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px">
-        <span class="pill ${x.open ? 'ok' : ''}">${x.open ? x.n + ' كتابًا متاحًا' : 'قيد الإعداد'}</span>
-        ${x.open ? '<a class="btn sm ghost" href="books.html">تصفّح</a>' : ''}
-      </div></div>`).join('');
+  let data = { books: [], sections: [] };
+  try { data = await (await fetch('data/books.json')).json(); } catch (e) {}
+  const counts = {};
+  (data.books || []).forEach(b => counts[b.section] = (counts[b.section] || 0) + 1);
+  const mine = M.customs().length;
+  document.getElementById('sectionsRow').innerHTML = (data.sections || []).map(sec => {
+    const n = sec.id === 'mine' ? mine : (sec.id === 'works' ? 0 : (counts[sec.id] || 0));
+    const href = sec.page ? sec.page : (sec.collection ? `collection.html?id=${sec.collection}` : `books.html`);
+    const label = sec.id === 'mine' ? (n ? `${n} كتابًا أضفتها` : 'أضف أول كتاب') :
+      (sec.id === 'works' ? 'مؤلفون وكتبهم' : `${M.fmt(n)} مجلدًا متاحًا`);
+    return `<div class="card">
+      <div class="ic">${icon(sec.icon || 'book')}</div>
+      <h3>${M.esc(sec.title)}</h3><p class="small muted">${M.esc(sec.desc)}</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:8px">
+        <span class="pill ${sec.id === 'mine' ? 'lilac' : ''}">${label}</span>
+        <a class="btn sm ghost" href="${href}">تصفّح</a>
+      </div></div>`;
+  }).join('');
 
-  try {
-    const data = await (await fetch('data/books.json')).json();
-    document.getElementById('featured').innerHTML = data.books.slice(0, 4).map(b => `
+  document.getElementById('featured').innerHTML = (data.books || []).slice(0, 4).map(b => `
       <a class="bookcard" href="book.html?id=${encodeURIComponent(b.id)}">
         <div class="thumb"><img loading="lazy" src="${b.cover}" alt="${M.esc(b.title)}"></div>
         <div class="body"><div class="t">${M.esc(b.title)}</div>
           <div class="a">${M.esc(b.author || 'قسم القرآن وعلومه')}</div>
           <div class="meta"><span>${M.fmt(b.pages)} صفحة</span><span class="pill">اقرأ</span></div></div>
       </a>`).join('');
-  } catch (e) {}
 })();
 </script>
 </body>

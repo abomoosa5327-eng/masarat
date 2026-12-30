@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سجل القارئ — مسارين</title>
+<meta name="theme-color" content="#003595">
+<link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<script src="assets/js/core.js"></script>
+
+<section class="bookhero" style="padding:40px 0 36px">
+  <div class="wrap" id="head" style="grid-template-columns:1fr">
+    <div><span class="kicker">سجل القارئ</span><h1 id="uname">…</h1><p style="color:var(--slate);margin:0" id="usub">—</p></div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap"><div class="stats" id="stats"></div></div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="grid c2" style="align-items:start">
+      <div>
+        <div class="sec-head"><div><h2>ما قرأه</h2><p>الكتب التي قرأها أو يقرأها الآن.</p></div></div>
+        <div id="books"></div>
+      </div>
+      <div>
+        <div class="sec-head"><div><h2>تعليقاته</h2><p>ما كتبه تحت الكتب.</p></div></div>
+        <div id="revs"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>شهاداته</h2></div></div>
+    <div id="certs"></div>
+  </div>
+</section>
+
+<script>
+paintChrome('none');
+const u = new URLSearchParams(location.search).get('u');
+(async () => {
+  let data = { books: [] };
+  try { data = await (await fetch('data/books.json')).json(); } catch (e) {}
+  const byId = {};
+  data.books.forEach(b => byId[b.id] = b);
+  let j;
+  try { j = await (await fetch('/api/profile?u=' + encodeURIComponent(u || ''))).json(); }
+  catch (e) { j = { ok: false }; }
+  if (!j.ok) {
+    document.getElementById('uname').textContent = 'السجل غير متاح';
+    document.getElementById('usub').textContent = j.error === 'not_found' ? 'لا يوجد قارئ بهذا الاسم.' : 'تعذّر تحميل السجل.';
+    return;
+  }
+  document.title = j.user.name + ' — مسارين';
+  document.getElementById('uname').textContent = j.user.name;
+  document.getElementById('usub').textContent = '@' + j.user.username + ' · عضو منذ ' + M.fmtDate(j.user.joined);
+  document.getElementById('stats').innerHTML = `
+    <div class="stat t-today"><div class="k">الصفحات</div><div class="v num">${M.fmt(j.totals.pages)}</div><div class="u">صفحة مقروءة</div></div>
+    <div class="stat t-week"><div class="k">دقائق السماع</div><div class="v num">${M.fmt(j.totals.minutes)}</div><div class="u">${M.fmtDur(j.totals.minutes)}</div></div>
+    <div class="stat t-month"><div class="k">الكتب</div><div class="v num">${M.fmt(j.books.length)}</div><div class="u">كتابًا بدأه</div></div>
+    <div class="stat t-year"><div class="k">الشهادات</div><div class="v num">${M.fmt(j.totals.certs)}</div><div class="u">شهادة موثّقة</div></div>`;
+
+  document.getElementById('books').innerHTML = j.books.length ? j.books.map(x => {
+    const b = byId[x.id];
+    const title = b ? b.title : (x.id.indexOf('c') === 0 ? 'كتاب خاص' : x.id);
+    const pages = b ? b.pages : x.read;
+    const pct = pages ? Math.round(x.read / pages * 100) : 0;
+    return `<a class="vol" href="${b ? 'book.html?id=' + encodeURIComponent(x.id) : '#'}">
+      <span class="n">${x.finished ? '✓' : pct + '%'}</span>
+      <span class="tt"><b>${M.esc(title)}</b><span>${M.fmt(x.read)} من ${M.fmt(pages)} صفحة</span></span>
+      <span class="pct">${x.finished ? 'مكتمل' : 'قيد القراءة'}</span></a>`;
+  }).join('') : '<div class="empty">لم يبدأ كتابًا بعد.</div>';
+
+  document.getElementById('revs').innerHTML = j.reviews.length ? j.reviews.map(r => {
+    const b = byId[r.book];
+    return `<div class="review"><div class="rhead"><span class="rname">${M.esc(b ? b.title : r.book)}</span>${starRow(r.rating)}
+      <span class="rdate num">${M.fmtDate(r.at)}</span></div>${r.text ? `<p>${M.esc(r.text)}</p>` : ''}</div>`;
+  }).join('') : '<div class="empty">لا تعليقات بعد.</div>';
+
+  document.getElementById('certs').innerHTML = j.certs.length ? `<table class="t"><thead><tr><th>الشهادة</th><th>النوع</th><th>التاريخ</th><th>رقم التوثيق</th></tr></thead><tbody>
+    ${j.certs.map(c => `<tr><td>${M.esc(c.title)}</td><td class="small">${c.kind === 'book' ? 'كتاب' : 'محاضرة'}</td>
+      <td class="num small">${M.fmtDate(c.date)}</td><td class="num tiny">${M.esc(c.code || '')}</td></tr>`).join('')}
+    </tbody></table>` : '<div class="empty">لا شهادات بعد.</div>';
+})();
+</script>
+</body>
+</html>

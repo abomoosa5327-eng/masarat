@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اسألني — بحث داخل الكتب</title>
+<meta name="theme-color" content="#003595">
+<link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<script src="assets/js/core.js"></script>
+
+<section class="bookhero" style="padding:40px 0 34px">
+  <div class="wrap" style="grid-template-columns:1fr">
+    <div>
+      <span class="kicker">اسألني</span>
+      <h1>ابحث داخل الكتب</h1>
+      <p style="color:var(--slate);max-width:62ch;margin:0">اكتب كلمة أو جملة، فتظهر لك الصفحات التي وردت فيها من الكتب، وتفتح الصفحة نفسها مباشرة.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:26px">
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="search"><span id="sicon"></span><input id="q" placeholder="مثال: بر الوالدين · الإخلاص · صلاة الجماعة"></div>
+      <button class="btn" id="go">ابحث</button>
+    </div>
+    <p class="tiny muted" id="note" style="margin:-10px 0 22px"></p>
+    <div id="out"></div>
+  </div>
+</section>
+
+<script>
+paintChrome('library');
+document.getElementById('sicon').innerHTML = icon('search');
+let MAN = null;
+
+const norm = s => String(s || '')
+  .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+  .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ة/g, 'ه')
+  .replace(/[^\u0621-\u064a0-9a-zA-Z ]/g, ' ')
+  .toLowerCase();
+
+async function manifest() {
+  if (MAN) return MAN;
+  try { MAN = await (await fetch('data/search/manifest.json')).json(); } catch (e) { MAN = { books: [], shards: {}, letters: {} }; }
+  return MAN;
+}
+
+const CACHE = {};
+function li(ch) { return (MAN.letters || {})[ch]; }
+
+async function shardFor(token) {
+  const L = MAN.letters || {}, T = MAN.tree || {};
+  const a = L[token[0]], b = L[token[1] !== undefined ? token[1] : token[0]];
+  if (a === undefined || b === undefined) return {};
+  const key = a + b;
+  let node = T[key];
+  let i = 2;
+  while (node && !node.leaf) {
+    const ch = token[i] !== undefined ? token[i] : '_';
+    const c = L[ch];
+    if (c === undefined) return {};
+    node = node[c];
+    i++;
+  }
+  if (!node || !node.leaf) return {};
+  if (CACHE[node.leaf]) return CACHE[node.leaf];
+  try {
+    CACHE[node.leaf] = await (await fetch('data/search/' + node.leaf + '.json')).json();
+  } catch (e) { CACHE[node.leaf] = {}; }
+  return CACHE[node.leaf];
+}
+
+async function search(q) {
+  const out = document.getElementById('out');
+  const man = await manifest();
+  const tokens = norm(q).split(/\s+/).filter(t => t.length >= 3);
+  if (!tokens.length) { out.innerHTML = '<div class="empty">اكتب كلمة من ثلاثة أحرف على الأقل.</div>'; return; }
+  if (!man.books.length) { out.innerHTML = '<div class="empty">فهرس البحث قيد التجهيز — تُضاف الكتب تدريجيًا.</div>'; return; }
+  out.innerHTML = '<div class="empty">جارٍ البحث…</div>';
+  let hits = null;
+  for (const t of tokens) {
+    const shard = await shardFor(t);
+    const set = new Set(shard[t] || []);
+    hits = hits === null ? set : new Set([...hits].filter(x => set.has(x)));
+    if (!hits.size) break;
+  }
+  const list = [...(hits || [])].slice(0, 200);
+  if (!list.length) { out.innerHTML = `<div class="empty">لا نتائج عن «${M.esc(q)}» في الكتب.</div>`; return; }
+  const byBook = {};
+  list.forEach(pair => {
+    const parts = pair.split(':');
+    (byBook[parts[0]] = byBook[parts[0]] || []).push(Number(parts[1]));
+  });
+  out.innerHTML = Object.keys(byBook).map(bi => {
+    const b = man.books[Number(bi)];
+    if (!b) return '';
+    const pages = byBook[bi].sort((x, y) => x - y);
+    return `<div class="card" style="margin-bottom:16px">
+      <h3 style="margin-bottom:4px">${M.esc(b.title)}</h3>
+      <p class="tiny muted" style="margin:0 0 12px">${M.fmt(pages.length)} صفحة مطابقة</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${pages.slice(0, 40).map(p => `<a class="chip" href="reader.html?book=${encodeURIComponent(b.id)}&p=${p}&peek=1">صفحة ${M.fmt(p)}</a>`).join('')}
+      </div></div>`;
+  }).join('');
+}
+
+document.getElementById('go').onclick = () => search(document.getElementById('q').value);
+document.getElementById('q').addEventListener('keydown', e => { if (e.key === 'Enter') search(e.target.value); });
+(async () => {
+  const man = await manifest();
+  const pages = (man.books || []).reduce((s, b) => s + (b.pages || 0), 0);
+  document.getElementById('note').textContent = man.books.length
+    ? `البحث يعمل داخل كل كتب المنصة: ${M.fmt(man.books.length)} كتابًا · ${M.fmt(pages)} صفحة مفروزة نصيًا.`
+    : 'فهرس البحث قيد التجهيز.';
+})();
+</script>
+</body>
+</html>
