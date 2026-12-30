@@ -560,3 +560,11 @@ html,body{max-width:100%;overflow-x:hidden}
 .vol{min-width:0}
 .vol .tt{min-width:0}
 .t{width:100%;table-layout:auto}
+/* جداول: بلا تقطيع كلمات، وتمرير داخلي فقط */
+.t th,.t td{overflow-wrap:normal;word-break:normal;white-space:normal}
+.t th,.t td.num{white-space:nowrap}
+.card.deep .t,.card .t{width:100%}
+@media(max-width:520px){
+  .t th,.t td{padding:8px 6px;font-size:12.5px}
+  .card.deep:has(.t){overflow-x:auto}
+}
