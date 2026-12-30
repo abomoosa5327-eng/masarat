@@ -106,7 +106,7 @@ function render() {
   document.getElementById('count').textContent = `${M.fmt(list.length)} كتابًا` + (list.length > LIMIT ? ` — يُعرض ${M.fmt(shown.length)}` : '');
   const mw = document.getElementById('more');
   mw.style.display = list.length > LIMIT ? '' : 'none';
-  document.getElementById('moreBtn').textContent = `المزيد (${M.fmt(Math.min(LIMIT, list.length) - shown.length)} متبقٍ)`;
+  document.getElementById('moreBtn').textContent = `المزيد (${M.fmt(list.length - shown.length)} متبقٍ)`;
 }
 
 (async () => {
