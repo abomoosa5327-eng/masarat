@@ -569,3 +569,4 @@ html,body{max-width:100%;overflow-x:hidden}
   .card.deep:has(.t){overflow-x:auto}
 }
 .card.deep .t td,.card.deep .t th{white-space:nowrap}
+@media(max-width:520px){#board th:nth-child(5),#board td:nth-child(5){display:none}}
