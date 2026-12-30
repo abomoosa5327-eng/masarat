@@ -568,3 +568,4 @@ html,body{max-width:100%;overflow-x:hidden}
   .t th,.t td{padding:8px 6px;font-size:12.5px}
   .card.deep:has(.t){overflow-x:auto}
 }
+.card.deep .t td,.card.deep .t th{white-space:nowrap}
