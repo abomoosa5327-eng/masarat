@@ -199,6 +199,7 @@ function paintChrome(active) {
       <a href="books.html">المكتبة القرائية</a>
       <a href="listen.html">المحاضرات السماعية</a>
       <a href="achievements.html">إنجازاتي وشهاداتي</a>
+      <a href="participants.html">إنجازات المشاركين وتقييماتهم</a>
     </div>
     <div class="fcol">
       <h4>ملفي</h4>

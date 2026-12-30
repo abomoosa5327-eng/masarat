@@ -497,3 +497,59 @@ body{
 .who .avatar.has-img{width:32px;height:32px}
 .who.mobi .avatar.has-img{width:34px;height:34px}
 .review.mine{border-color:var(--sky-9);background:linear-gradient(170deg,#F7FCFF,#EDF7FE)}
+
+/* ====== الهوية الزرقاء: أول الصفحة وآخرها ====== */
+.hero,.bookhero{
+  background:linear-gradient(160deg,#0C4D97 0%,#0A4B8F 42%,#032A62 100%)!important;
+  border-bottom:0!important;color:#fff}
+.hero::before,.bookhero::before{opacity:.35}
+.hero h1,.hero h1 em,.bookhero h1{color:#fff!important}
+.hero .lead,.bookhero p,.bookhero .kicker{color:rgba(255,255,255,.9)!important}
+.hero .badge{color:var(--gold-11)}
+.hero .badge::before{background:var(--gold-11)}
+.hero .track{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
+.hero .track b,.hero .track span{color:#fff}
+.hero .track .ti{background:rgba(255,255,255,.16);color:#fff}
+.hero-art img{box-shadow:0 30px 60px -22px rgba(0,0,0,.5);border:6px solid rgba(255,255,255,.14)}
+.bookhero .btn.ghost,.hero .btn.ghost{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.34);color:#fff}
+.bookhero .btn.ghost:hover,.hero .btn.ghost:hover{background:rgba(255,255,255,.24);color:#fff}
+.bookhero .kpi,.bookhero .kpis span{color:#fff}
+footer.site{background:linear-gradient(160deg,#0C4D97,#032A62)!important;color:rgba(255,255,255,.86);border-top:0}
+footer.site h4,footer.site b{color:#fff}
+footer.site a{color:rgba(255,255,255,.84)}
+footer.site a:hover{color:#fff}
+footer.site .copy{border-top:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.7)}
+/* مربعات زرقاء غامقة على خلفية بيضاء */
+.card.deep,.card.tint-deep{background:linear-gradient(170deg,#0C4D97,#032A62);border-color:rgba(255,255,255,.14);color:#fff}
+.card.deep h1,.card.deep h2,.card.deep h3,.card.deep h4,.card.tint-deep h1,.card.tint-deep h2,.card.tint-deep h3,.card.tint-deep h4{color:#fff}
+.card.deep p,.card.deep .small,.card.deep .tiny,.card.deep .muted,.card.tint-deep p,.card.tint-deep .small,.card.tint-deep .tiny,.card.tint-deep .muted{color:rgba(255,255,255,.82)}
+.card.deep .ic,.card.tint-deep .ic{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.2)}
+.card.deep .btn.ghost,.card.tint-deep .btn.ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.card.deep a,.card.tint-deep a{color:#fff}
+.card.deep .pill,.card.tint-deep .pill{background:rgba(255,255,255,.16);color:#fff}
+/* شريط أزرق أسفل الصفحة */
+.band-blue{background:linear-gradient(160deg,#0C4D97,#032A62);color:#fff}
+.band-blue h1,.band-blue h2,.band-blue h3,.band-blue .kicker{color:#fff}
+.band-blue p,.band-blue .small,.band-blue .tiny,.band-blue .muted{color:rgba(255,255,255,.86)}
+.band-blue .btn.ghost{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.34);color:#fff}
+/* زر المزيد */
+.moreWrap{display:flex;justify-content:center;margin-top:22px}
+/* إضافات الدفعة الثانية */
+.stat.deep{background:linear-gradient(170deg,#0C4D97,#032A62);border-color:rgba(255,255,255,.14);color:#fff}
+.stat.deep .k,.stat.deep .u{color:rgba(255,255,255,.82)}
+.stat.deep .v{color:#fff}
+.stat.deep .tiny,.stat.deep .muted{color:rgba(255,255,255,.72)!important}
+.card.deep table.t th,.card.deep table.t td{color:#fff;border-color:rgba(255,255,255,.16)}
+.card.deep table.t th{color:rgba(255,255,255,.75)}
+.card.deep .bar{background:rgba(255,255,255,.2)}
+.card.deep .bar i{background:var(--gold-11)}
+.card.deep .empty{color:rgba(255,255,255,.8)}
+.stars.static{display:inline-flex;gap:2px}
+.stars.static span{color:rgba(255,255,255,.35);display:inline-grid;place-items:center}
+.stars.static span.on{color:var(--gold-11)}
+.stars.static .ico{width:16px;height:16px}
+@media(max-width:520px){
+  .band-blue .wrap{gap:12px}
+  .band-blue h2{font-size:22px}
+  .card.deep{padding:16px}
+}

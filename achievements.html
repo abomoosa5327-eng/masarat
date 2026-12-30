@@ -48,7 +48,7 @@
       </div>
       <div>
         <div class="sec-head"><div><h2>لوحة المشاركين</h2></div></div>
-        <div class="card">
+        <div class="card deep">
           <table class="t" id="board"></table>
           <p class="tiny muted" style="margin:12px 0 0">ترتيب المشاركين على مستوى المنصة بحسب الصفحات المقروءة، ثم دقائق السماع.</p>
         </div>
@@ -78,13 +78,13 @@ paintChrome('ach');
     ${cell('هذا الشهر', s.month.pages, s.month.minutes, 't-month', `شهر ${now.getMonth() + 1} / ${now.getFullYear()}`)}
     ${cell('هذه السنة', s.year.pages, s.year.minutes, 't-year', `سنة ${now.getFullYear()}`)}`;
   function cell(k, p, m, cls, sub) {
-    return `<div class="stat ${cls || ''}"><div class="k">${k}</div><div class="v num">${M.fmt(p)}</div>
+    return `<div class="stat deep ${cls || ''}"><div class="k">${k}</div><div class="v num">${M.fmt(p)}</div>
       <div class="u">صفحة · ${M.fmtDur(m)} سماع</div>
       <div class="tiny muted" style="margin-top:4px">${sub || ''}</div></div>`;
   }
 
   const certs = d.certs;
-  document.getElementById('certs').innerHTML = certs.length ? `<table class="t certs">
+  document.getElementById('certs').innerHTML = certs.length ? `<div class="card deep" style="overflow-x:auto"><table class="t certs">
     <thead><tr><th>الشهادة</th><th>النوع</th><th>التاريخ</th><th>رقم التوثيق</th><th></th></tr></thead><tbody>
     ${certs.map(c => `<tr>
       <td>${M.esc(c.title)}<div class="tiny muted">${M.esc(c.subtitle || '')}</div></td>
@@ -92,12 +92,12 @@ paintChrome('ach');
       <td class="num small">${M.fmtDate(c.date)}</td>
       <td class="num tiny">${M.esc(c.code)}</td>
       <td><a class="btn sm ghost" href="cert.html?id=${c.id}">عرض</a></td></tr>`).join('')}
-    </tbody></table>` : '<div class="empty">لم تصدر شهادة بعد — أتمّ كتابًا أو وثّق محاضرة.</div>';
+    </tbody></table></div>` : '<div class="empty">لم تصدر شهادة بعد — أتمّ كتابًا أو وثّق محاضرة.</div>';
 
   const rows = M.allBooks(data.books).map(b => ({ b, st: d.books[b.id] })).filter(x => x.st && x.st.read.length > 0 && x.st.read.length < x.b.pages);
   document.getElementById('reading').innerHTML = rows.length ? `<div class="grid">${rows.map(({ b, st }) => {
     const pct = Math.round(st.read.length / b.pages * 100);
-    return `<a class="card flat" href="reader.html?book=${b.id}" style="display:block">
+    return `<a class="card deep" href="reader.html?book=${b.id}" style="display:block">
       <div style="display:flex;justify-content:space-between;gap:12px"><b>${M.esc(b.title)}</b><span class="small muted num">${pct}%</span></div>
       <div class="bar" style="margin-top:10px"><i style="width:${pct}%"></i></div>
       <div class="tiny muted" style="margin-top:6px">${M.fmt(st.read.length)} من ${M.fmt(b.pages)} صفحة</div></a>`;

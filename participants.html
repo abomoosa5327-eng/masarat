@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إنجازات وتقييمات المشاركين — مسارين</title>
+<meta name="description" content="لوحة المشاركين في مسارين: الصفحات المقروءة ودقائق السماع والشهادات، وأحدث تقييماتهم للكتب والمحاضرات.">
+<meta name="theme-color" content="#003595">
+<link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<script src="assets/js/core.js"></script>
+
+<section class="bookhero" style="padding:40px 0 42px">
+  <div class="wrap" style="grid-template-columns:1fr">
+    <div>
+      <span class="kicker">المشاركون</span>
+      <h1>إنجازات وتقييمات المشاركين</h1>
+      <p style="color:var(--slate);max-width:64ch;margin:0">مَن قرأ ومَن سمع، وما قاله القراء في الكتب والمحاضرات: الصفحات ودقائق السماع والشهادات، وأحدث التقييمات كما كتبها أصحابها.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="kicker">لوحة الإنجاز</span><h2>المتصدّرون في القراءة والسماع</h2>
+      <p class="small muted" style="margin:0">ترتيب بحسب الصفحات المقروءة، ثم دقائق السماع.</p></div></div>
+    <div class="card deep" id="boardCard">
+      <div style="overflow-x:auto"><table class="t" id="board"><tbody><tr><td>جارٍ التحميل…</td></tr></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="kicker">تقييمات</span><h2>أحدث ما قاله القراء</h2>
+      <p class="small muted" style="margin:0">تعليق واحد لكل قارئ على كل كتاب، يمكنه تعديله أو حذفه.</p></div></div>
+    <div class="grid c2" id="revs"></div>
+    <div class="moreWrap" id="revMore" style="display:none"><button class="btn ghost" id="revBtn">المزيد</button></div>
+  </div>
+</section>
+
+<section class="band-blue" style="padding:34px 0">
+  <div class="wrap" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+    <div><h2 style="margin:0 0 4px">أضف إنجازك أنت أيضًا</h2>
+      <p class="small" style="margin:0">اقرأ كتابًا داخل المنصة أو وثّق محاضرة سمعتها، وتظهر صفحاتك في اللوحة.</p></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn gold" href="books.html">ابدأ القراءة</a>
+      <a class="btn ghost" href="listen.html">وثّق محاضرة</a>
+    </div>
+  </div>
+</section>
+
+<script>
+paintChrome('part');
+const esc = M.esc;
+let BOOKS = {}, REVIEWS = [], SHOWN = 6;
+
+function stars(n) {
+  return `<span class="stars static">${[1,2,3,4,5].map(i => `<span class="${i <= n ? 'on' : ''}">${icon('star')}</span>`).join('')}</span>`;
+}
+
+function renderReviews() {
+  const box = document.getElementById('revs');
+  if (!REVIEWS.length) { box.innerHTML = '<div class="empty" style="grid-column:1/-1">لا تقييمات منشورة بعد — كن أول من يقيّم كتابًا.</div>'; document.getElementById('revMore').style.display = 'none'; return; }
+  box.innerHTML = REVIEWS.slice(0, SHOWN).map(x => {
+    const b = BOOKS[x.book];
+    const link = b ? `<a href="book.html?id=${encodeURIComponent(x.book)}">${esc(b.title)}</a>` : esc(x.book);
+    return `<div class="card deep">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap">
+        <div style="min-width:0"><b>${esc(x.name || 'قارئ')}</b>
+          <div class="tiny" style="opacity:.85">${link}</div></div>
+        ${x.rating ? stars(x.rating) : ''}
+      </div>
+      ${x.text ? `<p class="small" style="margin:10px 0 0">${esc(x.text)}</p>` : ''}
+      <div class="tiny" style="opacity:.75;margin-top:8px">${x.at ? M.fmtDate(new Date(x.at).toISOString()) : ''}</div>
+    </div>`;
+  }).join('');
+  const more = document.getElementById('revMore');
+  more.style.display = REVIEWS.length > SHOWN ? '' : 'none';
+}
+
+document.getElementById('revBtn').onclick = () => { SHOWN += 6; renderReviews(); };
+
+(async () => {
+  try { const b = await (await fetch('data/books.json')).json(); (b.books || []).forEach(x => BOOKS[x.id] = x); } catch (e) {}
+  let d = { readers: [], reviews: [] };
+  try { d = await (await fetch('/api/feed')).json(); } catch (e) {}
+  REVIEWS = d.reviews || [];
+  const board = document.getElementById('board');
+  const rows = (d.readers || []).slice(0, 15);
+  if (!rows.length) {
+    board.innerHTML = '<tbody><tr><td>لا مشاركين بعد — كن أول من يبدأ القراءة.</td></tr></tbody>';
+  } else {
+    board.innerHTML = '<thead><tr><th>الترتيب</th><th>المشارك</th><th>الصفحات</th><th>الدقائق</th><th>الشهادات</th></tr></thead><tbody>' +
+      rows.map(x => `<tr><td class="num">${M.fmt(x.rank)}</td>
+        <td>${x.username ? `<a href="profile.html?u=${encodeURIComponent(x.username)}">${esc(x.name)}</a>` : esc(x.name)}</td>
+        <td class="num">${M.fmt(x.pages || 0)}</td><td class="num">${M.fmt(x.minutes || 0)}</td><td class="num">${M.fmt(x.certs_count || 0)}</td></tr>`).join('') +
+      '</tbody>';
+  }
+  renderReviews();
+})();
+</script>
+</body>
+</html>
