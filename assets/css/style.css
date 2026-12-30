@@ -553,3 +553,10 @@ footer.site .copy{border-top:1px solid rgba(255,255,255,.16);color:rgba(255,255,
   .band-blue h2{font-size:22px}
   .card.deep{padding:16px}
 }
+/* منع أي تمرير أفقي أو عنصر مقطوع */
+html,body{max-width:100%;overflow-x:hidden}
+.wrap{max-width:100%}
+.card,.vol,.bookcard,.stat,.t,.review,.empty,.chip,p,h1,h2,h3,h4,a,span,td,th,div{overflow-wrap:anywhere;word-break:break-word}
+.vol{min-width:0}
+.vol .tt{min-width:0}
+.t{width:100%;table-layout:auto}
