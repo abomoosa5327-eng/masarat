@@ -156,24 +156,30 @@ document.getElementById('fetchBtn').onclick = async () => {
 
 function card(d, probing) {
   const hasDur = d.minutes && d.minutes > 0;
-  if (probing) {
-    return `<div class="notice blue"><b>${M.esc(d.title)}</b><br>
-      <span class="small">${M.esc(d.author || 'مُلقي غير محدد')} · جارٍ تحديد المدة من المشغّل…</span></div>`;
-  }
-  return `<div class="notice blue">
-      <b>${M.esc(d.title)}</b><br>
-      <span class="small">${M.esc(d.author || 'مُلقي غير محدد')} · ${hasDur ? M.fmtDur(d.minutes) : 'المدة غير متاحة'}</span>
+  const channel = d.author || 'قناة غير محددة';
+  const durTxt = hasDur ? M.fmtDur(d.minutes) : (probing ? 'جارٍ تحديد المدة…' : 'المدة غير متاحة');
+  return `<div class="medcard">
+    <div class="medhead">
+      <span class="medbadge">${icon('head', 'ico')}</span>
+      <div class="medbody"><h3 class="medtitle">${M.esc(d.title || 'محاضرة')}</h3></div>
     </div>
-    ${hasDur ? '' : `<div class="field" style="margin-top:12px"><label class="f">أدخل مدة المحاضرة بالدقائق لتُحسب في رصيدك</label>
-      <input class="i num" id="mMin" inputmode="numeric" placeholder="60"></div>`}
-    <button class="btn gold block" style="margin-top:12px" id="saveBtn" ${hasDur ? '' : 'disabled'}>أضف إلى إنجازي</button>`;
+    <div class="medrows">
+      <div class="medrow">${icon('user', 'ico')}<span class="k">القناة</span><b>${M.esc(channel)}</b></div>
+      <div class="medrow dur">${icon('clock', 'ico')}<span class="k">التوقيت</span><b>${M.esc(durTxt)}</b></div>
+    </div>
+    ${hasDur ? '' : (probing ? '' : `<div class="medacts"><div class="field" style="margin:0"><label class="f">أدخل مدة المحاضرة بالدقائق لتُحسب في رصيدك</label>
+      <input class="i num" id="mMin" inputmode="numeric" placeholder="60"></div></div>`)}
+    <div class="medacts"><button class="btn gold block" id="saveBtn" ${hasDur ? '' : 'disabled'}>أضف إلى إنجازي</button></div>
+  </div>`;
 }
 function manual() {
-  return `<div class="notice">تعذّر الاستخراج التلقائي. أدخل البيانات يدويًا:</div>
+  return `<div class="medcard"><div class="medhead"><span class="medbadge">${icon('head', 'ico')}</span><div class="medbody"><h3 class="medtitle">إدخال يدوي</h3><p class="small" style="margin:6px 0 0;color:var(--slate)">تعذّر الاستخراج التلقائي — أدخل البيانات يدويًا.</p></div></div><div class="medrows">
     <div class="field"><label class="f">عنوان المحاضرة</label><input class="i" id="mTitle"></div>
     <div class="field"><label class="f">المُلقي</label><input class="i" id="mSpeaker"></div>
     <div class="field"><label class="f">المدة بالدقائق</label><input class="i num" id="mMin" inputmode="numeric" placeholder="60"></div>
-    <button class="btn gold block" id="saveBtn" disabled>أضف إلى إنجازي</button>`;
+  </div>
+    <div class="medacts"><button class="btn gold block" id="saveBtn" disabled>أضف إلى إنجازي</button></div>
+  </div>`;
 }
 function bindSave(url) {
   const btn = document.getElementById('saveBtn'); if (!btn) return;
