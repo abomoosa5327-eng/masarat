@@ -88,22 +88,34 @@ function render() {
   }).join('');
 
   const shown = list.slice(0, LIMIT);
-  document.getElementById('grid').innerHTML = shown.map(b => {
-    const s = st(b); const read = s ? s.read.length : 0;
-    const pct = Math.round(read / b.pages * 100);
-    const done = read >= b.pages;
-    const href = b.custom ? `reader.html?book=${encodeURIComponent(b.id)}` : `book.html?id=${encodeURIComponent(b.id)}`;
-    const sec = SECTIONS.find(x => x.id === b.section);
-    return `<a class="bookcard" href="${href}">
-      <div class="thumb"><img loading="lazy" src="${M.coverOf(b)}" alt="${M.esc(b.title)}">
-        ${done ? '<span class="pill ok onThumb">مكتمل</span>' : (b.custom ? '<span class="pill lilac onThumb">كتابي</span>' : '')}</div>
-      <div class="body">
-        <div class="t">${M.esc(b.title)}</div>
-        <div class="a">${M.esc(b.author || (sec ? sec.title : ''))}</div>
-        <div class="bar" style="margin-top:8px"><i style="width:${pct}%"></i></div>
-        <div class="meta"><span>${M.fmt(b.pages)} صفحة</span><span>${read ? pct + '%' : 'لم يبدأ'}</span></div>
-      </div></a>`;
-  }).join('') || '<div class="empty" style="grid-column:1/-1">لا توجد كتب مطابقة.</div>';
+  // كروت بأسلوب صفحة الأعمال: كارت أزرق لكل مؤلف وصفوف بيضا للكتب
+  const groups = new Map();
+  shown.forEach(b => {
+    const k = (b.author || '').trim() || (SECTIONS.find(x => x.id === b.section) || {}).title || 'متنوعات';
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(b);
+  });
+  document.getElementById('grid').innerHTML = [...groups.entries()].map(([author, books]) => `
+    <div class="card deep libcard" style="grid-column:1/-1">
+      <div class="libhead">
+        <div class="ic" style="margin:0">${icon('user')}</div>
+        <h3>${M.esc(author)}</h3>
+        <span class="pill cnt">${M.fmt(books.length)} كتابًا</span>
+      </div>
+      <div class="librows">
+        ${books.map(b => {
+          const s = st(b); const read = s ? s.read.length : 0;
+          const pct = Math.round(read / b.pages * 100);
+          const done = read >= b.pages;
+          const href = b.custom ? `reader.html?book=${encodeURIComponent(b.id)}` : `book.html?id=${encodeURIComponent(b.id)}`;
+          return `<a class="vol librow" href="${href}">
+            <span class="n">${icon('book')}</span>
+            <span class="tt"><b>${M.esc(b.title)}</b></span>
+            <span class="prog">${done ? 'مكتمل' : (read ? pct + '%' : M.fmt(b.pages) + ' صفحة')}</span>
+          </a>`;
+        }).join('')}
+      </div>
+    </div>`).join('') || '<div class="empty" style="grid-column:1/-1">لا توجد كتب مطابقة.</div>';
   document.getElementById('count').textContent = `${M.fmt(list.length)} كتابًا` + (list.length > LIMIT ? ` — يُعرض ${M.fmt(shown.length)}` : '');
   const mw = document.getElementById('more');
   mw.style.display = list.length > LIMIT ? '' : 'none';
