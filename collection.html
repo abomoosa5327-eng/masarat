@@ -18,7 +18,11 @@
 </section>
 
 <section class="section" style="padding-top:10px">
-  <div class="wrap"><div id="groups"></div></div>
+  <div class="wrap">
+    <div class="toolbar"><div class="search"><span id="sicon"></span><input id="q" placeholder="ابحث في هذه المجموعة"></div></div>
+    <div class="chips" id="chips" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px"></div>
+    <div id="groups"></div>
+  </div>
 </section>
 
 <script>
@@ -50,11 +54,30 @@ const cid = new URLSearchParams(location.search).get('id');
         <div class="bar" style="margin-top:16px;background:rgba(255,255,255,.25)"><i style="width:${pct}%;background:linear-gradient(90deg,#F4DFAD,#C9A24B)"></i></div>
       </div>
     </div></div>`;
+  document.getElementById('sicon').innerHTML = icon('search');
+  const F = { q: '', f: 'all' };
+  const st = id => M.load().books[id] || null;
+  function chips() {
+    const items = [['all', 'كل الكتب'], ['mine', 'مقرءاتي الخاصة'], ['progress', 'قيد القراءة'], ['done', 'مكتملة']];
+    document.getElementById('chips').innerHTML = items.map(([k, t]) =>
+      `<button class="chip${F.f === k ? ' active' : ''}" data-f="${k}">${t}</button>`).join('');
+    document.querySelectorAll('#chips .chip').forEach(el => el.onclick = () => { F.f = el.dataset.f; chips(); draw(); });
+  }
+  function visible(id) {
+    const b = byId[id]; if (!b) return false;
+    if (F.q && !((b.title || '') + ' ' + (b.author || '')).includes(F.q)) return false;
+    const x = st(id);
+    if (F.f === 'mine') return !!b.custom;
+    if (F.f === 'progress') return x && x.read.length > 0 && x.read.length < b.pages;
+    if (F.f === 'done') return x && x.read.length >= b.pages;
+    return true;
+  }
+  function draw() {
   document.getElementById('groups').innerHTML = c.groups.map((g, gi) => `
     <div class="volgroup">
       <h3>${M.esc(g.title)}</h3>
       ${g.desc ? `<p class="small muted" style="margin:6px 0 16px">${M.esc(g.desc)}</p>` : ''}
-      ${g.books.map((id, i) => {
+      ${g.books.filter(visible).map((id, i) => {
         const b = byId[id]; if (!b) return '';
         const x = M.load().books[id]; const r = x ? x.read.length : 0;
         const p = Math.round(r / b.pages * 100);
@@ -65,6 +88,9 @@ const cid = new URLSearchParams(location.search).get('id');
         </a>`;
       }).join('')}
     </div>`).join('');
+  }
+  document.getElementById('q').addEventListener('input', e => { F.q = e.target.value.trim(); draw(); });
+  chips(); draw();
 })();
 </script>
 </body>
