@@ -134,3 +134,15 @@ export async function sendMail(env, to, subject, html) {
 }
 
 export const isEmail = s => /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(String(s || ''));
+
+/* ——— كود الاستعادة (مشتق من الباسورد + سر الخادم، بدون تخزين) ——— */
+const RC_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+export async function recoveryCode(env, user) {
+  const secret = resetSecret(env) || 'masareen-default-recovery-secret';
+  const sig = await hmacHex(secret, `rc:${user.id}:${user.pass}`);
+  const bytes = sig.match(/.{2}/g).map(h => parseInt(h, 16));
+  let out = '';
+  for (let i = 0; i < 16; i++) out += RC_ALPHABET[bytes[i] % RC_ALPHABET.length];
+  return out.match(/.{1,4}/g).join('-');
+}
+export const normRecovery = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');

@@ -79,12 +79,23 @@
 
       <form id="formForgot" autocomplete="on" style="display:none">
         <button class="back" type="button" data-back>← رجوع</button>
-        <p class="small muted" style="margin:0 0 14px">اكتب بريدك المسجّل، وهيوصلك رابط لتعيين كلمة سر جديدة (صالح ساعة واحدة).</p>
+        <p class="small muted" style="margin:0 0 14px">اكتب بريدك وكود الاستعادة اللي أخدته وقت إنشاء الحساب، واختار كلمة سر جديدة.</p>
         <div class="field"><label class="f" for="fEmail">البريد الإلكتروني</label>
           <input class="i" id="fEmail" name="email" type="email" dir="ltr" placeholder="name@example.com" autocomplete="email"></div>
-        <button class="btn" id="btnForgot" type="submit" style="width:100%;margin-top:8px">أرسل رابط الاستعادة</button>
+        <div class="field"><label class="f" for="fCode">كود الاستعادة</label>
+          <input class="i" id="fCode" name="code" type="text" dir="ltr" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="one-time-code"></div>
+        <div class="field"><label class="f" for="fNewPass">كلمة السر الجديدة</label>
+          <input class="i" id="fNewPass" name="password" type="password" maxlength="100" dir="ltr" placeholder="8 أحرف على الأقل" autocomplete="new-password"></div>
+        <button class="btn" id="btnForgot" type="submit" style="width:100%;margin-top:8px">تعيين كلمة السر</button>
         <div class="msg" id="msgForgot"></div>
       </form>
+    </div>
+
+    <div class="card" id="recBox" style="display:none;margin-bottom:18px;border:2px solid var(--gold)">
+      <h3 style="margin:0 0 6px">احفظ كود الاستعادة</h3>
+      <p class="small" style="margin:0 0 10px">هذا الكود يظهر لك مرة واحدة، وبه تستعيد حسابك لو نسيت كلمة السر (مفيش إيميل استعادة). صوّره أو اكتبه في مكان آمن.</p>
+      <code id="recCode" dir="ltr" style="display:block;font-family:monospace;font-size:20px;letter-spacing:3px;background:var(--blue-5);color:var(--blue-82);padding:14px;border-radius:12px;text-align:center"></code>
+      <p class="tiny" style="margin:10px 0 0;color:var(--slate)">تقدر تشوفه في أي وقت من صفحة حسابك بعد الدخول.</p>
     </div>
 
     <div class="card" id="accCard" style="display:none">
@@ -103,6 +114,15 @@
         <a class="btn" href="achievements.html">إنجازاتي وشهاداتي</a>
         <a class="btn ghost" href="index.html">الرئيسية</a>
         <button class="btn line" id="btnOut" type="button">تسجيل الخروج</button>
+      </div>
+      <div style="border-top:1px solid var(--line);margin-top:18px;padding-top:18px">
+        <h3 style="font-size:16px;margin:0 0 4px">كود الاستعادة</h3>
+        <p class="small muted" style="margin:0 0 10px">لو نسيت كلمة السر، الكود ده هو طريقك لاستعادة حسابك من غير إيميل. احفظه في مكان آمن.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <code id="recShow" dir="ltr" style="font-family:monospace;font-size:17px;letter-spacing:2px;background:var(--blue-5);color:var(--blue-82);padding:10px 14px;border-radius:10px">••••-••••-••••-••••</code>
+          <button class="btn line" id="btnRecShow" type="button">إظهار الكود</button>
+        </div>
+        <div class="msg" id="msgRec"></div>
       </div>
       <div style="border-top:1px solid var(--line);margin-top:18px;padding-top:18px">
         <h3 style="font-size:16px;margin:0 0 4px">نسخة من بياناتي</h3>
@@ -139,6 +159,13 @@ document.getElementById('goLog').onclick = () => show('log');
 document.getElementById('goForgot').onclick = (e) => { e.preventDefault(); show('forgot'); };
 document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => show('choice'));
 
+function showRecovery(code) {
+  const box = document.getElementById('recBox');
+  if (!box || !code) return;
+  box.style.display = '';
+  document.getElementById('recCode').textContent = code;
+}
+
 function afterAuth(r) {
   Auth.set(r.token);
   try { localStorage.setItem('masarayn.v2', JSON.stringify(r.state)); } catch (e) {}
@@ -161,7 +188,7 @@ document.getElementById('formReg').addEventListener('submit', async e => {
   busy(btn, true, 'جارٍ الإنشاء…');
   const r = await Auth.api('/api/auth/register', { method: 'POST', body: JSON.stringify({ name, email, password }) });
   busy(btn, false, 'إنشاء الحساب');
-  if (r.ok) return afterAuth(r);
+  if (r.ok) { showRecovery(r.recovery); return afterAuth(r); }
   showMsg(msg, r.message || 'تعذّر إنشاء الحساب، حاول مرة أخرى.');
 });
 
@@ -182,11 +209,18 @@ document.getElementById('formForgot').addEventListener('submit', async e => {
   e.preventDefault();
   const msg = document.getElementById('msgForgot'), btn = document.getElementById('btnForgot');
   const email = document.getElementById('fEmail').value.trim().toLowerCase();
+  const code = document.getElementById('fCode').value.trim();
+  const password = document.getElementById('fNewPass').value;
   if (!/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(email)) return showMsg(msg, 'اكتب بريدًا إلكترونيًا صحيحًا.');
-  busy(btn, true, 'جارٍ الإرسال…');
-  const r = await Auth.api('/api/auth/forgot', { method: 'POST', body: JSON.stringify({ email }) });
-  busy(btn, false, 'أرسل رابط الاستعادة');
-  showMsg(msg, r.message || 'لو البريد مسجّل عندنا هيوصلك رابط.', 'ok');
+  if (code.replace(/[^A-Za-z0-9]/g, '').length !== 16) return showMsg(msg, 'كود الاستعادة ١٦ خانة (٤ مجموعات من ٤).');
+  if (password.length < 8) return showMsg(msg, 'كلمة السر ثمانية أحرف على الأقل.');
+  busy(btn, true, 'جارٍ التعيين…');
+  const r = await Auth.api('/api/auth/recover', { method: 'POST', body: JSON.stringify({ email, code, password }) });
+  busy(btn, false, 'تعيين كلمة السر');
+  if (r.ok) {
+    showMsg(msg, 'تم تعيين كلمة السر. كودك الجديد: ' + (r.recovery || '') + ' — احفظه.', 'ok');
+    document.getElementById('fCode').value = '';
+  } else showMsg(msg, r.message || 'تعذّر تعيين كلمة السر.');
 });
 
 (function () {
@@ -227,6 +261,15 @@ document.getElementById('formForgot').addEventListener('submit', async e => {
     return '<div class="stat"><div class="k">' + pair[0] + '</div><div class="v num">' + M.fmt(pair[1].pages) + '</div><div class="s">صفحة · ' + M.fmtDur(pair[1].minutes) + '</div></div>';
   }).join('');
 })();
+
+document.getElementById('btnRecShow').onclick = async () => {
+  const msg = document.getElementById('msgRec');
+  const r = await Auth.api('/api/auth/recovery');
+  if (r.ok && r.recovery) {
+    document.getElementById('recShow').textContent = r.recovery;
+    showMsg(msg, 'الكود ده هو مفتاح حسابك — احفظه في مكان آمن.', 'ok');
+  } else showMsg(msg, 'تعذّر جلب الكود، حاول مرة أخرى.');
+};
 
 document.getElementById('btnOut').onclick = () => Auth.logout();
 

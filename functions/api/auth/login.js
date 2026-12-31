@@ -1,4 +1,4 @@
-import { json, clean, checkPass, newSession, EMPTY } from '../_utils.js';
+import { json, clean, checkPass, newSession, EMPTY, recoveryCode } from '../_utils.js';
 
 export async function onRequestPost({ request, env }) {
   let b;
@@ -19,5 +19,6 @@ export async function onRequestPost({ request, env }) {
   state.profile = { name: u.name };
   const token = await newSession(env, u.id);
   const email = u.username && u.username.indexOf('@') > 0 ? u.username : '';
-  return json({ ok: true, token, user: { id: u.id, name: u.name, username: u.username, email }, state });
+  const recovery = await recoveryCode(env, u);
+  return json({ ok: true, token, recovery, user: { id: u.id, name: u.name, username: u.username, email }, state });
 }

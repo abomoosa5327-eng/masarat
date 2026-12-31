@@ -1,4 +1,4 @@
-import { json, clean, makePass, newSession, EMPTY, isEmail } from '../_utils.js';
+import { json, clean, makePass, newSession, EMPTY, isEmail, recoveryCode } from '../_utils.js';
 
 export async function onRequestPost({ request, env }) {
   let b;
@@ -44,5 +44,6 @@ export async function onRequestPost({ request, env }) {
   await env.DB.prepare('INSERT INTO state (user_id, json, pages, minutes, certs_count, updated_at) VALUES (?, ?, 0, 0, 0, ?)')
     .bind(id, JSON.stringify(state), new Date().toISOString()).run();
   const token = await newSession(env, id);
-  return json({ ok: true, token, user: { id, name, username, email: hasEmail ? email : '' }, state });
+  const recovery = await recoveryCode(env, { id, pass });
+  return json({ ok: true, token, recovery, user: { id, name, username, email: hasEmail ? email : '' }, state });
 }
