@@ -20,6 +20,7 @@
 .msg.err{display:block;background:#FDF0F0;color:#A32222;border:1px solid #F3D2D2}
 .msg.ok{display:block;background:#EDF7EE;color:#1F6B2E;border:1px solid #CFE7D3}
 .hint{font-size:12.5px;color:var(--slate);margin-top:6px}
+.back{border:0;background:transparent;color:var(--blue-72);font:inherit;font-size:13.5px;font-weight:700;padding:0 0 14px;cursor:pointer}
 .pill{display:inline-block;background:var(--blue-5);color:var(--blue-72);border-radius:999px;padding:4px 12px;font-size:13px}
 </style>
 </head>
@@ -41,18 +42,23 @@
   <div class="wrap" style="max-width:600px">
 
     <div class="card" id="authCard">
-      <div class="tabs">
-        <button id="tabReg" class="on" type="button">إنشاء حساب</button>
-        <button id="tabLog" type="button">تسجيل الدخول</button>
+      <div id="choice">
+        <h2 style="font-size:22px;margin:0 0 6px">ابدأ من هنا</h2>
+        <p class="small muted" style="margin:0 0 18px">اختار: عندك حساب بالفعل، ولا أول مرة تدخل مسارين؟</p>
+        <div style="display:grid;gap:12px">
+          <button class="btn" type="button" id="goReg" style="width:100%;padding:16px">إنشاء حساب جديد</button>
+          <button class="btn ghost" type="button" id="goLog" style="width:100%;padding:16px">تسجيل الدخول</button>
+        </div>
       </div>
 
-      <form id="formReg" autocomplete="on">
+      <form id="formReg" autocomplete="on" style="display:none">
+        <button class="back" type="button" data-back>← رجوع</button>
         <div class="field"><label class="f" for="rName">الاسم الكامل</label>
           <input class="i" id="rName" name="name" type="text" maxlength="60" placeholder="مثال: عبد الله محمد" autocomplete="name">
           <div class="hint">هذا الاسم هو الذي يُطبع على شهاداتك.</div></div>
-        <div class="field"><label class="f" for="rUser">اسم المستخدم</label>
-          <input class="i" id="rUser" name="username" type="text" maxlength="24" dir="ltr" placeholder="abdullah_99" autocomplete="username">
-          <div class="hint">حروف إنجليزية أو أرقام أو شرطة سفلية، ستة أحرف على الأقل، ولا يتكرر بين المشاركين.</div></div>
+        <div class="field"><label class="f" for="rEmail">البريد الإلكتروني</label>
+          <input class="i" id="rEmail" name="email" type="email" dir="ltr" placeholder="name@example.com" autocomplete="email">
+          <div class="hint">به تدخل حسابك وتستعيد كلمة السر لو نسيتها.</div></div>
         <div class="field"><label class="f" for="rPass">كلمة السر</label>
           <input class="i" id="rPass" name="password" type="password" maxlength="100" dir="ltr" placeholder="8 أحرف على الأقل" autocomplete="new-password">
           <div class="hint">ثمانية أحرف على الأقل.</div></div>
@@ -61,12 +67,23 @@
       </form>
 
       <form id="formLog" autocomplete="on" style="display:none">
-        <div class="field"><label class="f" for="lUser">اسم المستخدم</label>
-          <input class="i" id="lUser" name="username" type="text" maxlength="24" dir="ltr" placeholder="abdullah_99" autocomplete="username"></div>
+        <button class="back" type="button" data-back>← رجوع</button>
+        <div class="field"><label class="f" for="lEmail">البريد الإلكتروني</label>
+          <input class="i" id="lEmail" name="email" type="email" dir="ltr" placeholder="name@example.com" autocomplete="email"></div>
         <div class="field"><label class="f" for="lPass">كلمة السر</label>
           <input class="i" id="lPass" name="password" type="password" maxlength="100" dir="ltr" autocomplete="current-password"></div>
         <button class="btn" id="btnLog" type="submit" style="width:100%;margin-top:8px">تسجيل الدخول</button>
         <div class="msg" id="msgLog"></div>
+        <p style="text-align:center;margin:14px 0 0"><a href="#" id="goForgot" class="small" style="color:var(--blue-72)">نسيت كلمة السر؟</a></p>
+      </form>
+
+      <form id="formForgot" autocomplete="on" style="display:none">
+        <button class="back" type="button" data-back>← رجوع</button>
+        <p class="small muted" style="margin:0 0 14px">اكتب بريدك المسجّل، وهيوصلك رابط لتعيين كلمة سر جديدة (صالح ساعة واحدة).</p>
+        <div class="field"><label class="f" for="fEmail">البريد الإلكتروني</label>
+          <input class="i" id="fEmail" name="email" type="email" dir="ltr" placeholder="name@example.com" autocomplete="email"></div>
+        <button class="btn" id="btnForgot" type="submit" style="width:100%;margin-top:8px">أرسل رابط الاستعادة</button>
+        <div class="msg" id="msgForgot"></div>
       </form>
     </div>
 
@@ -87,6 +104,17 @@
         <a class="btn ghost" href="index.html">الرئيسية</a>
         <button class="btn line" id="btnOut" type="button">تسجيل الخروج</button>
       </div>
+      <div style="border-top:1px solid var(--line);margin-top:18px;padding-top:18px">
+        <h3 style="font-size:16px;margin:0 0 4px">نسخة من بياناتي</h3>
+        <p class="small muted" style="margin:0 0 12px">نزّل ملفًا فيه كل شيء: الكتب التي قرأتها، الصفحات، الدقائق، الشهادات، وكل تفاصيل حسابك. وتقدر ترجّعها في أي وقت.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn line" id="btnExport" type="button">تنزيل نسخة من بياناتي</button>
+          <label class="btn line" style="cursor:pointer;margin:0">استعادة من نسخة
+            <input type="file" id="impFile" accept="application/json,.json" hidden>
+          </label>
+        </div>
+        <div class="msg" id="msgData"></div>
+      </div>
     </div>
 
     <p class="tiny" style="text-align:center;margin-top:18px;color:var(--slate)">كلمة السر محفوظة مشفّرة، ولا تُعرض لأحد.</p>
@@ -97,10 +125,19 @@
 function showMsg(el, text, kind) { el.textContent = text; el.className = 'msg ' + (kind || 'err'); }
 function busy(btn, on, label) { btn.disabled = on; if (label) btn.textContent = label; }
 
-const tabReg = document.getElementById('tabReg'), tabLog = document.getElementById('tabLog');
-const formReg = document.getElementById('formReg'), formLog = document.getElementById('formLog');
-tabReg.onclick = () => { tabReg.classList.add('on'); tabLog.classList.remove('on'); formReg.style.display = ''; formLog.style.display = 'none'; };
-tabLog.onclick = () => { tabLog.classList.add('on'); tabReg.classList.remove('on'); formLog.style.display = ''; formReg.style.display = 'none'; };
+const forms = {
+  choice: document.getElementById('choice'),
+  reg: document.getElementById('formReg'),
+  log: document.getElementById('formLog'),
+  forgot: document.getElementById('formForgot')
+};
+function show(name) {
+  for (const k in forms) forms[k].style.display = (k === name) ? '' : 'none';
+}
+document.getElementById('goReg').onclick = () => show('reg');
+document.getElementById('goLog').onclick = () => show('log');
+document.getElementById('goForgot').onclick = (e) => { e.preventDefault(); show('forgot'); };
+document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => show('choice'));
 
 function afterAuth(r) {
   Auth.set(r.token);
@@ -114,15 +151,15 @@ document.getElementById('formReg').addEventListener('submit', async e => {
   e.preventDefault();
   const msg = document.getElementById('msgReg'), btn = document.getElementById('btnReg');
   const name = document.getElementById('rName').value.trim();
-  const username = document.getElementById('rUser').value.trim().toLowerCase();
+  const email = document.getElementById('rEmail').value.trim().toLowerCase();
   const password = document.getElementById('rPass').value;
 
   if (name.length < 2) return showMsg(msg, 'اكتب اسمك كما تريده أن يظهر في الشهادة.');
-  if (!/^[a-z0-9_]{6,24}$/.test(username)) return showMsg(msg, 'اسم المستخدم بالحروف الإنجليزية أو الأرقام فقط، وستة أحرف على الأقل.');
+  if (!/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(email)) return showMsg(msg, 'اكتب بريدًا إلكترونيًا صحيحًا، مثل name@example.com.');
   if (password.length < 8) return showMsg(msg, 'كلمة السر ثمانية أحرف على الأقل.');
 
   busy(btn, true, 'جارٍ الإنشاء…');
-  const r = await Auth.api('/api/auth/register', { method: 'POST', body: JSON.stringify({ name, username, password }) });
+  const r = await Auth.api('/api/auth/register', { method: 'POST', body: JSON.stringify({ name, email, password }) });
   busy(btn, false, 'إنشاء الحساب');
   if (r.ok) return afterAuth(r);
   showMsg(msg, r.message || 'تعذّر إنشاء الحساب، حاول مرة أخرى.');
@@ -131,14 +168,25 @@ document.getElementById('formReg').addEventListener('submit', async e => {
 document.getElementById('formLog').addEventListener('submit', async e => {
   e.preventDefault();
   const msg = document.getElementById('msgLog'), btn = document.getElementById('btnLog');
-  const username = document.getElementById('lUser').value.trim().toLowerCase();
+  const email = document.getElementById('lEmail').value.trim().toLowerCase();
   const password = document.getElementById('lPass').value;
-  if (!username || !password) return showMsg(msg, 'اكتب اسم المستخدم وكلمة السر.');
+  if (!email || !password) return showMsg(msg, 'اكتب بريدك الإلكتروني وكلمة السر.');
   busy(btn, true, 'جارٍ الدخول…');
-  const r = await Auth.api('/api/auth/login', { method: 'POST', body: JSON.stringify({ username, password }) });
+  const r = await Auth.api('/api/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) });
   busy(btn, false, 'تسجيل الدخول');
   if (r.ok) return afterAuth(r);
-  showMsg(msg, r.message || 'اسم المستخدم أو كلمة السر غير صحيحة.');
+  showMsg(msg, r.message || 'البريد الإلكتروني أو كلمة السر غير صحيحة.');
+});
+
+document.getElementById('formForgot').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = document.getElementById('msgForgot'), btn = document.getElementById('btnForgot');
+  const email = document.getElementById('fEmail').value.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(email)) return showMsg(msg, 'اكتب بريدًا إلكترونيًا صحيحًا.');
+  busy(btn, true, 'جارٍ الإرسال…');
+  const r = await Auth.api('/api/auth/forgot', { method: 'POST', body: JSON.stringify({ email }) });
+  busy(btn, false, 'أرسل رابط الاستعادة');
+  showMsg(msg, r.message || 'لو البريد مسجّل عندنا هيوصلك رابط.', 'ok');
 });
 
 (function () {
@@ -169,7 +217,8 @@ document.getElementById('formLog').addEventListener('submit', async e => {
     };
     img.src = URL.createObjectURL(f);
   };
-  document.getElementById('accUser').textContent = r.user.username;
+  window.__acc = { name: r.user.name, email: r.user.email || '', username: r.user.username };
+  document.getElementById('accUser').textContent = r.user.email || r.user.username;
   try { localStorage.setItem('masarayn.v2', JSON.stringify(r.state)); } catch (e) {}
   const s = M.sums();
   document.getElementById('accStats').innerHTML = [
@@ -180,6 +229,41 @@ document.getElementById('formLog').addEventListener('submit', async e => {
 })();
 
 document.getElementById('btnOut').onclick = () => Auth.logout();
+
+document.getElementById('btnExport').onclick = () => {
+  const box = document.getElementById('msgData');
+  const data = {
+    app: 'masareen', version: 2, exportedAt: new Date().toISOString(),
+    account: (window.__acc || null), state: M.load()
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  const d = new Date();
+  const stamp = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'masareen-data-' + stamp + '.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  showMsg(box, 'تم تنزيل النسخة.', 'ok');
+};
+
+document.getElementById('impFile').onchange = async (e) => {
+  const box = document.getElementById('msgData');
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  let obj = null;
+  try { obj = JSON.parse(await f.text()); } catch (err) { return showMsg(box, 'الملف غير صالح.'); }
+  const st = obj && (obj.state || (obj.books || obj.daily ? obj : null));
+  if (!st || typeof st !== 'object') return showMsg(box, 'الملف لا يحتوي بيانات مسارين.');
+  if (!confirm('هيتم استبدال بياناتك الحالية ببيانات الملف. متأكد؟')) return;
+  const cur = M.load();
+  const merged = Object.assign({}, cur, st);
+  merged.profile = Object.assign({}, cur.profile || {}, st.profile || {});
+  try { localStorage.setItem('masarayn.v2', JSON.stringify(merged)); } catch (err) {}
+  if (Auth.get()) { try { await Auth.api('/api/state', { method: 'PUT', body: JSON.stringify({ state: merged }) }); } catch (err) {} }
+  showMsg(box, 'تمت الاستعادة. جارٍ التحديث…', 'ok');
+  setTimeout(() => location.reload(), 800);
+};
 </script>
 </body>
 </html>

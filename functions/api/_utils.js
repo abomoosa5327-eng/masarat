@@ -66,3 +66,52 @@ export function totals(state) {
   const certs = Array.isArray(state && state.certs) ? state.certs.length : 0;
   return { pages, minutes, certs };
 }
+
+/* ——— توقيع روابط إعادة تعيين كلمة السر (بدون جدول إضافي) ——— */
+export const b64url = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+export const unb64url = s => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))));
+
+export async function hmacHex(secret, msg) {
+  const key = await crypto.subtle.importKey('raw', te.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', key, te.encode(msg));
+  return [...new Uint8Array(sig)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+export const resetSecret = env => String(env.RESET_SECRET || '');
+
+export async function makeResetToken(env, user) {
+  const secret = resetSecret(env);
+  if (!secret) return null;
+  const payload = { u: user.id, exp: Date.now() + 1000 * 60 * 60, pwh: (await sha256hex(String(user.pass || ''))).slice(0, 16) };
+  const body = b64url(JSON.stringify(payload));
+  return body + '.' + (await hmacHex(secret, body));
+}
+
+export async function readResetToken(env, token) {
+  const secret = resetSecret(env);
+  if (!secret || !token || token.indexOf('.') < 0) return null;
+  const [body, sig] = token.split('.');
+  if (!body || !sig) return null;
+  const want = await hmacHex(secret, body);
+  if (want !== sig) return null;
+  let p;
+  try { p = JSON.parse(unb64url(body)); } catch (e) { return null; }
+  if (!p || !p.u || !p.exp || Date.now() > Number(p.exp)) return null;
+  return p;
+}
+
+export async function sendMail(env, to, subject, html) {
+  const key = String(env.RESEND_API_KEY || '');
+  const from = String(env.MAIL_FROM || 'مسارين <no-reply@masareen-2.pages.dev>');
+  if (!key) return { ok: false, reason: 'mail_not_configured' };
+  try {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { 'authorization': 'Bearer ' + key, 'content-type': 'application/json' },
+      body: JSON.stringify({ from, to: [to], subject, html })
+    });
+    return { ok: r.ok, status: r.status };
+  } catch (e) { return { ok: false, reason: 'mail_failed' }; }
+}
+
+export const isEmail = s => /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(String(s || ''));

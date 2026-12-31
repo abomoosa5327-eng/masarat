@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كلمة سر جديدة — مسارين</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#003595">
+<link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.msg{margin-top:14px;font-size:14px;padding:12px 14px;border-radius:10px;display:none}
+.msg.err{display:block;background:#FDF0F0;color:#A32222;border:1px solid #F3D2D2}
+.msg.ok{display:block;background:#EDF7EE;color:#1F6B2E;border:1px solid #CFE7D3}
+</style>
+</head>
+<body>
+<script src="assets/js/core.js"></script>
+
+<section class="bookhero" style="padding:44px 0 40px">
+  <div class="wrap" style="grid-template-columns:1fr;max-width:600px">
+    <div>
+      <span class="kicker">الحساب</span>
+      <h1 style="font-size:clamp(26px,5vw,38px);margin-bottom:10px">كلمة سر جديدة</h1>
+      <p style="margin:0;color:var(--slate)">اختر كلمة سر جديدة لحسابك في مسارين. الرابط صالح لمدة ساعة ولمرة واحدة.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap" style="max-width:600px">
+    <div class="card">
+      <form id="form">
+        <div class="field"><label class="f" for="p1">كلمة السر الجديدة</label>
+          <input class="i" id="p1" type="password" maxlength="100" dir="ltr" autocomplete="new-password" placeholder="8 أحرف على الأقل">
+          <div class="hint">ثمانية أحرف على الأقل.</div></div>
+        <div class="field"><label class="f" for="p2">تأكيد كلمة السر</label>
+          <input class="i" id="p2" type="password" maxlength="100" dir="ltr" autocomplete="new-password"></div>
+        <button class="btn" id="btn" type="submit" style="width:100%;margin-top:8px">تعيين كلمة السر</button>
+        <div class="msg" id="msg"></div>
+      </form>
+      <p style="text-align:center;margin:16px 0 0"><a href="account.html" class="small" style="color:var(--blue-72)">رجوع إلى الدخول</a></p>
+    </div>
+  </div>
+</section>
+
+<script>
+paintChrome('account');
+const token = new URLSearchParams(location.search).get('t') || '';
+const msg = document.getElementById('msg');
+function say(t, kind) { msg.textContent = t; msg.className = 'msg ' + (kind || 'err'); }
+if (!token) say('الرابط غير مكتمل. اطلب رابطًا جديدًا من صفحة الدخول.');
+
+document.getElementById('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('btn');
+  const p1 = document.getElementById('p1').value, p2 = document.getElementById('p2').value;
+  if (!token) return say('الرابط غير مكتمل. اطلب رابطًا جديدًا.');
+  if (p1.length < 8) return say('كلمة السر ثمانية أحرف على الأقل.');
+  if (p1 !== p2) return say('كلمتا السر غير متطابقتين.');
+  btn.disabled = true; btn.textContent = 'جارٍ التعيين…';
+  const r = await Auth.api('/api/auth/reset', { method: 'POST', body: JSON.stringify({ token, password: p1 }) });
+  btn.disabled = false; btn.textContent = 'تعيين كلمة السر';
+  if (r.ok) { say('تم تعيين كلمة السر. جارٍ تحويلك للدخول…', 'ok'); setTimeout(() => location.replace('account.html'), 1200); }
+  else say(r.message || 'تعذّر تعيين كلمة السر، جرّب رابطًا جديدًا.');
+});
+</script>
+</body>
+</html>
