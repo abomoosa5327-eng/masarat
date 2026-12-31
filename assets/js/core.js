@@ -117,7 +117,7 @@ const M = (() => {
     })));
   }
 
-  const coverOf = b => (b && b.arch && b.arch.id) ? `https://archive.org/download/${b.arch.id}/page/n0_w600.jpg` : ((b && b.cover) || '');
+  const coverOf = b => (b && b.cover) ? b.cover : ((b && b.arch && b.arch.id) ? `https://archive.org/download/${b.arch.id}/page/n0_w600.jpg` : '');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = n => new Intl.NumberFormat('en-US').format(n || 0);
   const fmtDate = iso => { const d = new Date(iso); return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`; };
