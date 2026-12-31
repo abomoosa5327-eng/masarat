@@ -56,6 +56,17 @@ function render() {
   }).join('') : '<div class="empty" style="grid-column:1/-1">لم تُضف كتابًا بعد — اضغط «أضف كتابًا» وسجّل أول كتاب تقرأه من عندك.</div>';
 }
 
+
+async function countPdfPages(file) {
+  const buf = await file.arrayBuffer();
+  const s = new TextDecoder('latin1').decode(new Uint8Array(buf));
+  let n = 0, m; const re = /\/Type\s*\/Page(?![s\w])/g;
+  while ((m = re.exec(s)) !== null) n++;
+  let max = 0; const re2 = /\/Count\s+(\d+)/g;
+  while ((m = re2.exec(s)) !== null) { const v = Number(m[1]); if (v > max && v < 100000) max = v; }
+  return Math.max(n, max);
+}
+
 function edit(id) {
   const b = id ? M.customById(id) : null;
   document.body.insertAdjacentHTML('beforeend', `
@@ -63,13 +74,18 @@ function edit(id) {
     <h3>${b ? 'تعديل الكتاب' : 'أضف كتابًا من عندك'}</h3>
     <div class="field"><label class="f">عنوان الكتاب *</label><input class="i" id="cTitle" value="${b ? M.esc(b.title) : ''}" placeholder="مثال: مختصر منهاج القاصدين"></div>
     <div class="field"><label class="f">المؤلف</label><input class="i" id="cAuthor" value="${b ? M.esc(b.author || '') : ''}" placeholder="اسم المؤلف"></div>
-    <div class="field"><label class="f">عدد الصفحات *</label><input class="i num" id="cPages" inputmode="numeric" value="${b ? b.pages : ''}" placeholder="مثال: 240"></div>
+    <div class="field"><label class="f">ملف الكتاب (PDF) ${b ? '' : '*'}</label>
+      <input type="file" accept="application/pdf,.pdf" id="cPdf" class="i" style="padding:10px">
+      <div class="tiny muted" style="margin-top:6px">يُرفع الكتاب على أرشيف الإنترنت ويُقرأ من هناك داخل المنصة — لا يُخزَّن أي ملف على كلاود فلير، وعدد الصفحات يُعدّ تلقائيًا.</div>
+    </div>
+    <div class="field"><label class="f">عدد الصفحات</label><input class="i num" id="cPages" inputmode="numeric" value="${b ? b.pages : ''}" placeholder="يُحسب تلقائيًا" readonly></div>
     <div class="field"><label class="f">نبذة عن الكتاب (اختياري)</label><textarea class="i" id="cNote" placeholder="سطر أو سطران…">${b ? M.esc(b.note || '') : ''}</textarea></div>
     <div class="field"><label class="f">صورة الكتاب (اختياري)</label>
       <input type="file" accept="image/*" id="cFile" class="i" style="padding:10px">
       <div class="tiny muted" style="margin-top:6px">تُضغط الصورة تلقائيًا قبل الحفظ.</div>
       ${b && b.cover ? '<img src="' + b.cover + '" alt="" style="width:80px;border-radius:8px;margin-top:8px">' : ''}
     </div>
+    <div class="tiny" id="cUpStat" style="color:var(--slate);margin-top:4px"></div>
     <div class="actions">
       <button class="btn" id="cSave">حفظ</button>
       <button class="btn ghost" onclick="closeModal('cmodal')">إلغاء</button>
@@ -81,11 +97,44 @@ function edit(id) {
     const f = file.files[0]; if (!f) return;
     cover = await shrink(f);
   };
-  document.getElementById('cSave').onclick = () => {
+  const pdf = document.getElementById('cPdf');
+  pdf.onchange = async () => {
+    const f = pdf.files[0]; if (!f) return;
+    const st = document.getElementById('cUpStat');
+    if (st) st.textContent = 'جارٍ حساب عدد الصفحات…';
+    try {
+      const n = await countPdfPages(f);
+      document.getElementById('cPages').value = n || '';
+      if (st) st.textContent = n ? `عدد الصفحات: ${n}` : 'تعذّر العدّ — سيُحسب على الخادم.';
+    } catch (e) { if (st) st.textContent = 'سيُحسب عدد الصفحات على الخادم.'; }
+  };
+  document.getElementById('cSave').onclick = async () => {
     const title = document.getElementById('cTitle').value.trim();
-    const pages = Number(document.getElementById('cPages').value);
-    if (!title || !pages) { document.getElementById('cTitle').focus(); return; }
-    const patch = { title, pages, author: document.getElementById('cAuthor').value.trim(), note: document.getElementById('cNote').value.trim(), cover };
+    if (!title) { document.getElementById('cTitle').focus(); return; }
+    const author = document.getElementById('cAuthor').value.trim();
+    const note = document.getElementById('cNote').value.trim();
+    const f = pdf.files[0];
+    const btn = document.getElementById('cSave');
+    if (!b && !f) { pdf.focus(); return; }
+    if (f) {
+      if (typeof Auth === 'undefined' || !Auth.get()) { alert('سجّل الدخول أولًا لرفع كتابك.'); return; }
+      btn.disabled = true; btn.textContent = 'جارٍ الرفع…';
+      try {
+        const fd = new FormData();
+        fd.append('file', f); fd.append('title', title); fd.append('author', author);
+        const r = await fetch('/api/upload-book', { method: 'POST', headers: { authorization: 'Bearer ' + Auth.get() }, body: fd });
+        const d = await r.json();
+        if (!r.ok || !d.ok) throw new Error(d.error || 'فشل الرفع');
+        const patch = { title, author, note, pages: d.pages, arch: { id: d.identifier, file: d.file } };
+        if (b) M.updateCustom(b.id, patch); else M.addCustom(patch);
+        closeModal('cmodal'); render(); return;
+      } catch (e) {
+        alert('تعذّر رفع الكتاب: ' + (e.message || e));
+        btn.disabled = false; btn.textContent = 'حفظ'; return;
+      }
+    }
+    const pages = Number(document.getElementById('cPages').value) || (b ? b.pages : 0);
+    const patch = { title, pages, author, note, cover };
     if (b) M.updateCustom(b.id, patch); else M.addCustom(patch);
     closeModal('cmodal'); render();
   };

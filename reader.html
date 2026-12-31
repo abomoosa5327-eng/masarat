@@ -179,7 +179,7 @@ function paintCustom() {
 
 const go = p => {
   page = Math.min(Math.max(1, p), BOOK.pages);
-  if (BOOK.custom) return;
+  if (BOOK.custom && !(BOOK.arch && BOOK.arch.id)) return;
   markRead();
   if (BOOK.arch) paintArch(); else if (BOOK.bundle) paintSprite(); else paintPlain();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -212,7 +212,7 @@ const go = p => {
       paintProgress();
     };
   }
-  if (BOOK.custom) {
+  if (BOOK.custom && !(BOOK.arch && BOOK.arch.id)) {
     document.getElementById('pager').id = 'pager';
     paintCustom();
     return;

@@ -113,7 +113,7 @@ const M = (() => {
   function allBooks(platform) {
     return (platform || []).concat(customs().map(b => ({
       id: b.id, title: b.title, author: b.author || '', section: 'mine',
-      pages: Number(b.pages) || 0, cover: b.cover || '', custom: true, note: b.note || ''
+      pages: Number(b.pages) || 0, cover: b.cover || '', custom: true, note: b.note || '', arch: b.arch || null
     })));
   }
 
