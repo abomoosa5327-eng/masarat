@@ -59,6 +59,26 @@ const box = () => document.getElementById('pagebox');
 
 function bundleSrc(i) { return `books/${BOOK.id}/b-${String(i).padStart(4, '0')}.webp`; }
 const plainSrc = p => `books/${BOOK.id}/p-${String(p).padStart(4, '0')}.${BOOK.ext || 'webp'}`;
+/* ——— قراءة من أرشيف الإنترنت (بدون روابط تحميل، وداخل المنصة) ——— */
+const archSrc = p => `https://archive.org/download/${BOOK.arch.id}/page/n${p - 1}_w1200.jpg`;
+function paintArch() {
+  const el = box();
+  if (!el) return;
+  el.classList.add('loading');
+  const img = el.querySelector('img');
+  img.onload = () => { el.classList.remove('loading'); el.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight; };
+  img.onerror = () => {
+    el.classList.remove('loading');
+    if (BOOK._archTried) { el.classList.add('err'); return; }
+    BOOK._archTried = 1;
+    // رجوع تلقائي لصور المنصة لو صفحة الأرشيف مش متاحة
+    if (BOOK.bundle) { BOOK.arch = null; el.classList.add('sprite'); paintSprite(); } else { img.src = plainSrc(page); }
+  };
+  img.src = archSrc(page);
+  if (page < BOOK.pages) { const pre = new Image(); pre.src = archSrc(page + 1); }
+  if (page > 1) { const pre2 = new Image(); pre2.src = archSrc(page - 1); }
+  paintProgress();
+}
 
 function paintProgress() {
   document.getElementById('cnt').textContent = `${M.fmt(page)} / ${M.fmt(BOOK.pages)}`;
@@ -161,7 +181,7 @@ const go = p => {
   page = Math.min(Math.max(1, p), BOOK.pages);
   if (BOOK.custom) return;
   markRead();
-  if (BOOK.bundle) paintSprite(); else paintPlain();
+  if (BOOK.arch) paintArch(); else if (BOOK.bundle) paintSprite(); else paintPlain();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
@@ -199,8 +219,14 @@ const go = p => {
   }
   if (!document.getElementById('pager')) document.querySelector('.pager').id = 'pager';
 
-  document.getElementById('stageInner').innerHTML = `<div class="pagebox ${BOOK.bundle ? 'sprite' : ''}" id="pagebox"><img id="pageImg" alt="صفحة الكتاب"></div>`;
-  if (BOOK.bundle) {
+  const useArch = !!(BOOK.arch && BOOK.arch.id);
+  document.getElementById('stageInner').innerHTML = `<div class="pagebox ${BOOK.bundle && !useArch ? 'sprite' : ''}" id="pagebox"><img id="pageImg" alt="صفحة الكتاب" loading="eager" decoding="async"></div>`;
+  if (useArch) {
+    const el = box();
+    el.style.aspectRatio = '640 / 900';
+    el.addEventListener('click', () => el.classList.toggle('zoom'));
+    go(page);
+  } else if (BOOK.bundle) {
     const el = box();
     el.style.aspectRatio = '640 / 900';
     el.addEventListener('click', () => el.classList.toggle('zoom'));
