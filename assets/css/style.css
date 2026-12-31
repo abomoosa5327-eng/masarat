@@ -588,8 +588,9 @@ html,body{max-width:100%;overflow-x:hidden}
 .card.card-mine h3{color:#fff !important}
 .card.card-mine p.small.muted{color:#E3ECF9 !important}
 .card.card-mine .ic{background:rgba(255,255,255,.18);color:#fff}
-.card.card-mine .btn.ghost{color:#fff;border-color:rgba(255,255,255,.55)}
-.card.card-mine .pill{background:rgba(255,255,255,.2);color:#fff}
+.card.card-mine .btn.ghost{color:#fff !important;border-color:rgba(255,255,255,.65) !important;background:rgba(255,255,255,.12) !important}
+.card.card-mine .pill{background:rgba(255,255,255,.22) !important;color:#fff !important}
+.card.card-mine .ic{background:rgba(255,255,255,.2) !important;color:#fff !important}
 .stars-inline{color:#E8B54B;letter-spacing:1px;font-size:.9em}
 .works-icons{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 @media(max-width:640px){.works-icons{grid-template-columns:repeat(2,1fr)}}
