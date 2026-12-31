@@ -49,7 +49,7 @@
 <script>
 paintChrome('books');
 document.getElementById('sicon').innerHTML = icon('search');
-let ALL = [], SECTIONS = [], COLLS = [], FILTER = 'all', LIMIT = 12;
+let ALL = [], SECTIONS = [], COLLS = [], FILTER = 'all', LIMIT = 6;
 const st = b => M.load().books[b.id] || null;
 
 function renderChips() {
@@ -57,7 +57,7 @@ function renderChips() {
     .concat(SECTIONS.filter(s => s.id !== 'mine').map(s => [s.id, s.title]));
   document.getElementById('chips').innerHTML = items.map(([k, t]) =>
     `<button class="chip${FILTER === k ? ' active' : ''}" data-f="${k}">${t}</button>`).join('');
-  document.querySelectorAll('.chip').forEach(c => c.onclick = () => { FILTER = c.dataset.f; LIMIT = 12; renderChips(); render(); });
+  document.querySelectorAll('.chip').forEach(c => c.onclick = () => { FILTER = c.dataset.f; LIMIT = 6; renderChips(); render(); });
 }
 
 function render() {
@@ -87,20 +87,21 @@ function render() {
       </div></a>`;
   }).join('');
 
-  const shown = list.slice(0, LIMIT);
-  // كروت بأسلوب صفحة الأعمال: كارت أزرق لكل مؤلف وصفوف بيضا للكتب
+  // كروت بأسلوب صفحة الأعمال: كارت أزرق لكل مؤلف وصفوف بيضا للكتب — الترقيم بالمؤلفين
   const groups = new Map();
-  shown.forEach(b => {
+  list.forEach(b => {
     const k = (b.author || '').trim() || (SECTIONS.find(x => x.id === b.section) || {}).title || 'متنوعات';
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k).push(b);
   });
-  document.getElementById('grid').innerHTML = [...groups.entries()].map(([author, books]) => `
+  const gAll = [...groups.entries()];
+  const gShown = gAll.slice(0, LIMIT);
+  document.getElementById('grid').innerHTML = gShown.map(([author, books]) => `
     <div class="card deep libcard" style="grid-column:1/-1">
       <div class="libhead">
         <div class="ic" style="margin:0">${icon('user')}</div>
         <h3>${M.esc(author)}</h3>
-        <span class="pill cnt">${M.fmt(books.length)} كتابًا</span>
+        <span class="pill cnt">${M.fmt(books.length)} ${books.length === 1 ? 'كتاب' : 'كتب'}</span>
       </div>
       <div class="librows">
         ${books.map(b => {
@@ -116,10 +117,10 @@ function render() {
         }).join('')}
       </div>
     </div>`).join('') || '<div class="empty" style="grid-column:1/-1">لا توجد كتب مطابقة.</div>';
-  document.getElementById('count').textContent = `${M.fmt(list.length)} كتابًا` + (list.length > LIMIT ? ` — يُعرض ${M.fmt(shown.length)}` : '');
+  document.getElementById('count').textContent = `${M.fmt(list.length)} كتابًا · ${M.fmt(gAll.length)} مؤلفًا` + (gAll.length > LIMIT ? ` — يُعرض ${M.fmt(gShown.length)} مؤلفًا` : '');
   const mw = document.getElementById('more');
-  mw.style.display = list.length > LIMIT ? '' : 'none';
-  document.getElementById('moreBtn').textContent = `المزيد (${M.fmt(list.length - shown.length)} متبقٍ)`;
+  mw.style.display = gAll.length > LIMIT ? '' : 'none';
+  document.getElementById('moreBtn').textContent = `المزيد (${M.fmt(gAll.length - gShown.length)} مؤلفًا متبقيًا)`;
 }
 
 (async () => {
@@ -128,8 +129,8 @@ function render() {
   COLLS = data.collections || [];
   ALL = M.allBooks(data.books);
   renderChips(); render();
-  document.getElementById('q').addEventListener('input', () => { LIMIT = 12; render(); });
-  document.getElementById('moreBtn').onclick = () => { LIMIT += 12; render(); };
+  document.getElementById('q').addEventListener('input', () => { LIMIT = 6; render(); });
+  document.getElementById('moreBtn').onclick = () => { LIMIT += 6; render(); };
 })();
 </script>
 </body>
