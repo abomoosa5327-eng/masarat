@@ -582,3 +582,18 @@ html,body{max-width:100%;overflow-x:hidden}
 .band-blue .search{background:#fff}
 .card.deep .vol,.card.deep .vol b,.card.deep .vol span,.card.deep .vol .tt{color:var(--ink)}
 .card.deep .vol .n{background:var(--blue-5);color:var(--blue)}
+
+/* كارت مقرءاتي الخاصة — خلفية مكتبة مميزة */
+.card.card-mine{position:relative;color:#fff;background:linear-gradient(180deg,rgba(6,20,42,.55),rgba(6,20,42,.78)),url('../img/library.jpg') center/cover no-repeat;border:0;box-shadow:0 18px 40px rgba(8,21,44,.28)}
+.card.card-mine h3{color:#fff}
+.card.card-mine p.small.muted{color:#D7E3F4}
+.card.card-mine .ic{background:rgba(255,255,255,.18);color:#fff}
+.card.card-mine .btn.ghost{color:#fff;border-color:rgba(255,255,255,.55)}
+.card.card-mine .pill{background:rgba(255,255,255,.2);color:#fff}
+.stars-inline{color:#E8B54B;letter-spacing:1px;font-size:.9em}
+.works-icons{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:640px){.works-icons{grid-template-columns:repeat(2,1fr)}}
+.works-icons a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px;border-radius:18px;background:#fff;box-shadow:0 10px 26px rgba(8,21,44,.10);text-align:center;color:var(--ink);font-weight:700}
+.works-icons a .ic{margin:0}
+.works-icons a.soon{opacity:.6}
+.works-icons a .soon-b{font-size:11px;color:var(--slate);font-weight:600}

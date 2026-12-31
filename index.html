@@ -36,7 +36,7 @@
         <div class="track t-listen"><span class="ti" id="t2"></span><span><b>المسار السماعي</b><span>الصق رابط يوتيوب أو بودكاست، فيُحسب العنوان والمُلقي والمدة تلقائيًا.</span></span></div>
       </div>
     </div>
-    <div class="hero-art"><img src="assets/img/logo.jpg" alt="شعار مسارين"></div>
+    <div class="hero-art"><img src="assets/img/logo.png" alt="شعار مسارين"></div>
   </div>
 </section>
 
@@ -95,10 +95,10 @@
 <section class="band-blue" style="padding:34px 0">
   <div class="wrap" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between">
     <div>
-      <h2 style="margin:0 0 4px">إنجازات وتقييمات المشاركين</h2>
+      <h2 style="margin:0 0 4px">إنجازات وتقييمات المشاركين <span class="stars-inline">★★★★★</span></h2>
       <p class="small" style="margin:0">شوف مين بيقرأ إيه، وعدد صفحاتهم ودقائق سماعهم وشهاداتهم، وأحدث تقييماتهم للكتب والمحاضرات.</p>
     </div>
-    <a class="btn gold" href="participants.html">افتح اللوحة</a>
+    <a class="btn gold" href="participants.html"><span class="stars-inline">★★★★★</span> افتح اللوحة</a>
   </div>
 </section>
 
@@ -138,7 +138,7 @@ document.getElementById('steps').innerHTML = [
     const href = sec.page ? sec.page : (sec.collection ? `collection.html?id=${sec.collection}` : `books.html`);
     const label = sec.id === 'mine' ? (n ? `${n} كتابًا أضفتها` : 'أضف أول كتاب') :
       (sec.id === 'works' ? 'مؤلفون وكتبهم' : `${M.fmt(n)} مجلدًا متاحًا`);
-    return `<div class="card">
+    return `<div class="card${sec.id === 'mine' ? ' card-mine' : ''}">
       <div class="ic">${icon(sec.icon || 'book')}</div>
       <h3>${M.esc(sec.title)}</h3><p class="small muted">${M.esc(sec.desc)}</p>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:8px">

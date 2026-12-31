@@ -53,7 +53,7 @@ let ALL = [], SECTIONS = [], COLLS = [], FILTER = 'all', LIMIT = 12;
 const st = b => M.load().books[b.id] || null;
 
 function renderChips() {
-  const items = [['all', 'كل الكتب'], ['mine', 'مقرءاتي الخاصة'], ['progress', 'قيد القراءة'], ['done', 'مكتملة']]
+  const items = [['all', 'كل الكتب'], ['mine', 'مقرءاتي الخاصة'], ['progress', 'قيد القراءة'], ['done', 'مكتملة'], ['kids', 'للأطفال والصغار']]
     .concat(SECTIONS.filter(s => s.id !== 'mine').map(s => [s.id, s.title]));
   document.getElementById('chips').innerHTML = items.map(([k, t]) =>
     `<button class="chip${FILTER === k ? ' active' : ''}" data-f="${k}">${t}</button>`).join('');
@@ -65,6 +65,7 @@ function render() {
   let list = ALL.filter(b => !q || (b.title + ' ' + (b.author || '') + ' ' + (b.subtitle || '')).includes(q));
   if (FILTER === 'progress') list = list.filter(b => { const s = st(b); return s && s.read.length > 0 && s.read.length < b.pages; });
   else if (FILTER === 'done') list = list.filter(b => { const s = st(b); return s && s.read.length >= b.pages; });
+  else if (FILTER === 'kids') list = list.filter(b => b.kids || b.section === 'kids');
   else if (FILTER !== 'all') list = list.filter(b => b.section === FILTER);
 
   const colls = COLLS.filter(c => !q && (FILTER === 'all' || c.id === FILTER));

@@ -174,7 +174,7 @@ function paintChrome(active) {
   const head = `
   <header class="topbar"><div class="wrap">
     <a class="brand" href="index.html">
-      <img class="brandmark-img" src="assets/img/icon-192.png" alt="مسارين">
+      <img class="brandmark-img" src="assets/img/logo.png" alt="مسارين">
       <span class="brandtxt"><b>مسارين</b><span>مسار قرائي · مسار سماعي</span></span>
     </a>
     <nav class="nav">
@@ -192,7 +192,7 @@ function paintChrome(active) {
   const foot = `
   <footer class="site"><div class="wrap">
     <div class="fcol">
-      <div class="fbrand"><img class="brandmark-img sm" src="assets/img/icon-192.png" alt="مسارين"><b>مسارين</b></div>
+      <div class="fbrand"><img class="brandmark-img sm" src="assets/img/logo.png" alt="مسارين"><b>مسارين</b></div>
       <p class="small">منصة تُثبت مقروءاتك ومسموعاتك، وتحسب صفحاتك ودقائقك، وتصدر لك شهادة بعد كل كتاب ومحاضرة.</p>
     </div>
     <div class="fcol">
@@ -201,6 +201,10 @@ function paintChrome(active) {
       <a href="listen.html">المحاضرات السماعية</a>
       <a href="achievements.html">إنجازاتي وشهاداتي</a>
       <a href="participants.html">إنجازات المشاركين وتقييماتهم</a>
+    </div>
+    <div class="fcol">
+      <h4>قنوات للحصول على مزيد من كتب</h4>
+      <a href="https://t.me/dgegtyn/15" target="_blank" rel="noopener">قناة الكتب على تليجرام</a>
     </div>
     <div class="fcol">
       <h4>ملفي</h4>
