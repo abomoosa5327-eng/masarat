@@ -190,6 +190,15 @@ function paintChrome(active) {
     </nav>
   </div></header>`;
   const foot = `
+  <section class="band-blue" style="padding:26px 0">
+    <div class="wrap" style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <div>
+        <h3 style="margin:0;color:#fff">قنوات للحصول على مزيد من كتب</h3>
+        <p class="small" style="margin:6px 0 0;color:#CFE0F5">كتب جديدة ومختارات تُنشر أولًا على قناة تليجرام.</p>
+      </div>
+      <a class="btn gold" href="https://t.me/dgegtyn/15" target="_blank" rel="noopener">قناة الكتب على تليجرام</a>
+    </div>
+  </section>
   <footer class="site"><div class="wrap">
     <div class="fcol">
       <div class="fbrand"><img class="brandmark-img sm" src="assets/img/logo.png" alt="مسارين"><b>مسارين</b></div>
@@ -202,10 +211,7 @@ function paintChrome(active) {
       <a href="achievements.html">إنجازاتي وشهاداتي</a>
       <a href="participants.html">إنجازات المشاركين وتقييماتهم</a>
     </div>
-    <div class="fcol">
-      <h4>قنوات للحصول على مزيد من كتب</h4>
-      <a href="https://t.me/dgegtyn/15" target="_blank" rel="noopener">قناة الكتب على تليجرام</a>
-    </div>
+
     <div class="fcol">
       <h4>ملفي</h4>
       <a href="account.html">حسابي</a>
