@@ -108,7 +108,7 @@ document.getElementById('t1').innerHTML = icon('pages');
 document.getElementById('t2').innerHTML = icon('head');
 document.getElementById('steps').innerHTML = [
   ['pages', 'اقرأ داخل المنصة', 'افتح الكتاب واقرأ صفحةً بعد صفحة؛ تُحسب لك الصفحات التي مررت عليها تلقائيًا.'],
-  ['check', 'تعهّد وأقسم', 'قبل الشهادة تُقرّ بأنك قرأت الكتاب كاملًا ومررت على محتواه وعرفت ما فيه.'],
+  ['check', 'إثبات القراءة', 'أُقرّ بأنني أتممت قراءة هذا الكتاب كاملًا، واطّلعت على محتواه وأدركت فوائده، وذلك تمهيداً لإصدار شهادة الإتمام.'],
   ['cert', 'استلم شهادتك', 'تُصدر الشهادة باسمك المسجَّل، برقم توثيق، ويمكنك حفظها صورةً أو طباعتها.'],
   ['quote', 'قيّم الأثر', 'عبّر عمّا استفدت، وقيّم الكتاب أو المحاضرة ليستفيد غيرك من القراء.']
 ].map(([ic, t, d]) => `<div class="card"><div class="ic">${icon(ic)}</div><h3>${t}</h3><p class="small muted">${d}</p></div>`).join('');
@@ -133,9 +133,9 @@ document.getElementById('steps').innerHTML = [
   const counts = {};
   (data.books || []).forEach(b => counts[b.section] = (counts[b.section] || 0) + 1);
   const mine = M.customs().length;
-  document.getElementById('sectionsRow').innerHTML = (data.sections || []).map(sec => {
+  document.getElementById('sectionsRow').innerHTML = (data.sections || []).filter(sec => !sec.hide_card).map(sec => {
     const n = sec.id === 'mine' ? mine : (sec.id === 'works' ? 0 : (counts[sec.id] || 0));
-    const href = sec.page ? sec.page : (sec.collection ? `collection.html?id=${sec.collection}` : `books.html`);
+    const href = sec.page ? sec.page : (sec.collection ? `collection.html?id=${sec.collection}` : `books.html?s=${encodeURIComponent(sec.id)}`);
     const label = sec.id === 'mine' ? (n ? `${n} كتابًا أضفتها` : 'أضف أول كتاب') :
       (sec.id === 'works' ? 'مؤلفون وكتبهم' : `${M.fmt(n)} مجلدًا متاحًا`);
     const mineStyle = sec.id === 'mine' ? ` style="background-image:linear-gradient(180deg,rgba(6,20,42,.62),rgba(6,20,42,.82)),url('assets/img/library.jpg');background-size:cover;background-position:center;color:#fff;border:0"` : '';

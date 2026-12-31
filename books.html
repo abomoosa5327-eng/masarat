@@ -49,12 +49,14 @@
 <script>
 paintChrome('books');
 document.getElementById('sicon').innerHTML = icon('search');
-let ALL = [], SECTIONS = [], COLLS = [], FILTER = 'all', LIMIT = 6;
+const S0 = new URLSearchParams(location.search).get('s') || '';
+let ALL = [], SECTIONS = [], COLLS = [], FILTER = S0 || 'all', LIMIT = 6;
 const st = b => M.load().books[b.id] || null;
 
 function renderChips() {
-  const items = [['all', 'كل الكتب'], ['mine', 'مقرءاتي الخاصة'], ['progress', 'قيد القراءة'], ['done', 'مكتملة'], ['kids', 'للأطفال والصغار']]
-    .concat(SECTIONS.filter(s => s.id !== 'mine').map(s => [s.id, s.title]));
+  const items = [['all', 'كل الكتب'], ['mine', 'مقرءاتي الخاصة'], ['progress', 'قيد القراءة'], ['done', 'مكتملة']]
+    .concat(SECTIONS.filter(s => s.id !== 'mine' && s.id !== 'kids').map(s => [s.id, s.title]))
+    .concat([['kids', 'للصغار والأطفال']]);
   document.getElementById('chips').innerHTML = items.map(([k, t]) =>
     `<button class="chip${FILTER === k ? ' active' : ''}" data-f="${k}">${t}</button>`).join('');
   document.querySelectorAll('.chip').forEach(c => c.onclick = () => { FILTER = c.dataset.f; LIMIT = 6; renderChips(); render(); });
@@ -68,7 +70,7 @@ function render() {
   else if (FILTER === 'kids') list = list.filter(b => b.kids || b.section === 'kids');
   else if (FILTER !== 'all') list = list.filter(b => b.section === FILTER);
 
-  const colls = COLLS.filter(c => !q && (FILTER === 'all' || c.id === FILTER));
+  const colls = (FILTER === 'all' && !q) ? COLLS : [];
   document.getElementById('colls').innerHTML = colls.map(c => {
     const books = ALL.filter(b => b.collection === c.id);
     const total = books.reduce((s, b) => s + b.pages, 0);
@@ -87,40 +89,25 @@ function render() {
       </div></a>`;
   }).join('');
 
-  // كروت بأسلوب صفحة الأعمال: كارت أزرق لكل مؤلف وصفوف بيضا للكتب — الترقيم بالمؤلفين
-  const groups = new Map();
-  list.forEach(b => {
-    const k = (b.author || '').trim() || (SECTIONS.find(x => x.id === b.section) || {}).title || 'متنوعات';
-    if (!groups.has(k)) groups.set(k, []);
-    groups.get(k).push(b);
-  });
-  const gAll = [...groups.entries()];
-  const gShown = gAll.slice(0, LIMIT);
-  document.getElementById('grid').innerHTML = gShown.map(([author, books]) => `
-    <div class="card deep libcard" style="grid-column:1/-1">
-      <div class="libhead">
-        <div class="ic" style="margin:0">${icon('user')}</div>
-        <h3>${M.esc(author)}</h3>
-        <span class="pill cnt">${M.fmt(books.length)} ${books.length === 1 ? 'كتاب' : 'كتب'}</span>
-      </div>
-      <div class="librows">
-        ${books.map(b => {
-          const s = st(b); const read = s ? s.read.length : 0;
-          const pct = Math.round(read / b.pages * 100);
-          const done = read >= b.pages;
-          const href = b.custom ? `reader.html?book=${encodeURIComponent(b.id)}` : `book.html?id=${encodeURIComponent(b.id)}`;
-          return `<a class="vol librow" href="${href}">
-            <span class="n">${icon('book')}</span>
-            <span class="tt"><b>${M.esc(b.title)}</b></span>
-            <span class="prog">${done ? 'مكتمل' : (read ? pct + '%' : M.fmt(b.pages) + ' صفحة')}</span>
-          </a>`;
-        }).join('')}
-      </div>
-    </div>`).join('') || '<div class="empty" style="grid-column:1/-1">لا توجد كتب مطابقة.</div>';
-  document.getElementById('count').textContent = `${M.fmt(list.length)} كتابًا · ${M.fmt(gAll.length)} مؤلفًا` + (gAll.length > LIMIT ? ` — يُعرض ${M.fmt(gShown.length)} مؤلفًا` : '');
+  // كروت كتب مربعة كبيرة — كل كتاب واخد مساحة محترمة، وتحته «قيد التقدم»
+  const shown = list.slice(0, LIMIT * 6);
+  document.getElementById('grid').innerHTML = shown.map(b => {
+    const s = st(b); const read = s ? s.read.length : 0;
+    const pct = b.pages ? Math.round(read / b.pages * 100) : 0;
+    const done = read >= b.pages;
+    const href = b.custom ? `reader.html?book=${encodeURIComponent(b.id)}` : `book.html?id=${encodeURIComponent(b.id)}`;
+    const prog = done ? 'مكتمل' : (read ? `قيد التقدم · ${pct}%` : 'لم تبدأ');
+    return `<a class="bookcard" href="${href}">
+      <div class="thumb"><img loading="lazy" src="${M.coverOf(b)}" alt="${M.esc(b.title)}"></div>
+      <div class="body"><div class="t">${M.esc(b.title)}</div>
+        <div class="a">${M.esc(b.author || (SECTIONS.find(x => x.id === b.section) || {}).title || '')}</div>
+        <div class="meta"><span>${M.fmt(b.pages)} صفحة</span><span class="pill">${prog}</span></div></div>
+    </a>`;
+  }).join('') || '<div class="empty" style="grid-column:1/-1">لا توجد كتب مطابقة.</div>';
+  document.getElementById('count').textContent = `${M.fmt(list.length)} كتابًا` + (list.length > shown.length ? ` — يُعرض ${M.fmt(shown.length)}` : '');
   const mw = document.getElementById('more');
-  mw.style.display = gAll.length > LIMIT ? '' : 'none';
-  document.getElementById('moreBtn').textContent = `المزيد (${M.fmt(gAll.length - gShown.length)} مؤلفًا متبقيًا)`;
+  mw.style.display = list.length > shown.length ? '' : 'none';
+  document.getElementById('moreBtn').textContent = `المزيد (${M.fmt(Math.max(0, list.length - shown.length))} كتابًا)`;
 }
 
 (async () => {

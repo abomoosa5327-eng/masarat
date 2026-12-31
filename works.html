@@ -16,7 +16,6 @@
 <section class="bookhero" style="padding:40px 0 34px">
   <div class="wrap" style="grid-template-columns:1fr">
     <div>
-      <span class="kicker">قسم مستقل</span>
       <h1>الأعمال الكاملة</h1>
       <p style="color:var(--slate);max-width:66ch;margin:0" id="intro">أعمال كاملة لمؤلفين في مجالات فكرية وثقافية وأدبية: تدخل فتجد أسماء المؤلفين، وتحت كل مؤلف كتبه.</p>
     </div>
@@ -26,7 +25,6 @@
 <section class="section" style="padding-top:26px">
   <div class="wrap">
     <div class="toolbar"><div class="search"><span id="sicon"></span><input id="q" placeholder="ابحث باسم مؤلف أو كتاب"></div></div>
-    <div class="works-icons" id="worksIcons"></div>
     <div id="authors"></div>
   </div>
 </section>
@@ -34,15 +32,7 @@
 <script>
 paintChrome('none');
 document.getElementById('sicon').innerHTML = icon('search');
-document.getElementById('worksIcons').innerHTML = [
-  ['#authors', 'user', 'المؤلفون', 'كتبهم كاملة'],
-  ['https://drive.google.com/drive/folders/1jptwYQDePeZLMvDIedk0AdNyJBMfYIlI', 'book', 'الأربعينيات', 'أربعون حديثًا'],
-  [null, 'pages', 'مختارات', 'قريبًا'],
-  [null, 'spark', 'للأطفال', 'قريبًا']
-].map(([href, ic, t, sub]) => href
-  ? `<a href="${href}"${href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}><span class="ic">${icon(ic)}</span><span>${t}</span><span class="soon-b">${sub}</span></a>`
-  : `<a class="soon"><span class="ic">${icon(ic)}</span><span>${t}</span><span class="soon-b">قريبًا</span></a>`
-).join('');
+// الأيقونات انتقلت إلى صفحة «منوعات»
 let DATA = { authors: [] };
 
 function render() {
