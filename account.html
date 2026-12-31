@@ -135,6 +135,15 @@
         </div>
         <div class="msg" id="msgData"></div>
       </div>
+      <div style="border-top:1px solid var(--line);margin-top:18px;padding-top:18px">
+        <h3 style="font-size:16px;margin:0 0 4px">حذف الحساب</h3>
+        <p class="small muted" style="margin:0 0 12px">يمسح حسابك وكل بياناتك نهائيًا: الكتب التي قرأتها، الصفحات، الدقائق، الشهادات. لا يمكن التراجع عنه، فنزّل نسخة من بياناتك الأول لو محتاجها.</p>
+        <div class="field" style="max-width:320px"><label class="f" for="delPass">كلمة السر للتأكيد</label>
+          <input class="i" id="delPass" type="password" autocomplete="current-password">
+        </div>
+        <button class="btn line" id="btnDel" type="button" style="color:#b3261e;border-color:#e7bcb8">حذف حسابي نهائيًا</button>
+        <div class="msg" id="msgDel"></div>
+      </div>
     </div>
 
     <p class="tiny" style="text-align:center;margin-top:18px;color:var(--slate)">كلمة السر محفوظة مشفّرة، ولا تُعرض لأحد.</p>
@@ -272,6 +281,23 @@ document.getElementById('btnRecShow').onclick = async () => {
 };
 
 document.getElementById('btnOut').onclick = () => Auth.logout();
+
+const btnDel = document.getElementById('btnDel');
+if (btnDel) btnDel.onclick = async () => {
+  const box = document.getElementById('msgDel');
+  const pass = document.getElementById('delPass').value;
+  if (!pass) return showMsg(box, 'اكتب كلمة السر للتأكيد.');
+  if (!confirm('هيتم حذف حسابك وكل بياناتك نهائيًا. متأكد؟')) return;
+  btnDel.disabled = true;
+  const r = await Auth.api('/api/auth/delete', { method: 'POST', body: JSON.stringify({ password: pass }) });
+  btnDel.disabled = false;
+  if (r.ok) {
+    try { localStorage.removeItem('masarayn.v2'); } catch (e) {}
+    Auth.clear();
+    showMsg(box, 'تم حذف الحساب وكل بياناته.', 'ok');
+    setTimeout(() => location.replace('index.html'), 1200);
+  } else showMsg(box, r.message || 'تعذّر حذف الحساب، حاول مرة أخرى.');
+};
 
 document.getElementById('btnExport').onclick = () => {
   const box = document.getElementById('msgData');
