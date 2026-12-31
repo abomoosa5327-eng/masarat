@@ -101,7 +101,26 @@ export async function readResetToken(env, token) {
 }
 
 export async function sendMail(env, to, subject, html) {
-  const key = String(env.RESEND_API_KEY || '');
+  const brevo = String(env.BREVO_API_KEY || '');
+  const resend = String(env.RESEND_API_KEY || '');
+  const fromEmail = String(env.MAIL_FROM || 'abomoosa5327@gmail.com');
+  const fromName = String(env.MAIL_FROM_NAME || 'مسارين');
+  if (brevo) {
+    try {
+      const r = await fetch('https://api.brevo.com/v3/smtp/email', {
+        method: 'POST',
+        headers: { 'api-key': brevo, 'content-type': 'application/json', 'accept': 'application/json' },
+        body: JSON.stringify({
+          sender: { email: fromEmail, name: fromName },
+          to: [{ email: to }],
+          subject,
+          htmlContent: html
+        })
+      });
+      return { ok: r.ok, status: r.status };
+    } catch (e) { return { ok: false, reason: 'mail_failed' }; }
+  }
+  const key = resend;
   const from = String(env.MAIL_FROM || 'مسارين <no-reply@masareen-2.pages.dev>');
   if (!key) return { ok: false, reason: 'mail_not_configured' };
   try {
