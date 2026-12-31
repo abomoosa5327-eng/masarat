@@ -80,7 +80,7 @@ function paintStars() {
   if (!BOOK) { document.getElementById('title').textContent = 'الكتاب غير موجود'; return; }
   document.title = BOOK.title + ' — مسارين';
   document.getElementById('title').textContent = BOOK.title;
-  document.getElementById('cover').src = BOOK.cover;
+  document.getElementById('cover').src = M.coverOf(BOOK);
   document.getElementById('by').textContent = (BOOK.subtitle ? BOOK.subtitle + ' · ' : '') + (BOOK.author || 'قسم القرآن وعلومه');
   const sec = SECTIONS.find(s => s.id === BOOK.section);
   document.getElementById('sect').textContent = sec ? sec.title : 'المكتبة';

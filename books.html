@@ -75,7 +75,7 @@ function render() {
     const pct = total ? Math.round(read / total * 100) : 0;
     return `<a class="card tint-sky" href="collection.html?id=${c.id}" style="display:block;margin-bottom:18px">
       <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
-        <img src="${c.cover}" alt="" style="width:96px;border-radius:10px;box-shadow:var(--shadow-1)">
+        <img src="${M.coverOf(c)}" alt="" style="width:96px;border-radius:10px;box-shadow:var(--shadow-1)">
         <div style="flex:1;min-width:220px">
           <h3 style="margin-bottom:4px">${M.esc(c.title)}</h3>
           <p class="small muted" style="margin:0">${M.esc(c.intro)}</p>
@@ -94,7 +94,7 @@ function render() {
     const href = b.custom ? `reader.html?book=${encodeURIComponent(b.id)}` : `book.html?id=${encodeURIComponent(b.id)}`;
     const sec = SECTIONS.find(x => x.id === b.section);
     return `<a class="bookcard" href="${href}">
-      <div class="thumb"><img loading="lazy" src="${b.cover}" alt="${M.esc(b.title)}">
+      <div class="thumb"><img loading="lazy" src="${M.coverOf(b)}" alt="${M.esc(b.title)}">
         ${done ? '<span class="pill ok onThumb">مكتمل</span>' : (b.custom ? '<span class="pill lilac onThumb">كتابي</span>' : '')}</div>
       <div class="body">
         <div class="t">${M.esc(b.title)}</div>

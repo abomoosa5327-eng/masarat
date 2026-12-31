@@ -117,6 +117,7 @@ const M = (() => {
     })));
   }
 
+  const coverOf = b => (b && b.arch && b.arch.id) ? `https://archive.org/download/${b.arch.id}/page/n0_w600.jpg` : ((b && b.cover) || '');
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = n => new Intl.NumberFormat('en-US').format(n || 0);
   const fmtDate = iso => { const d = new Date(iso); return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`; };
@@ -127,7 +128,7 @@ const M = (() => {
     if (h) return `${fmt(h)} ساعة`;
     return `${m} دقيقة`;
   }
-  return { load, save, dayKey, startOfWeek, sums, bump, bookState, pagesTotal, markPage, addCert, name, setName, initials, avatar, setAvatar, shortName, avatarHtml, customs, customById, addCustom, updateCustom, delCustom, allBooks, esc, fmt, fmtDate, fmtDur, code };
+  return { load, save, dayKey, startOfWeek, sums, bump, bookState, pagesTotal, markPage, addCert, name, setName, initials, avatar, setAvatar, shortName, avatarHtml, customs, customById, addCustom, updateCustom, delCustom, allBooks, coverOf, esc, fmt, fmtDate, fmtDur, code };
 })();
 
 /* أيقونات SVG */
