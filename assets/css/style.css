@@ -600,10 +600,10 @@ html,body{max-width:100%;overflow-x:hidden}
 .works-icons a .soon-b{font-size:11px;color:var(--slate);font-weight:600}
 
 /* كروت المكتبة بأسلوب صفحة الأعمال */
-.libcard{padding:18px 16px}
+.libcard{padding:18px 16px;background:linear-gradient(160deg,#0B3B7A 0%,#072A56 100%) !important;border:0 !important;box-shadow:0 18px 40px rgba(8,21,44,.22);color:#fff !important}
 .libhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.libhead h3{margin:0;color:#fff;font-family:var(--display);font-size:20px}
-.libhead .pill.cnt{background:rgba(255,255,255,.18);color:#fff;margin-inline-start:auto}
+.libhead h3{margin:0;color:#fff !important;font-family:var(--display);font-size:20px}
+.libhead .pill.cnt{background:rgba(255,255,255,.18) !important;color:#fff !important;margin-inline-start:auto}
 .librows{display:flex;flex-direction:column;gap:10px}
 .librow{background:#fff;margin:0}
 .librow .tt b{font-family:var(--serif);font-size:16px;color:var(--blue-82);line-height:1.6}
