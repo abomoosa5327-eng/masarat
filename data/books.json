@@ -1360,6 +1360,966 @@
    "ext": "webp",
    "bundle": 8,
    "cover": "books/wk-3965/cover.webp"
+  },
+  {
+   "id": "wk-3969",
+   "title": "متعة الحديث (الجزء الأول)",
+   "author": "عبدالله الداوود",
+   "section": "works",
+   "pages": 314,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3969/cover.webp"
+  },
+  {
+   "id": "wk-3971",
+   "title": "متعة الحديث (الجزء الثاني)",
+   "author": "عبدالله الداوود",
+   "section": "works",
+   "pages": 322,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3971/cover.webp"
+  },
+  {
+   "id": "wk-3973",
+   "title": "المرأة البحر والرجل المحيط",
+   "author": "عبدالله الداوود",
+   "section": "works",
+   "pages": 326,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3973/cover.webp"
+  },
+  {
+   "id": "wk-3975",
+   "title": "هل يكذب التاريخ؟ (مناقشات تاريخية وعقلية للقضايا المطروحة بشأن المرأة)",
+   "author": "عبدالله الداوود",
+   "section": "works",
+   "pages": 366,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3975/cover.webp"
+  },
+  {
+   "id": "wk-3977",
+   "title": "الغيرة ومذابح الأعراض",
+   "author": "عبدالله الداوود",
+   "section": "works",
+   "pages": 281,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3977/cover.webp"
+  },
+  {
+   "id": "wk-3981",
+   "title": "اليوم النبوي (برنامج اليوم الكامل في حياة النبي صلى الله عليه وآله وسلم)",
+   "author": "عبدالوهاب الطريري",
+   "section": "works",
+   "pages": 175,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3981/cover.webp"
+  },
+  {
+   "id": "wk-3983",
+   "title": "كأنك معه (صفة حجة النبي صلى الله عليه وسلم كأنك معه)",
+   "author": "عبدالوهاب الطريري",
+   "section": "works",
+   "pages": 241,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3983/cover.webp"
+  },
+  {
+   "id": "wk-3985",
+   "title": "رحلة الحج (ذكريات.. ومشاهد)",
+   "author": "عبدالوهاب الطريري",
+   "section": "works",
+   "pages": 44,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3985/cover.webp"
+  },
+  {
+   "id": "wk-3987",
+   "title": "قصص نبوية (زوايا جديدة لقصص السيرة)",
+   "author": "عبدالوهاب الطريري",
+   "section": "works",
+   "pages": 321,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3987/cover.webp"
+  },
+  {
+   "id": "wk-3989",
+   "title": "حديث الغدير (مع سيدنا علي بن أبي طالب عليه السلام في غدير خُم)",
+   "author": "عبدالوهاب الطريري",
+   "section": "works",
+   "pages": 132,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3989/cover.webp"
+  },
+  {
+   "id": "wk-3993",
+   "title": "اللؤلؤ المكنون في سيرة النبي المأمون (دراسة محققة للسيرة النبوية) ٤/١",
+   "author": "موسى العازمي",
+   "section": "works",
+   "pages": 623,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3993/cover.webp"
+  },
+  {
+   "id": "wk-3994",
+   "title": "اللؤلؤ المكنون في سيرة النبي المأمون (دراسة محققة للسيرة النبوية) ٤/١",
+   "author": "موسى العازمي",
+   "section": "works",
+   "pages": 730,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3994/cover.webp"
+  },
+  {
+   "id": "wk-3995",
+   "title": "اللؤلؤ المكنون في سيرة النبي المأمون (دراسة محققة للسيرة النبوية) ٤/١",
+   "author": "موسى العازمي",
+   "section": "works",
+   "pages": 648,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3995/cover.webp"
+  },
+  {
+   "id": "wk-3996",
+   "title": "اللؤلؤ المكنون ج٤",
+   "author": "موسى العازمي",
+   "section": "works",
+   "pages": 700,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3996/cover.webp"
+  },
+  {
+   "id": "wk-3998",
+   "title": "تغريدات السيرة النبوية",
+   "author": "موسى العازمي",
+   "section": "works",
+   "pages": 230,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3998/cover.webp"
+  },
+  {
+   "id": "wk-4000",
+   "title": "الجامع في الخصائص",
+   "author": "موسى العازمي",
+   "section": "works",
+   "pages": 441,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4000/cover.webp"
+  },
+  {
+   "id": "wk-4002",
+   "title": "سيرة العتيق أبي بكرٍ الصديق رضي الله عنه (دراسة محققة)",
+   "author": "موسى العازمي",
+   "section": "works",
+   "pages": 295,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4002/cover.webp"
+  },
+  {
+   "id": "wk-4004",
+   "title": "السيرة العمرية (دراسة محققة لسيرة أمير المؤمنين عمر بن الخطاب رضي الله عنه)",
+   "author": "موسى العازمي",
+   "section": "works",
+   "pages": 535,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4004/cover.webp"
+  },
+  {
+   "id": "wk-4006",
+   "title": "السيرة العثمانية (دراسة محققة لسيرة أمير المؤمنين عثمان بن عفان رضي الله عنه)",
+   "author": "موسى العازمي",
+   "section": "works",
+   "pages": 355,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4006/cover.webp"
+  },
+  {
+   "id": "wk-4008",
+   "title": "سيرة أبي تراب (دراسة محققة لسيرة أمير المؤمنين علي بن أبي طالب رضي الله عنه)",
+   "author": "موسى العازمي",
+   "section": "works",
+   "pages": 812,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4008/cover.webp"
+  },
+  {
+   "id": "wk-4010",
+   "title": "المختصر في السيرة النبوية",
+   "author": "موسى العازمي",
+   "section": "works",
+   "pages": 245,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4010/cover.webp"
+  },
+  {
+   "id": "wk-4015",
+   "title": "الإسلام الممكن (دراسة تأصيلية في فقع المسافة بين فهم النص وتطبيقه)",
+   "author": "ماهر القرشي",
+   "section": "works",
+   "pages": 255,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4015/cover.webp"
+  },
+  {
+   "id": "wk-4017",
+   "title": "فلسفة الاجتماع في الشريعة الإسلامية (دراسة تأصيلية في الموازنة بين حتمية الاختلاف وضرورة الاجتماع)",
+   "author": "ماهر القرشي",
+   "section": "works",
+   "pages": 319,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4017/cover.webp"
+  },
+  {
+   "id": "wk-4021",
+   "title": "المشوق إلى القراءة وطلب العلم",
+   "author": "علي العمران",
+   "section": "works",
+   "pages": 144,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4021/cover.webp"
+  },
+  {
+   "id": "wk-4023",
+   "title": "سلوة الطالب (نُتف من هموم طلاب العلم والثثافة والآداب وعلو النفس وكمالها)",
+   "author": "علي العمران",
+   "section": "works",
+   "pages": 110,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4023/cover.webp"
+  },
+  {
+   "id": "wk-4025",
+   "title": "اقرأ.. وارقَ (ضمائم في شؤون القراءة وأنواعها والكتب وتباريحها والممتبات وما إليها)",
+   "author": "علي العمران",
+   "section": "works",
+   "pages": 144,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4025/cover.webp"
+  },
+  {
+   "id": "wk-4027",
+   "title": "نِثار السيرة وثمار الصحبة (مع العلامة بكر بن عبدالله أبوزيد)",
+   "author": "علي العمران",
+   "section": "works",
+   "pages": 232,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4027/cover.webp"
+  },
+  {
+   "id": "wk-4029",
+   "title": "العلماء الذين لم يتجاوزوا سن الأشد (١٥-٤٠) سنة",
+   "author": "علي العمران",
+   "section": "works",
+   "pages": 253,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4029/cover.webp"
+  },
+  {
+   "id": "wk-4031",
+   "title": "بحوث ومقالات في العلم والتراث",
+   "author": "علي العمران",
+   "section": "works",
+   "pages": 77,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4031/cover.webp"
+  },
+  {
+   "id": "wk-4033",
+   "title": "المدخل إلى آثار الشيخ العلامة عبدالرحمن بن يحيى المعلمي اليماني",
+   "author": "علي العمران",
+   "section": "works",
+   "pages": 399,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4033/cover.webp"
+  },
+  {
+   "id": "wk-4035",
+   "title": "خمس تراجم معاصرة لشيخ الإسلام ابن تيمية",
+   "author": "علي العمران",
+   "section": "works",
+   "pages": 164,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4035/cover.webp"
+  },
+  {
+   "id": "wk-4039",
+   "title": "مختصر جامع العلوم والحكم",
+   "author": "محمد المهنا",
+   "section": "works",
+   "pages": 240,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4039/cover.webp"
+  },
+  {
+   "id": "wk-4041",
+   "title": "مختصر لطائف المعارف",
+   "author": "محمد المهنا",
+   "section": "works",
+   "pages": 455,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4041/cover.webp"
+  },
+  {
+   "id": "wk-4043",
+   "title": "صوى وكوى",
+   "author": "محمد المهنا",
+   "section": "works",
+   "pages": 400,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4043/cover.webp"
+  },
+  {
+   "id": "wk-4045",
+   "title": "منطق الطير (سلاسل في العلم والأدب والحكمة، ومقالات ورحلات مصورة)",
+   "author": "محمد المهنا",
+   "section": "works",
+   "pages": 227,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4045/cover.webp"
+  },
+  {
+   "id": "wk-4047",
+   "title": "الأربعون الوِلدانية (أربعون حديثا صحيحا من شرحها)",
+   "author": "محمد المهنا",
+   "section": "works",
+   "pages": 99,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4047/cover.webp"
+  },
+  {
+   "id": "wk-4051",
+   "title": "ذكريات شاب",
+   "author": "علي العمري",
+   "section": "works",
+   "pages": 312,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4051/cover.webp"
+  },
+  {
+   "id": "wk-4055",
+   "title": "رحلة ثقافية",
+   "author": "علي العمري",
+   "section": "works",
+   "pages": 224,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4055/cover.webp"
+  },
+  {
+   "id": "wk-4057",
+   "title": "كلمات في شموخ إنسان",
+   "author": "علي العمري",
+   "section": "works",
+   "pages": 176,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4057/cover.webp"
+  },
+  {
+   "id": "wk-4061",
+   "title": "رؤية تطويرية للصحوة الإسلامية",
+   "author": "علي العمري",
+   "section": "works",
+   "pages": 83,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4061/cover.webp"
+  },
+  {
+   "id": "wk-4063",
+   "title": "خطوات نحو التجديد",
+   "author": "علي العمري",
+   "section": "works",
+   "pages": 173,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4063/cover.webp"
+  },
+  {
+   "id": "wk-4065",
+   "title": "قضايا دعوية معاصرة",
+   "author": "علي العمري",
+   "section": "works",
+   "pages": 134,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4065/cover.webp"
+  },
+  {
+   "id": "wk-4067",
+   "title": "قضايا دعوية معاصرة",
+   "author": "علي العمري",
+   "section": "works",
+   "pages": 272,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4067/cover.webp"
+  },
+  {
+   "id": "wk-4069",
+   "title": "خيار المقاومة",
+   "author": "علي العمري",
+   "section": "works",
+   "pages": 67,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4069/cover.webp"
+  },
+  {
+   "id": "wk-4071",
+   "title": "زاد الرواحل",
+   "author": "علي العمري",
+   "section": "works",
+   "pages": 91,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4071/cover.webp"
+  },
+  {
+   "id": "wk-4073",
+   "title": "مراودة الفكر",
+   "author": "علي العمري",
+   "section": "works",
+   "pages": 204,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4073/cover.webp"
+  },
+  {
+   "id": "wk-4075",
+   "title": "المنبر الحر",
+   "author": "علي العمري",
+   "section": "works",
+   "pages": 480,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4075/cover.webp"
+  },
+  {
+   "id": "wk-4077",
+   "title": "الجديد في فقه الجهاد",
+   "author": "علي العمري",
+   "section": "works",
+   "pages": 144,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4077/cover.webp"
+  },
+  {
+   "id": "wk-4079",
+   "title": "فضل كفالة اليتيم (ونبذة من الأحكام المتعلقة به)",
+   "author": "علي العمري",
+   "section": "works",
+   "pages": 96,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4079/cover.webp"
+  },
+  {
+   "id": "wk-4081",
+   "title": "فضل كفالة اليتيم (ونبذة من الأحكام المتعلقة به)",
+   "author": "علي العمري",
+   "section": "works",
+   "pages": 206,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4081/cover.webp"
+  },
+  {
+   "id": "wk-4083",
+   "title": "مسائل الاتفاق ومصادرها عند الأئمة الأربعة",
+   "author": "علي العمري",
+   "section": "works",
+   "pages": 180,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4083/cover.webp"
+  },
+  {
+   "id": "wk-4085",
+   "title": "الفن المعاصر (صوره وآثاره.. فلسفته وأحكامه)",
+   "author": "علي العمري",
+   "section": "works",
+   "pages": 201,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4085/cover.webp"
+  },
+  {
+   "id": "wk-4087",
+   "title": "الفن المعاصر (صوره وآثاره.. فلسفته وأحكامه)",
+   "author": "علي العمري",
+   "section": "works",
+   "pages": 368,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4087/cover.webp"
+  },
+  {
+   "id": "wk-4091",
+   "title": "أمثال تربينا",
+   "author": "علي العمري",
+   "section": "works",
+   "pages": 96,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4091/cover.webp"
+  },
+  {
+   "id": "wk-4093",
+   "title": "أمير الأنام (محمد رسول الله)",
+   "author": "علي العمري",
+   "section": "works",
+   "pages": 94,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4093/cover.webp"
+  },
+  {
+   "id": "wk-4095",
+   "title": "أمير الأنام (محمد رسول الله)",
+   "author": "علي العمري",
+   "section": "works",
+   "pages": 105,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4095/cover.webp"
+  },
+  {
+   "id": "wk-4097",
+   "title": "الإحساس بالذنب",
+   "author": "علي العمري",
+   "section": "works",
+   "pages": 55,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4097/cover.webp"
+  },
+  {
+   "id": "wk-4099",
+   "title": "الصحة الإيمانية",
+   "author": "علي العمري",
+   "section": "works",
+   "pages": 46,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4099/cover.webp"
+  },
+  {
+   "id": "wk-4101",
+   "title": "قلبي يحدثكم",
+   "author": "علي العمري",
+   "section": "works",
+   "pages": 152,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4101/cover.webp"
+  },
+  {
+   "id": "wk-4103",
+   "title": "بيت الخبرة للشباب والبنات (استشارات)",
+   "author": "علي العمري",
+   "section": "works",
+   "pages": 136,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4103/cover.webp"
+  },
+  {
+   "id": "wk-4107",
+   "title": "مشروع العمر",
+   "author": "مشعل الفلاحي",
+   "section": "works",
+   "pages": 163,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4107/cover.webp"
+  },
+  {
+   "id": "wk-4109",
+   "title": "أفكار تصنع الحياة",
+   "author": "مشعل الفلاحي",
+   "section": "works",
+   "pages": 289,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4109/cover.webp"
+  },
+  {
+   "id": "wk-4111",
+   "title": "أفكار تصنع الحياة",
+   "author": "مشعل الفلاحي",
+   "section": "works",
+   "pages": 124,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4111/cover.webp"
+  },
+  {
+   "id": "wk-4113",
+   "title": "التركيز (أكثر العادات أثرا في حياة الناجحين)",
+   "author": "مشعل الفلاحي",
+   "section": "works",
+   "pages": 154,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4113/cover.webp"
+  },
+  {
+   "id": "wk-4115",
+   "title": "التركيز (أكثر العادات أثرا في حياة الناجحين)",
+   "author": "مشعل الفلاحي",
+   "section": "works",
+   "pages": 65,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4115/cover.webp"
+  },
+  {
+   "id": "wk-4117",
+   "title": "في ظلال السيرة النبوية",
+   "author": "مشعل الفلاحي",
+   "section": "works",
+   "pages": 382,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4117/cover.webp"
+  },
+  {
+   "id": "wk-4119",
+   "title": "حين أضاء الكون (نسخة رقمية)",
+   "author": "مشعل الفلاحي",
+   "section": "works",
+   "pages": 87,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4119/cover.webp"
+  },
+  {
+   "id": "wk-4121",
+   "title": "رحلة تدبر جزء عم",
+   "author": "مشعل الفلاحي",
+   "section": "works",
+   "pages": 409,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4121/cover.webp"
+  },
+  {
+   "id": "wk-4123",
+   "title": "رحلة تدبر جزء تبارك",
+   "author": "مشعل الفلاحي",
+   "section": "works",
+   "pages": 149,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4123/cover.webp"
+  },
+  {
+   "id": "wk-4127",
+   "title": "طفولة قلب",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 530,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4127/cover.webp"
+  },
+  {
+   "id": "wk-4129",
+   "title": "مع الله",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 332,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4129/cover.webp"
+  },
+  {
+   "id": "wk-4131",
+   "title": "مع المصطفى صلى الله عليه وسلم",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 343,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4131/cover.webp"
+  },
+  {
+   "id": "wk-4133",
+   "title": "مع الأئمة (الجوامع والفروق والسير)",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 192,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4133/cover.webp"
+  },
+  {
+   "id": "wk-4135",
+   "title": "مع الأئمة (الجوامع والفروق والسير)",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 313,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4135/cover.webp"
+  },
+  {
+   "id": "wk-4137",
+   "title": "كتاب الصيام.. من شرح بلوغ المرام",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 283,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4137/cover.webp"
+  },
+  {
+   "id": "wk-4139",
+   "title": "الغرباء (دراسة تحليلية لأهم أحداث السيرة)",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 569,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4139/cover.webp"
+  },
+  {
+   "id": "wk-4141",
+   "title": "الغرباء (دراسة تحليلية لأهم أحداث السيرة)",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 237,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4141/cover.webp"
+  },
+  {
+   "id": "wk-4143",
+   "title": "زنزانة",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 433,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4143/cover.webp"
+  },
+  {
+   "id": "wk-4145",
+   "title": "أنا وأخواتها",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 366,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4145/cover.webp"
+  },
+  {
+   "id": "wk-4147",
+   "title": "بناتي",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 199,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4147/cover.webp"
+  },
+  {
+   "id": "wk-4149",
+   "title": "كلمات لها",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 268,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4149/cover.webp"
+  },
+  {
+   "id": "wk-4151",
+   "title": "كيف نختلف",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 206,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4151/cover.webp"
+  },
+  {
+   "id": "wk-4153",
+   "title": "أسئلة العنف",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 398,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4153/cover.webp"
+  },
+  {
+   "id": "wk-4155",
+   "title": "شكرا أيها اﻷعداء",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 365,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4155/cover.webp"
+  },
+  {
+   "id": "wk-4157",
+   "title": "أسئلة الثورة",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 212,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4157/cover.webp"
+  },
+  {
+   "id": "wk-4159",
+   "title": "هذا رسول الله",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 617,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4159/cover.webp"
+  },
+  {
+   "id": "wk-4161",
+   "title": "شرح بلوغ المرام من أدلة الأحكام (كتاب الطهارة) ٢/١",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 924,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4161/cover.webp"
+  },
+  {
+   "id": "wk-4164",
+   "title": "إشراقات قرآنية (حزب المفصل) الجزء الأول: من سورة الحجرات إلى سورة الحديد",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 394,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4164/cover.webp"
+  },
+  {
+   "id": "wk-4166",
+   "title": "إشراقات قرآنية (حزب المفصل) الجزء الثاني: من سورة المجادلة إلى سورة نوح",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 434,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4166/cover.webp"
+  },
+  {
+   "id": "wk-4168",
+   "title": "إشراقات قرآنية (حزب المفصل) الجزء الثالث: من سورة نوح إلى سورة البروج",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 464,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4168/cover.webp"
+  },
+  {
+   "id": "wk-4170",
+   "title": "إشراقات قرآنية (حزب المفصل) الجزء الرابع: من سورة الطارق إلى سورة الناس",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 466,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4170/cover.webp"
+  },
+  {
+   "id": "wk-4174",
+   "title": "لأنك الله",
+   "author": "علي الفيفي",
+   "section": "works",
+   "pages": 192,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4174/cover.webp"
+  },
+  {
+   "id": "wk-4176",
+   "title": "سوار أمي",
+   "author": "علي الفيفي",
+   "section": "works",
+   "pages": 231,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4176/cover.webp"
+  },
+  {
+   "id": "wk-4178",
+   "title": "حلية الوقار لجيل عطره الأدب",
+   "author": "علي الفيفي",
+   "section": "works",
+   "pages": 168,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4178/cover.webp"
+  },
+  {
+   "id": "wk-4180",
+   "title": "حلية الوقار لجيل عطره الأدب",
+   "author": "علي الفيفي",
+   "section": "works",
+   "pages": 118,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4180/cover.webp"
+  },
+  {
+   "id": "wk-4182",
+   "title": "إلى الظل (قوانين للحياة)",
+   "author": "علي الفيفي",
+   "section": "works",
+   "pages": 178,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4182/cover.webp"
   }
  ]
 }
