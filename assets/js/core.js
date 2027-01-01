@@ -142,8 +142,9 @@ const M = (() => {
   function filterItems(sections) {
     const base = [['all', FTITLES.all], ['mine', FTITLES.mine], ['progress', FTITLES.progress], ['done', FTITLES.done]];
     const secs = (sections || []).filter(s => s.id !== 'mine' && s.id !== 'kids').map(s => [s.id, s.title]);
-    const kids = (sections || []).some(s => s.id === 'kids') ? [['kids', FTITLES.kids]] : [['kids', FTITLES.kids]];
-    return base.concat(secs).concat(kids);
+    const extra = [['arbaeen', 'الأربعينيات'], ['selections', 'مختارات']]
+      .filter(([id]) => !secs.some(x => x[0] === id));
+    return base.concat(secs).concat(extra).concat([['kids', FTITLES.kids]]);
   }
   function chipIcon(k) { return FICONS[k] || '📚'; }
   function chipsHtml(items, active) {
