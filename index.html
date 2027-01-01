@@ -50,10 +50,27 @@
       </div>
       <div class="tracks">
         <div class="track t-read"><span class="ti" id="t1"></span><span><b>المسار القرائي</b><span>كتب تُقرأ داخل المنصة صفحةً بعد صفحة، وقسم وتعهّد قبل الشهادة.</span></span></div>
-        <div class="track t-listen"><span class="ti" id="t2"></span><span><b>المسار السماعي</b><span>الصق رابط يوتيوب أو بودكاست، فيُحسب العنوان والمُلقي والمدة تلقائيًا.</span></span></div>
+        <div class="track t-listen"><span class="ti" id="t2"></span><span><b>المسار السماعي</b><span>الصق رابط المحاضرة من منصة (اليوتيوب)، فيظهر عنوانها ومُلقيها ومدتها، وتُضاف دقائقها إلى رصيدك.</span></span></div>
       </div>
     </div>
     <div class="hero-art"><img src="assets/img/logo.png" alt="شعار مسارين"></div>
+  </div>
+</section>
+
+<section class="band-timer">
+  <div class="wrap">
+    <div class="timer-card">
+      <div class="tm-txt">
+        <span class="kicker">التحفيزات</span>
+        <h2>مؤقّت القراءة — عشر دقائق</h2>
+        <p class="small muted" style="margin:4px 0 0">اضغط الزر وابدأ القراءة؛ سيُنبّهك المؤقّت عند انتهاء الوقت.</p>
+      </div>
+      <div class="tm-clock" id="tmClock" dir="ltr">10:00</div>
+      <div class="tm-actions">
+        <button class="btn gold" id="tmStart" type="button">ابدأ ١٠ دقائق</button>
+        <button class="btn ghost" id="tmStop" type="button" hidden>إيقاف</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -121,6 +138,65 @@
 
 <script>
 paintChrome('home');
+
+/* مؤقّت القراءة — عشر دقائق */
+(() => {
+  const MIN = 10;
+  const clock = document.getElementById('tmClock');
+  const bStart = document.getElementById('tmStart');
+  const bStop = document.getElementById('tmStop');
+  if (!clock) return;
+  let endAt = Number(localStorage.getItem('masareen_timer_end') || 0);
+  let tick = null;
+  const fmt = ms => {
+    const s = Math.max(0, Math.round(ms / 1000));
+    return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  };
+  function beep() {
+    try {
+      const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+      const ac = new C();
+      [0, 0.35, 0.7].forEach(t => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sine'; o.frequency.value = 880;
+        o.connect(g); g.connect(ac.destination);
+        g.gain.setValueAtTime(0.0001, ac.currentTime + t);
+        g.gain.exponentialRampToValueAtTime(0.25, ac.currentTime + t + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + t + 0.28);
+        o.start(ac.currentTime + t); o.stop(ac.currentTime + t + 0.3);
+      });
+      setTimeout(() => ac.close && ac.close(), 1500);
+    } catch (e) {}
+  }
+  function done() {
+    stop(); beep();
+    clock.textContent = 'انتهى الوقت';
+    clock.classList.add('done');
+    document.title = 'انتهى مؤقّت القراءة — مسارين';
+  }
+  function render() {
+    const left = endAt - Date.now();
+    if (left <= 0) { if (endAt) done(); return; }
+    clock.textContent = fmt(left);
+  }
+  function start() {
+    endAt = Date.now() + MIN * 60000;
+    localStorage.setItem('masareen_timer_end', String(endAt));
+    clock.classList.remove('done'); clock.textContent = fmt(endAt - Date.now());
+    bStart.hidden = true; bStop.hidden = false;
+    tick = setInterval(render, 1000);
+  }
+  function stop() {
+    if (tick) { clearInterval(tick); tick = null; }
+    endAt = 0; localStorage.removeItem('masareen_timer_end');
+    bStart.hidden = false; bStop.hidden = true;
+    clock.classList.remove('done'); clock.textContent = fmt(MIN * 60000);
+  }
+  bStart.addEventListener('click', start);
+  bStop.addEventListener('click', stop);
+  if (endAt && endAt > Date.now()) { bStart.hidden = true; bStop.hidden = false; tick = setInterval(render, 1000); render(); }
+  else { endAt = 0; localStorage.removeItem('masareen_timer_end'); }
+})();
 
 /* كارت «لطائف وتدبرات»: مقتبسات تتغيّر تلقائيًا وبالضغط */
 (async () => {
