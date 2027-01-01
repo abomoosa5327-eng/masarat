@@ -62,7 +62,7 @@ document.getElementById('form').addEventListener('submit', async e => {
   const r = await Auth.api('/api/auth/reset', { method: 'POST', body: JSON.stringify({ token, password: p1 }) });
   btn.disabled = false; btn.textContent = 'تعيين كلمة السر';
   if (r.ok) { say('تم تعيين كلمة السر. جارٍ تحويلك للدخول…', 'ok'); setTimeout(() => location.replace('account.html'), 1200); }
-  else say(r.message || 'تعذّر تعيين كلمة السر، جرّب رابطًا جديدًا.');
+  else say(r.message || 'تعذّر تعيين كلمة السر، اطلب رابطًا جديدًا.');
 });
 </script>
 </body>

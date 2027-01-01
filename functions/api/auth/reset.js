@@ -23,5 +23,5 @@ export async function onRequestPost({ request, env }) {
   await env.DB.prepare('UPDATE users SET pass = ? WHERE id = ?').bind(pass, u.id).run();
   // إنهاء كل الجلسات القديمة بعد التغيير
   await env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(u.id).run();
-  return json({ ok: true, message: 'تم تعيين كلمة السر. تقدر تدخل بيها دلوقتي.' });
+  return json({ ok: true, message: 'تم تعيين كلمة السر، ويمكنك الدخول بها الآن.' });
 }

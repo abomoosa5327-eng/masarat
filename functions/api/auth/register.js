@@ -26,7 +26,7 @@ export async function onRequestPost({ request, env }) {
 
   const taken = await env.DB.prepare('SELECT id FROM users WHERE username_lc = ?').bind(usernameLc).first();
   if (taken) {
-    const msg = hasEmail ? 'هذا البريد مسجّل بالفعل، جرّب تسجيل الدخول أو استعادة كلمة السر.' : 'هذا الاسم يستخدمه شخص آخر، جرّب اسمًا غيره.';
+    const msg = hasEmail ? 'هذا البريد مسجّل بالفعل، سجّل الدخول أو استعد كلمة السر.' : 'هذا الاسم يستخدمه شخص آخر، اختر اسمًا غيره.';
     return json({ ok: false, field: hasEmail ? 'email' : 'username', code: 'taken', message: msg }, 409);
   }
 
@@ -36,7 +36,7 @@ export async function onRequestPost({ request, env }) {
     res = await env.DB.prepare('INSERT INTO users (username, username_lc, name, pass, created_at) VALUES (?, ?, ?, ?, ?)')
       .bind(username, usernameLc, name, pass, new Date().toISOString()).run();
   } catch (e) {
-    return json({ ok: false, field: hasEmail ? 'email' : 'username', code: 'taken', message: 'هذا الحساب موجود بالفعل، جرّب تسجيل الدخول.' }, 409);
+    return json({ ok: false, field: hasEmail ? 'email' : 'username', code: 'taken', message: 'هذا الحساب موجود بالفعل، يمكنك تسجيل الدخول.' }, 409);
   }
 
   const id = res.meta.last_row_id;
