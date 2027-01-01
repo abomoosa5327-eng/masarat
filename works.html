@@ -25,6 +25,7 @@
 <section class="section" style="padding-top:26px">
   <div class="wrap">
     <div class="toolbar"><div class="search"><span id="sicon"></span><input id="q" placeholder="ابحث باسم مؤلف أو كتاب"></div></div>
+    <div class="chips2" id="chips"></div>
     <div id="authors"></div>
   </div>
 </section>
@@ -33,11 +34,24 @@
 paintChrome('none');
 document.getElementById('sicon').innerHTML = icon('search');
 // الأيقونات انتقلت إلى صفحة «منوعات»
-let DATA = { authors: [] };
+let DATA = { authors: [], sections: [] };
+let FILTER = 'all';
+function renderChips() {
+  document.getElementById('chips').innerHTML = M.chipsHtml(M.filterItems(DATA.sections || []), FILTER);
+  document.querySelectorAll('#chips .chip2').forEach(c => c.onclick = () => { FILTER = c.dataset.f; renderChips(); render(); });
+}
+function keepBook(b) {
+  if (FILTER === 'all') return true;
+  if (FILTER === 'kids') return !!(b.kids || b.section === 'kids');
+  if (FILTER === 'progress' || FILTER === 'done' || FILTER === 'mine') return true;
+  return b.section === FILTER;
+}
 
 function render() {
   const q = document.getElementById('q').value.trim();
-  const list = DATA.authors.filter(a => !q || a.name.includes(q) || (a.books || []).some(b => b.title.includes(q)));
+  const list = DATA.authors.filter(a => !q || a.name.includes(q) || (a.books || []).some(b => b.title.includes(q)))
+    .map(a => Object.assign({}, a, { books: (a.books || []).filter(keepBook) }))
+    .filter(a => (a.books || []).length > 0 || FILTER === 'all');
   document.getElementById('authors').innerHTML = list.length ? list.map(a => `
     <div class="card deep" style="margin-bottom:16px">
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
@@ -65,6 +79,7 @@ function render() {
     document.getElementById('authors').innerHTML = '<div class="empty">قائمة المؤلفين تُضاف تدريجيًا من قناة «الأعمال الكاملة». تُحدَّث هذه الصفحة تلقائيًا عند إضافة كل مؤلف وكتبه.</div>';
     return;
   }
+  renderChips();
   render();
   document.getElementById('q').addEventListener('input', render);
 })();

@@ -20,7 +20,7 @@
 <section class="section" style="padding-top:10px">
   <div class="wrap">
     <div class="toolbar"><div class="search"><span id="sicon"></span><input id="q" placeholder="ابحث في هذه المجموعة"></div></div>
-    <div class="chips" id="chips" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px"></div>
+    <div class="chips2" id="chips"></div>
     <div id="groups"></div>
   </div>
 </section>
@@ -35,6 +35,7 @@ const cid = new URLSearchParams(location.search).get('id');
   document.title = c.title + ' — مسارين';
   const byId = {};
   data.books.forEach(b => byId[b.id] = b);
+  const SECTIONS = data.sections || [];
   const all = c.groups.reduce((a, g) => a.concat(g.books), []);
   const total = all.reduce((s, id) => s + (byId[id] ? byId[id].pages : 0), 0);
   const read = all.reduce((s, id) => { const x = M.load().books[id]; return s + (x ? x.read.length : 0); }, 0);
@@ -58,10 +59,9 @@ const cid = new URLSearchParams(location.search).get('id');
   const F = { q: '', f: 'all' };
   const st = id => M.load().books[id] || null;
   function chips() {
-    const items = [['all', 'كل الكتب'], ['mine', 'مقرءاتي الخاصة'], ['progress', 'قيد القراءة'], ['done', 'مكتملة']];
-    document.getElementById('chips').innerHTML = items.map(([k, t]) =>
-      `<button class="chip${F.f === k ? ' active' : ''}" data-f="${k}">${t}</button>`).join('');
-    document.querySelectorAll('#chips .chip').forEach(el => el.onclick = () => { F.f = el.dataset.f; chips(); draw(); });
+    const items = M.filterItems(SECTIONS);
+    document.getElementById('chips').innerHTML = M.chipsHtml(items, F.f);
+    document.querySelectorAll('#chips .chip2').forEach(el => el.onclick = () => { F.f = el.dataset.f; chips(); draw(); });
   }
   function visible(id) {
     const b = byId[id]; if (!b) return false;
@@ -70,6 +70,8 @@ const cid = new URLSearchParams(location.search).get('id');
     if (F.f === 'mine') return !!b.custom;
     if (F.f === 'progress') return x && x.read.length > 0 && x.read.length < b.pages;
     if (F.f === 'done') return x && x.read.length >= b.pages;
+    if (F.f === 'kids') return !!(b.kids || b.section === 'kids');
+    if (F.f !== 'all') return b.section === F.f;
     return true;
   }
   function draw() {

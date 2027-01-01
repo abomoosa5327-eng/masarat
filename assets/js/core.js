@@ -128,7 +128,29 @@ const M = (() => {
     if (h) return `${fmt(h)} ساعة`;
     return `${m} دقيقة`;
   }
-  return { load, save, dayKey, startOfWeek, sums, bump, bookState, pagesTotal, markPage, addCert, name, setName, initials, avatar, setAvatar, shortName, avatarHtml, customs, customById, addCustom, updateCustom, delCustom, allBooks, coverOf, esc, fmt, fmtDate, fmtDur, code };
+  /* أيقونات الفلاتر: لكل قسم أيقونة معبّرة، ولا شكل يشبه الصليب */
+  const FICONS = {
+    all: '📖', mine: '🔖', progress: '⏳', done: '✅',
+    quran: '🕌', hadith: '📜', scientific: '📚', manawaat: '🗂️',
+    works: '📘', arbaeen: '📗', selections: '🏅', kids: '🧸',
+    listen: '🎧', ask: '❓'
+  };
+  const FTITLES = {
+    all: 'كل الكتب', mine: 'مقروءاتي الخاصة', progress: 'قيد القراءة', done: 'مكتملة',
+    kids: 'للصغار والأطفال'
+  };
+  function filterItems(sections) {
+    const base = [['all', FTITLES.all], ['mine', FTITLES.mine], ['progress', FTITLES.progress], ['done', FTITLES.done]];
+    const secs = (sections || []).filter(s => s.id !== 'mine' && s.id !== 'kids').map(s => [s.id, s.title]);
+    const kids = (sections || []).some(s => s.id === 'kids') ? [['kids', FTITLES.kids]] : [['kids', FTITLES.kids]];
+    return base.concat(secs).concat(kids);
+  }
+  function chipIcon(k) { return FICONS[k] || '📚'; }
+  function chipsHtml(items, active) {
+    return items.map(([k, t]) =>
+      `<button class="chip2${active === k ? ' active' : ''}" data-f="${k}"><span class="ci">${chipIcon(k)}</span><span class="ct">${esc(t)}</span></button>`).join('');
+  }
+  return { load, save, dayKey, startOfWeek, sums, bump, bookState, pagesTotal, markPage, addCert, name, setName, initials, avatar, setAvatar, shortName, avatarHtml, customs, customById, addCustom, updateCustom, delCustom, allBooks, coverOf, esc, fmt, fmtDate, fmtDur, code, filterItems, chipsHtml, chipIcon };
 })();
 
 /* أيقونات SVG */

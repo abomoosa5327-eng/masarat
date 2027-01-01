@@ -33,7 +33,7 @@
     <div class="toolbar">
       <div class="search"><span id="sicon"></span><input id="q" placeholder="ابحث باسم الكتاب أو المؤلف"></div>
     </div>
-    <div class="toolbar" id="chips"></div>
+    <div class="chips2" id="chips"></div>
   </div>
 </section>
 
@@ -54,12 +54,9 @@ let ALL = [], SECTIONS = [], COLLS = [], FILTER = S0 || 'all', LIMIT = 6;
 const st = b => M.load().books[b.id] || null;
 
 function renderChips() {
-  const items = [['all', 'كل الكتب'], ['mine', 'مقرءاتي الخاصة'], ['progress', 'قيد القراءة'], ['done', 'مكتملة']]
-    .concat(SECTIONS.filter(s => s.id !== 'mine' && s.id !== 'kids').map(s => [s.id, s.title]))
-    .concat([['kids', 'للصغار والأطفال']]);
-  document.getElementById('chips').innerHTML = items.map(([k, t]) =>
-    `<button class="chip${FILTER === k ? ' active' : ''}" data-f="${k}">${t}</button>`).join('');
-  document.querySelectorAll('.chip').forEach(c => c.onclick = () => { FILTER = c.dataset.f; LIMIT = 6; renderChips(); render(); });
+  const items = M.filterItems(SECTIONS);
+  document.getElementById('chips').innerHTML = M.chipsHtml(items, FILTER);
+  document.querySelectorAll('#chips .chip2').forEach(c => c.onclick = () => { FILTER = c.dataset.f; LIMIT = 6; renderChips(); render(); });
 }
 
 function render() {
