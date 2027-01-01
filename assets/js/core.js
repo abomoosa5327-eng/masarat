@@ -141,7 +141,9 @@ const M = (() => {
   };
   function filterItems(sections) {
     const base = [['all', FTITLES.all], ['mine', FTITLES.mine], ['progress', FTITLES.progress], ['done', FTITLES.done]];
-    const secs = (sections || []).filter(s => s.id !== 'mine' && s.id !== 'kids').map(s => [s.id, s.title]);
+    const DEF = [['quran', 'القرآن وعلومه'], ['hadith', 'الحديث وعلومه'], ['kholasa', 'الخلاصة العلمية'], ['manawaat', 'منوعات'], ['works', 'الأعمال الكاملة']];
+    const src = (sections && sections.length) ? sections : DEF.map(([id, title]) => ({ id, title }));
+    const secs = src.filter(s => s.id !== 'mine' && s.id !== 'kids').map(s => [s.id, s.title]);
     const extra = [['arbaeen', 'الأربعينيات'], ['selections', 'مختارات']]
       .filter(([id]) => !secs.some(x => x[0] === id));
     return base.concat(secs).concat(extra).concat([['kids', FTITLES.kids]]);
