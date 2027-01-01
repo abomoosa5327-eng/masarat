@@ -1,0 +1,481 @@
+{
+ "generated": "2027-01-02",
+ "counts": {
+  "books": 47,
+  "kids": 29,
+  "manawaat": 18,
+  "arba3iniyat": 0
+ },
+ "books": [
+  {
+   "id": "masareen-1bbw8jiz1l",
+   "t": "الآداب الإسلامية للطفل",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1bbw8jiz1l",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1z4vsezdbc",
+   "t": "قصص الحيونات الذكية للأطفال",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1z4vsezdbc",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1flsqgf8rl",
+   "t": "مفكرة رمضان للأطفال",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1flsqgf8rl",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1jqrkrg1bk",
+   "t": "صفة الصلاة للأطفال",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1jqrkrg1bk",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1d6m_-fikp",
+   "t": "صفة صلاة النبي ﷺ بالصور",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1d6m_-fikp",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1ugsdlqmrk",
+   "t": "آداب إسلامية للأطفال",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1ugsdlqmrk",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-14a6tn94nv",
+   "t": "الأذكار النبوية لبراعم الإسلام",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-14a6tn94nv",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1p6-9kqgvi",
+   "t": "السيرة النبوية للأطفال",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1p6-9kqgvi",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1tsdpwc-0o",
+   "t": "الصلاة لبراعم الإسلام",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1tsdpwc-0o",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-14p5ic7ss3",
+   "t": "الطّهارة للأطفال",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-14p5ic7ss3",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1fj0d3tynp",
+   "t": "العقيدة لبراعم الإسلام",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1fj0d3tynp",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1fua0hxlpu",
+   "t": "فتاوى الصيام للاطفال",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1fua0hxlpu",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1ma8ec0cml",
+   "t": "حصن المسلم للاطفال والناشئة",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1ma8ec0cml",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-16cljhjhcc",
+   "t": "صفة الصلاة للأطفال",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-16cljhjhcc",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1q04ae0fqy",
+   "t": "قصص الصحابة.. للأطفال والناشئة",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1q04ae0fqy",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1852mefqw4",
+   "t": "kids1070 قصص الأنبياء للأطفال",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1852mefqw4",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1klntd2t8k",
+   "t": "الأصول الثلاثة وأدلتها ٩٠ سؤالاً وجواباً للأطفال ملون",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1klntd2t8k",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1pztrcildh",
+   "t": "600 حديث للحفظ للأطفال",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1pztrcildh",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1ar8twkuat",
+   "t": "مذكرة أسماء الله الحسنى للأطفال",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1ar8twkuat",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1jepoaobxw",
+   "t": "لماذا أسلم هؤلاء",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1jepoaobxw",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1ojdds0zu7",
+   "t": "سيرة الرسول للأطفال",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1ojdds0zu7",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1s61e018zy",
+   "t": "ثلاثون قصة للطفل",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1s61e018zy",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1b50wveiet",
+   "t": "قصص هادفة الكلب الوديع",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1b50wveiet",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1xvuzkdyoh",
+   "t": "قصص هادفة بيت الارنب",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1xvuzkdyoh",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1l-pufelfd",
+   "t": "04 الكلب الذي فقد صوته",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1l-pufelfd",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-14kb9fwdb6",
+   "t": "قصص هادفة نصف حيلة",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-14kb9fwdb6",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1wcg1iukwe",
+   "t": "قصص هادفة فضول",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1wcg1iukwe",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-18xqzzwf5o",
+   "t": "قصص هادفة السلحفاة والثعلب",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-18xqzzwf5o",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1y2yprwnvc",
+   "t": "قصص هادفة صاحب القلب الكبير",
+   "a": "",
+   "sec": "kids",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1y2yprwnvc",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1kjgvewcjr",
+   "t": "عشرون نصيحة لأختي قبل زواجها",
+   "a": "",
+   "sec": "manawaat",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1kjgvewcjr",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1xegj-wrbx",
+   "t": "رسائل في الأمومة والأنوثة والحياة",
+   "a": "",
+   "sec": "manawaat",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1xegj-wrbx",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1szfrmixx7",
+   "t": "المذاهب الأربعة على فريضة الحجاب ورد قول من يفتري عليهم",
+   "a": "",
+   "sec": "manawaat",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1szfrmixx7",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1qvabqvvbz",
+   "t": "صفة الزوجة الصالحة",
+   "a": "",
+   "sec": "manawaat",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1qvabqvvbz",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1idzwxh1vk",
+   "t": "الخلاصة في حكم تغطية وجه المرأة",
+   "a": "",
+   "sec": "manawaat",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1idzwxh1vk",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1d1lwzvzva",
+   "t": "افتح النافذة ثمة ضوء",
+   "a": "",
+   "sec": "manawaat",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1d1lwzvzva",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1xznzlyp70",
+   "t": "أعذب الخواطر مختصر صيد الخاطر للإمام",
+   "a": "",
+   "sec": "manawaat",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1xznzlyp70",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1r_itft-n3",
+   "t": "مداواة النفوس وتهذيب الأخلاق",
+   "a": "",
+   "sec": "manawaat",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1r_itft-n3",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1xvpt2rugq",
+   "t": "المنتقى من كتاب روضة العقلاء ونزهة الفضلاء",
+   "a": "",
+   "sec": "manawaat",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1xvpt2rugq",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1_vetvh_1a",
+   "t": "مختصر السيرة للصوياني",
+   "a": "",
+   "sec": "manawaat",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1_vetvh_1a",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1bedbazcvd",
+   "t": "كتاب الفقه الميسر في ضوء الكتاب لنخبة من العلماء",
+   "a": "",
+   "sec": "manawaat",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1bedbazcvd",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1b3edg3ezg",
+   "t": "رمضانيات لعبدالعزيز السدحان",
+   "a": "",
+   "sec": "manawaat",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1b3edg3ezg",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1sv6qxoepe",
+   "t": "العقد الثمين في شرح أحاديث أصول الدين",
+   "a": "",
+   "sec": "manawaat",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1sv6qxoepe",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1gyfmlnice",
+   "t": "يـ2- تفريغ محاضرة أهم 5 مشكلات زوجية",
+   "a": "",
+   "sec": "manawaat",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1gyfmlnice",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1a9hjrkdku",
+   "t": "يـ3- تفريغ محاضرة صمت الأزواج في البيوت",
+   "a": "",
+   "sec": "manawaat",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1a9hjrkdku",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1h0cg6rtvc",
+   "t": "يـ5- تفريغ محاضرة سنة أولى زواج",
+   "a": "",
+   "sec": "manawaat",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1h0cg6rtvc",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1w6sx73ip5",
+   "t": "يـ4- تفريغ محاضرة 15 مشكلة تدمر الأسرة",
+   "a": "",
+   "sec": "manawaat",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1w6sx73ip5",
+   "f": "book.pdf"
+  },
+  {
+   "id": "masareen-1uoqwy77ja",
+   "t": "وصف المقربين لابن القيم",
+   "a": "",
+   "sec": "manawaat",
+   "p": 0,
+   "txt": false,
+   "arch": "masareen-1uoqwy77ja",
+   "f": "book.pdf"
+  }
+ ]
+}

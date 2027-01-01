@@ -188,7 +188,7 @@ const go = p => {
 function paintUluma(BOOK) {
   document.title = BOOK.title + ' — مسارين';
   const t = document.getElementById('bTitle'); if (t) t.textContent = BOOK.title;
-  const bl = document.getElementById('backLink'); if (bl) bl.href = 'uluma.html';
+  const bl = document.getElementById('backLink'); if (bl) bl.href = BOOK.back || 'uluma.html';
   const pg = document.getElementById('pager'); if (pg) pg.style.display = 'none';
   const pr = document.querySelector('.progressbar, #bar'); if (pr && pr.parentElement) pr.parentElement.style.display = 'none';
   const st = document.getElementById('stageInner');
@@ -213,13 +213,22 @@ function paintUluma(BOOK) {
       }
     } catch (e) {}
   }
+  if (!BOOK) {
+    try {
+      const m = await (await fetch('data/more.json')).json();
+      const b = (m.books || []).find(x => x.id === slug);
+      if (b) BOOK = { id: b.id, title: b.t, author: b.a, pages: b.p || 0, txt: !!b.txt, uluma: true,
+        back: b.sec === 'kids' ? 'kids.html' : (b.sec === 'arba3iniyat' ? 'arba3iniyat.html' : 'manawaat.html'),
+        arch: { id: b.arch, file: b.f || 'book.pdf' } };
+    } catch (e) {}
+  }
   if (!BOOK) { document.getElementById('bTitle').textContent = 'الكتاب غير موجود'; return; }
   if (BOOK.uluma && !BOOK.pages) { paintUluma(BOOK); return; }
   if (!BOOK.custom) BOOK = Object.assign({}, BOOK, { bundle: BOOK.bundle || 0 });
   B = BOOK.bundle || 8;
   document.title = BOOK.title + ' — مسارين';
   document.getElementById('bTitle').textContent = BOOK.title;
-  document.getElementById('backLink').href = BOOK.uluma ? 'uluma.html' : (BOOK.custom ? 'custom.html' : 'book.html?id=' + encodeURIComponent(BOOK.id));
+  document.getElementById('backLink').href = BOOK.back || (BOOK.uluma ? 'uluma.html' : (BOOK.custom ? 'custom.html' : 'book.html?id=' + encodeURIComponent(BOOK.id)));
   document.getElementById('total').textContent = M.fmt(BOOK.pages);
   const s = M.bookState(BOOK.id);
   readSet = new Set(s.read);
