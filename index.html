@@ -23,7 +23,7 @@
 
 <section class="band-lataif">
   <div class="wrap">
-    <div class="lataif v1" id="lataif" role="button" tabindex="0" aria-label="اقتباس آخر">
+    <div class="lataif v1" id="lataif">
       <span class="lt-quote-mark" aria-hidden="true">&#8221;</span>
       <div class="lt-body">
         <p class="lt-attr" id="ltAttr"></p>
@@ -227,12 +227,10 @@ paintChrome('home');
     dots.innerHTML = list.slice(0, 5).map((_, k) => `<i class="${k === (i % 5) ? 'on' : ''}"></i>`).join('');
   }
   function next() { i = (i + 1) % list.length; paint(); }
-  function start() { stop(); timer = setInterval(next, 11000); }
+  function start() { stop(); timer = setInterval(next, 60000); }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
-  box.addEventListener('click', () => { next(); start(); });
-  box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); start(); } });
-  box.addEventListener('mouseenter', stop);
-  box.addEventListener('mouseleave', start);
+  const btn = document.getElementById('ltNext');
+  if (btn) btn.addEventListener('click', e => { e.stopPropagation(); next(); start(); });
   paint(); start();
 })();
 

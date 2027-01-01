@@ -647,54 +647,53 @@ footer.site .fbadge:focus-visible{outline:2px solid #F0C24B;outline-offset:3px}
 .chip2.active{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(12,77,151,.28)}
 .chip2:focus-visible{outline:2px solid #F0C24B;outline-offset:2px}
 
-/* كارت الاقتباس الدوّار (أشكال متغيّرة) */
-.band-lataif{padding:18px 0 2px}
-.lataif{position:relative;border-radius:24px;padding:26px 22px 20px;cursor:pointer;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease;box-shadow:0 12px 32px rgba(16,40,80,.10)}
-.lataif:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(16,40,80,.15)}
-.lataif.fade .lt-body{animation:ltfade .5s ease}
-@keyframes ltfade{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
-.lt-quote-mark{position:absolute;top:2px;inset-inline-start:18px;font-family:Georgia,serif;font-size:74px;line-height:1;opacity:.16;pointer-events:none}
-.lt-body{position:relative;z-index:1;text-align:center;padding:6px 4px 0}
-.lt-attr{margin:0 0 6px;font-size:13.5px;font-weight:700;letter-spacing:.2px;opacity:.9}
-.lt-q{margin:8px 0 10px;font-family:var(--serif);font-size:23px;line-height:1.9;font-weight:600}
-.lt-foot{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:4px}
-.lt-src{font-size:13.5px;font-weight:700}
-.lt-dots{display:inline-flex;gap:5px}
-.lt-dots i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.25}
-.lt-dots i.on{opacity:.75}
-.lt-next{position:absolute;bottom:12px;inset-inline-end:14px;width:34px;height:34px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;z-index:2;opacity:.85}
-.lt-next:hover{opacity:1}
-.lt-waqfa{margin-top:16px;border-radius:16px;padding:14px 16px;text-align:start}
-.lt-wt{display:block;font-weight:800;font-size:12.5px;margin-bottom:6px;opacity:.9}
-.lt-waqfa p{margin:0;font-size:15.5px;line-height:1.9}
-/* الشكل الأول: كريمي وذهبي */
-.lataif.v1{background:#FBF7EC;border:1px solid #E6D9B8;color:#0B2A5B}
-.lataif.v1 .lt-attr{color:#8A6A22}
-.lataif.v1 .lt-src{color:#B08A2E}
-.lataif.v1 .lt-quote-mark{color:#B08A2E}
+/* كارت الاقتباس الدوّار: أشكال واضحة ومتغيّرة، وزر تدوير وحده يقلّب */
+.band-lataif{padding:14px 0 2px}
+.lataif{position:relative;border-radius:20px;padding:18px 16px 14px;overflow:hidden;transition:box-shadow .18s ease;box-shadow:0 10px 26px rgba(16,40,80,.14)}
+.lataif.fade .lt-body{animation:ltfade .32s ease}
+@keyframes ltfade{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}
+.lt-quote-mark{position:absolute;top:0;inset-inline-start:14px;font-family:Georgia,serif;font-size:56px;line-height:1;opacity:.22;pointer-events:none}
+.lt-body{position:relative;z-index:1;text-align:center;padding:2px 6px 0}
+.lt-attr{margin:0 0 4px;font-size:12.5px;font-weight:800;letter-spacing:.2px}
+.lt-q{margin:6px 0 8px;font-family:var(--serif);font-size:19.5px;line-height:1.8;font-weight:700}
+.lt-foot{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:2px}
+.lt-src{font-size:12.5px;font-weight:800}
+.lt-dots{display:inline-flex;gap:4px}
+.lt-dots i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.3}
+.lt-dots i.on{opacity:.85}
+.lt-next{position:absolute;bottom:10px;inset-inline-start:12px;width:30px;height:30px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;z-index:2;box-shadow:0 4px 12px rgba(10,30,70,.28)}
+.lt-next:hover{filter:brightness(1.08)}
+.lt-waqfa{margin-top:12px;border-radius:14px;padding:12px 14px;text-align:start}
+.lt-wt{display:block;font-weight:800;font-size:12px;margin-bottom:5px}
+.lt-waqfa p{margin:0;font-size:14.5px;line-height:1.85}
+/* الأول: عاجي دافئ بحدود ذهبية واضحة */
+.lataif.v1{background:linear-gradient(180deg,#FFF4D6,#F8E4AE);border:1.5px solid #CBA24E;color:#08224A}
+.lataif.v1 .lt-attr{color:#8A5A12}
+.lataif.v1 .lt-src{color:#9A6A14}
+.lataif.v1 .lt-quote-mark{color:#C9A24B}
 .lataif.v1 .lt-next{background:#0C4D97;color:#fff}
-.lataif.v1 .lt-waqfa{background:#FFF7E2;border:1px solid #EEDFB4}
-.lataif.v1 .lt-wt{color:#B08A2E}
-/* الشكل الثاني: أزرق هادئ بخط ذهبي جانبي */
-.lataif.v2{background:#F3F7FD;border:1px solid #D6E4F6;color:#0B2A5B}
-.lataif.v2 .lt-body{text-align:start;padding-inline-start:20px}
-.lataif.v2 .lt-body:before{content:"";position:absolute;inset-inline-start:0;top:6px;bottom:6px;width:4px;border-radius:4px;background:#C9A24B}
-.lataif.v2 .lt-attr{color:#0C4D97}
-.lataif.v2 .lt-src{color:#0C4D97}
+.lataif.v1 .lt-waqfa{background:#FFFDF4;border:1px solid #E7CF93}
+.lataif.v1 .lt-wt{color:#8A5A12}
+/* الثاني: أزرق قوي بشريط ذهبي */
+.lataif.v2{background:linear-gradient(160deg,#DCEBFF,#B9D5F6);border:1.5px solid #7FA8DC;color:#04203F}
+.lataif.v2 .lt-body{text-align:start;padding-inline-start:16px}
+.lataif.v2 .lt-body:before{content:"";position:absolute;inset-inline-start:0;top:4px;bottom:4px;width:4px;border-radius:4px;background:#0C4D97}
+.lataif.v2 .lt-attr{color:#0B3F7E}
+.lataif.v2 .lt-src{color:#0B3F7E}
 .lataif.v2 .lt-foot{justify-content:flex-start}
-.lataif.v2 .lt-quote-mark{inset-inline-start:auto;inset-inline-end:16px;color:#0C4D97}
+.lataif.v2 .lt-quote-mark{inset-inline-start:auto;inset-inline-end:12px;color:#0C4D97}
 .lataif.v2 .lt-next{background:#0C4D97;color:#fff}
-.lataif.v2 .lt-waqfa{background:#fff;border:1px solid #D6E4F6}
-.lataif.v2 .lt-wt{color:#0C4D97}
-/* الشكل الثالث: رملي بإطار مزدوج */
-.lataif.v3{background:linear-gradient(180deg,#FFFDF7,#F7EFDD);border:1px solid #E3D3AE;color:#2A2415;box-shadow:inset 0 0 0 6px rgba(255,255,255,.55),0 12px 32px rgba(16,40,80,.10)}
-.lataif.v3 .lt-attr{color:#8A6A22}
-.lataif.v3 .lt-src{color:#8A6A22}
-.lataif.v3 .lt-quote-mark{color:#C9A24B}
-.lataif.v3 .lt-next{background:#C9A24B;color:#2A2415}
-.lataif.v3 .lt-waqfa{background:#FFF;border:1px solid #E8DBBB}
-.lataif.v3 .lt-wt{color:#8A6A22}
-@media(max-width:560px){.lt-q{font-size:19.5px;line-height:1.95}.lataif{padding:22px 16px 18px}}
+.lataif.v2 .lt-waqfa{background:#fff;border:1px solid #BFD6F2}
+.lataif.v2 .lt-wt{color:#0B3F7E}
+/* الثالث: أخضر زيتي هادئ بلمسة ذهبية */
+.lataif.v3{background:linear-gradient(170deg,#E9F1DC,#CFDDB4);border:1.5px solid #9BB77A;color:#17290D}
+.lataif.v3 .lt-attr{color:#4C6B2A}
+.lataif.v3 .lt-src{color:#4C6B2A}
+.lataif.v3 .lt-quote-mark{color:#7E9A55}
+.lataif.v3 .lt-next{background:#4C6B2A;color:#fff}
+.lataif.v3 .lt-waqfa{background:#FBFDF6;border:1px solid #CBDCB4}
+.lataif.v3 .lt-wt{color:#4C6B2A}
+@media(max-width:560px){.lt-q{font-size:18px;line-height:1.85}.lataif{padding:16px 14px 12px}}
 /* شريط مؤقّت القراءة */
 .band-timer{padding:14px 0 0}
 .timer-card{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between;background:linear-gradient(160deg,#0C4D97,#032A62);border-radius:20px;padding:18px 20px;box-shadow:0 10px 28px rgba(12,77,151,.22)}
