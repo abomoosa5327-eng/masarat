@@ -730,6 +730,132 @@
    "cover": "books/dawawin-12/cover.webp"
   },
   {
+   "id": "wk-3802",
+   "title": "الطريق إلى القرآن",
+   "author": "إبراهيم السكران",
+   "section": "works",
+   "pages": 128,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3802/cover.webp",
+   "arch": {
+    "id": "a3malkamila-ibrahim-alsakran",
+    "file": "01 - الطريق إلى القرآن.pdf"
+   }
+  },
+  {
+   "id": "wk-3804",
+   "title": "رقائق القرآن",
+   "author": "إبراهيم السكران",
+   "section": "works",
+   "pages": 176,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3804/cover.webp",
+   "arch": {
+    "id": "a3malkamila-ibrahim-alsakran",
+    "file": "02 - رقائق القرآن.pdf"
+   }
+  },
+  {
+   "id": "wk-3806",
+   "title": "مسلكيات",
+   "author": "إبراهيم السكران",
+   "section": "works",
+   "pages": 188,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3806/cover.webp",
+   "arch": {
+    "id": "a3malkamila-ibrahim-alsakran",
+    "file": "03 - مسلكيات.pdf"
+   }
+  },
+  {
+   "id": "wk-3814",
+   "title": "الماجريات",
+   "author": "إبراهيم السكران",
+   "section": "works",
+   "pages": 343,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3814/cover.webp",
+   "arch": {
+    "id": "a3malkamila-ibrahim-alsakran",
+    "file": "04 - الماجريات.pdf"
+   }
+  },
+  {
+   "id": "wk-3816",
+   "title": "سلطة الثقافة الغالبة",
+   "author": "إبراهيم السكران",
+   "section": "works",
+   "pages": 250,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3816/cover.webp",
+   "arch": {
+    "id": "a3malkamila-ibrahim-alsakran",
+    "file": "05 - سلطة الثقافة الغالبة.pdf"
+   }
+  },
+  {
+   "id": "wk-3818",
+   "title": "مآلات الخطاب المدني",
+   "author": "إبراهيم السكران",
+   "section": "works",
+   "pages": 359,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3818/cover.webp",
+   "arch": {
+    "id": "a3malkamila-ibrahim-alsakran",
+    "file": "06 - مآلات الخطاب المدني.pdf"
+   }
+  },
+  {
+   "id": "wk-3820",
+   "title": "التأويل الحداثي للتراث (التقنيات والاستمدادات)",
+   "author": "إبراهيم السكران",
+   "section": "works",
+   "pages": 448,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3820/cover.webp",
+   "arch": {
+    "id": "a3malkamila-ibrahim-alsakran",
+    "file": "07 - التأويل الحداثي للتراث (التقنيات والاستمدادات).pdf"
+   }
+  },
+  {
+   "id": "wk-3824",
+   "title": "الأسهم المختلطة (حكم تداول أسهم الشركات المتعاملة ببعض المعاملات غير المشروعة)",
+   "author": "إبراهيم السكران",
+   "section": "works",
+   "pages": 202,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3824/cover.webp",
+   "arch": {
+    "id": "a3malkamila-ibrahim-alsakran",
+    "file": "09 - الأسهم المختلطة (حكم تداول أسهم الشركات المتعاملة ببعض المعاملات غير المشروعة).pdf"
+   }
+  },
+  {
+   "id": "wk-3826",
+   "title": "رحلة الحروف (مجموع تغريدات الشيخ إبراهيم السكران)",
+   "author": "إبراهيم السكران",
+   "section": "works",
+   "pages": 419,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-3826/cover.webp",
+   "arch": {
+    "id": "a3malkamila-ibrahim-alsakran",
+    "file": "10 - رحلة الحروف (مجموع تغريدات الشيخ إبراهيم السكران).pdf"
+   }
+  },
+  {
    "id": "wk-3830",
    "title": "سابغات (كيف نتعامل مع الشبهات الفكرية المعاصرة)",
    "author": "أحمد السيد",
@@ -2164,6 +2290,206 @@
    "ext": "webp",
    "bundle": 8,
    "cover": "books/wk-4123/cover.webp"
+  },
+  {
+   "id": "wk-4127",
+   "title": "طفولة قلب",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 530,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4127/cover.webp"
+  },
+  {
+   "id": "wk-4129",
+   "title": "مع الله",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 332,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4129/cover.webp"
+  },
+  {
+   "id": "wk-4131",
+   "title": "مع المصطفى صلى الله عليه وسلم",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 343,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4131/cover.webp"
+  },
+  {
+   "id": "wk-4135",
+   "title": "مع الأئمة (الجوامع والفروق والسير)",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 313,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4135/cover.webp"
+  },
+  {
+   "id": "wk-4137",
+   "title": "كتاب الصيام.. من شرح بلوغ المرام",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 283,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4137/cover.webp"
+  },
+  {
+   "id": "wk-4139",
+   "title": "الغرباء (دراسة تحليلية لأهم أحداث السيرة)",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 569,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4139/cover.webp"
+  },
+  {
+   "id": "wk-4143",
+   "title": "زنزانة",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 433,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4143/cover.webp"
+  },
+  {
+   "id": "wk-4145",
+   "title": "أنا وأخواتها",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 366,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4145/cover.webp"
+  },
+  {
+   "id": "wk-4147",
+   "title": "بناتي",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 199,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4147/cover.webp"
+  },
+  {
+   "id": "wk-4149",
+   "title": "كلمات لها",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 268,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4149/cover.webp"
+  },
+  {
+   "id": "wk-4151",
+   "title": "كيف نختلف",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 206,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4151/cover.webp"
+  },
+  {
+   "id": "wk-4153",
+   "title": "أسئلة العنف",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 398,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4153/cover.webp"
+  },
+  {
+   "id": "wk-4155",
+   "title": "شكرا أيها اﻷعداء",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 365,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4155/cover.webp"
+  },
+  {
+   "id": "wk-4157",
+   "title": "أسئلة الثورة",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 212,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4157/cover.webp"
+  },
+  {
+   "id": "wk-4159",
+   "title": "هذا رسول الله",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 617,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4159/cover.webp"
+  },
+  {
+   "id": "wk-4161",
+   "title": "شرح بلوغ المرام من أدلة الأحكام (كتاب الطهارة) ٢/١",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 924,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4161/cover.webp"
+  },
+  {
+   "id": "wk-4164",
+   "title": "إشراقات قرآنية (حزب المفصل) الجزء الأول: من سورة الحجرات إلى سورة الحديد",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 394,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4164/cover.webp"
+  },
+  {
+   "id": "wk-4166",
+   "title": "إشراقات قرآنية (حزب المفصل) الجزء الثاني: من سورة المجادلة إلى سورة نوح",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 434,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4166/cover.webp"
+  },
+  {
+   "id": "wk-4168",
+   "title": "إشراقات قرآنية (حزب المفصل) الجزء الثالث: من سورة نوح إلى سورة البروج",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 464,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4168/cover.webp"
+  },
+  {
+   "id": "wk-4170",
+   "title": "إشراقات قرآنية (حزب المفصل) الجزء الرابع: من سورة الطارق إلى سورة الناس",
+   "author": "سلمان العودة",
+   "section": "works",
+   "pages": 466,
+   "ext": "webp",
+   "bundle": 8,
+   "cover": "books/wk-4170/cover.webp"
   },
   {
    "id": "wk-4174",
