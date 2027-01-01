@@ -2551,6 +2551,18 @@
    "ext": "webp",
    "bundle": 8,
    "cover": "books/wk-4182/cover.webp"
+  },
+  {
+   "id": "mnw-50qissa",
+   "title": "خمسون قصة تحكيها لطفلك في البيت والروضة والمدرسة",
+   "author": "",
+   "section": "manawaat",
+   "pages": 256,
+   "arch": {
+    "id": "masareen-manawaat-50qissa-tifl"
+   },
+   "suggested": false,
+   "text_pages": 0
   }
  ]
 }
