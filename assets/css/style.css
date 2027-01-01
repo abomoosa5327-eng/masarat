@@ -723,3 +723,9 @@ footer.site .fbadge:focus-visible{outline:2px solid #F0C24B;outline-offset:3px}
 .backbtn:hover{border-color:var(--blue);box-shadow:0 4px 12px rgba(12,77,151,.18);transform:translateX(1px)}
 .backbtn:focus-visible{outline:2px solid #F0C24B;outline-offset:2px}
 @media(min-width:900px){.backbtn{display:none}}
+
+/* زر رجوع عائم للصفحات التي لا تحمل الترويسة (الحساب، إعادة التعيين) */
+.backfloat{position:fixed;top:14px;inset-inline-start:14px;z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.92);color:var(--blue);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(10,30,70,.18);backdrop-filter:blur(6px)}
+.backfloat svg{width:22px;height:22px}
+.backfloat:hover{background:#fff;box-shadow:0 8px 22px rgba(10,30,70,.24)}
+.backfloat:focus-visible{outline:2px solid #F0C24B;outline-offset:2px}
