@@ -143,6 +143,15 @@ const M = (() => {
     selections: '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/>',
     kids: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/>'
   };
+  const FTITLES = { all: 'كل الكتب', mine: 'مقروءاتي الخاصة', progress: 'قيد القراءة', done: 'مكتملة', kids: 'للصغار والأطفال' };
+  function filterItems(sections) {
+    const base = [['all', FTITLES.all], ['mine', FTITLES.mine], ['progress', FTITLES.progress], ['done', FTITLES.done]];
+    const DEF = [['quran', 'القرآن وعلومه'], ['hadith', 'الحديث وعلومه'], ['kholasa', 'الخلاصة العلمية'], ['manawaat', 'منوعات'], ['works', 'الأعمال الكاملة']];
+    const src = (sections && sections.length) ? sections : DEF.map(([id, title]) => ({ id, title }));
+    const secs = src.filter(s => s.id !== 'mine' && s.id !== 'kids').map(s => [s.id, s.title]);
+    const extra = [['arbaeen', 'الأربعينيات'], ['selections', 'مختارات']].filter(([id]) => !secs.some(x => x[0] === id));
+    return base.concat(secs).concat(extra).concat([['kids', FTITLES.kids]]);
+  }
   function chipIcon(k) {
     const p = FICON_SVG[k] || FICON_SVG.all;
     return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
