@@ -29,7 +29,6 @@
   <div class="wrap">
     <div class="toolbar" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
       <div class="search" style="flex:1;min-width:220px"><span id="sicon"></span><input id="q" placeholder="ابحث باسم مؤلف أو كتاب"></div>
-      <select id="topic" class="btn sm ghost" style="max-width:220px"></select>
     </div>
     <div class="chips2" id="chips"></div>
     <div id="topicsRow" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px"></div>
@@ -115,13 +114,13 @@ document.addEventListener('click', e => {
   ].map(([ic, n, l]) => `<span class="pill" style="display:inline-flex;gap:6px;align-items:center;background:#fff">${icon(ic)}<b>${n}</b> ${l}</span>`).join('');
   renderChips();
   const tp = Object.entries(DATA.topics || {}).sort((a, b) => b[1] - a[1]);
-  document.getElementById('topicsRow').innerHTML = [['', 'كل العلوم'], ...tp].map(([k, v]) =>
+  document.getElementById('topicsRow').innerHTML = [['', c.books || 0], ...tp].map(([k, v]) =>
     `<button class="btn sm ${state.topic === k ? '' : 'ghost'}" data-topic="${M.esc(k)}">${M.esc(k || 'كل العلوم')}${v ? ` <span class="muted">${fmt(v)}</span>` : ''}</button>`).join('');
   document.getElementById('topicsRow').addEventListener('click', e => {
     const b = e.target.closest('[data-topic]'); if (!b) return;
     state.topic = b.getAttribute('data-topic'); state.q = ''; document.getElementById('q').value = '';
     const tp2 = Object.entries(DATA.topics || {}).sort((a, b2) => b2[1] - a[1]);
-    document.getElementById('topicsRow').innerHTML = [['', 'كل العلوم'], ...tp2].map(([k, v]) =>
+    document.getElementById('topicsRow').innerHTML = [['', c.books || 0], ...tp2].map(([k, v]) =>
       `<button class="btn sm ${state.topic === k ? '' : 'ghost'}" data-topic="${M.esc(k)}">${M.esc(k || 'كل العلوم')}${v ? ` <span class="muted">${fmt(v)}</span>` : ''}</button>`).join('');
     render();
   });
