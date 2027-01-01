@@ -75,7 +75,7 @@ function render() {
     const href = (b.custom || b.arch) ? `reader.html?book=${encodeURIComponent(b.id)}` : `book.html?id=${encodeURIComponent(b.id)}`;
     const prog = !b.pages ? 'قراءة مباشرة' : (done ? 'مكتمل' : (read ? `قيد التقدم · ${pct}%` : 'لم تبدأ'));
     return `<a class="bookcard" href="${href}">
-      <div class="thumb"><img loading="lazy" src="${M.coverOf(b)}" alt="${M.esc(b.title)}"></div>
+      <div class="thumb"><img loading="lazy" src="${M.coverOf(b)}" alt="${M.esc(b.title)}" onerror="this.style.visibility='hidden'"></div>
       <div class="body"><div class="t">${M.esc(b.title)}</div>
         <div class="a">${M.esc(b.author || '')}</div>
         <div class="meta"><span>${b.pages ? M.fmt(b.pages) + ' صفحة' : 'كتاب'}</span><span class="pill">${prog}</span></div></div>
