@@ -23,17 +23,20 @@
 
 <section class="band-lataif">
   <div class="wrap">
-    <div class="lataif" id="lataif" role="button" tabindex="0" aria-label="لطيفة جديدة">
-      <div class="lt-head">
-        <span class="lt-badge">لطائف وتدبرات</span>
-        <button class="lt-refresh" id="ltNext" type="button" aria-label="لطيفة أخرى" title="لطيفة أخرى">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
-        </button>
+    <div class="lataif v1" id="lataif" role="button" tabindex="0" aria-label="اقتباس آخر">
+      <span class="lt-quote-mark" aria-hidden="true">&#8221;</span>
+      <div class="lt-body">
+        <p class="lt-attr" id="ltAttr"></p>
+        <p class="lt-q" id="ltQ"></p>
+        <div class="lt-foot">
+          <span class="lt-src" id="ltSrc"></span>
+          <span class="lt-dots" id="ltDots"></span>
+        </div>
+        <div class="lt-waqfa" id="ltWaqfa" hidden><span class="lt-wt">الوقفة</span><p id="ltWt"></p></div>
       </div>
-      <p class="lt-attr" id="ltAttr"></p>
-      <p class="lt-q" id="ltQ"></p>
-      <p class="lt-src" id="ltSrc"></p>
-      <div class="lt-waqfa" id="ltWaqfa" hidden><span class="lt-wt">الوقفة</span><p id="ltWt"></p></div>
+      <button class="lt-next" id="ltNext" type="button" aria-label="اقتباس آخر" title="اقتباس آخر">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+      </button>
     </div>
   </div>
 </section>
@@ -198,7 +201,7 @@ paintChrome('home');
   else { endAt = 0; localStorage.removeItem('masareen_timer_end'); }
 })();
 
-/* كارت «لطائف وتدبرات»: مقتبسات تتغيّر تلقائيًا وبالضغط */
+/* كارت الاقتباس الدوّار: أشكال متغيّرة، بلا لافتة */
 (async () => {
   const box = document.getElementById('lataif');
   if (!box) return;
@@ -207,7 +210,8 @@ paintChrome('home');
   if (!list.length) { box.style.display = 'none'; return; }
   let i = Math.floor(Math.random() * list.length), timer = null;
   const qEl = document.getElementById('ltQ'), aEl = document.getElementById('ltAttr'),
-        sEl = document.getElementById('ltSrc'), wBox = document.getElementById('ltWaqfa'), wEl = document.getElementById('ltWt');
+        sEl = document.getElementById('ltSrc'), wBox = document.getElementById('ltWaqfa'), wEl = document.getElementById('ltWt'),
+        dots = document.getElementById('ltDots');
   function paint() {
     const it = list[i % list.length];
     aEl.textContent = it.attr || '';
@@ -216,10 +220,14 @@ paintChrome('home');
     sEl.textContent = it.src || '';
     sEl.hidden = !it.src;
     if (it.waqfa) { wEl.textContent = it.waqfa; wBox.hidden = false; } else { wBox.hidden = true; }
-    box.classList.remove('fade'); void box.offsetWidth; box.classList.add('fade');
+    const v = (i % 3) + 1;
+    box.classList.remove('v1', 'v2', 'v3', 'fade');
+    box.classList.add('v' + v);
+    void box.offsetWidth; box.classList.add('fade');
+    dots.innerHTML = list.slice(0, 5).map((_, k) => `<i class="${k === (i % 5) ? 'on' : ''}"></i>`).join('');
   }
   function next() { i = (i + 1) % list.length; paint(); }
-  function start() { stop(); timer = setInterval(next, 12000); }
+  function start() { stop(); timer = setInterval(next, 11000); }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
   box.addEventListener('click', () => { next(); start(); });
   box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); start(); } });

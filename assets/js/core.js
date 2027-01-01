@@ -128,27 +128,25 @@ const M = (() => {
     if (h) return `${fmt(h)} ساعة`;
     return `${m} دقيقة`;
   }
-  /* أيقونات الفلاتر: لكل قسم أيقونة معبّرة، ولا شكل يشبه الصليب */
-  const FICONS = {
-    all: '📖', mine: '🔖', progress: '⏳', done: '✅',
-    quran: '🕌', hadith: '📜', scientific: '📚', manawaat: '🗂️',
-    works: '📘', arbaeen: '📗', selections: '🏅', kids: '🧸',
-    listen: '🎧', ask: '❓'
+  /* أيقونات الفلاتر: مجموعة أيقونات خطّية حرّة (Feather/MIT) لكل فلتر، بلا أي شكل يشبه الصليب */
+  const FICON_SVG = {
+    all: '<path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',
+    mine: '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+    progress: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    done: '<path d="M21 11.1V12a9 9 0 1 1-5.3-8.2"/><path d="m8.5 11.5 3 3L22 5"/>',
+    quran: '<path d="M4 4h7a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H4z"/><path d="M20 4h-3a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H20z"/><path d="M12 3v2"/>',
+    hadith: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h6"/>',
+    kholasa: '<path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
+    manawaat: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    works: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    arbaeen: '<path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/>',
+    selections: '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/>',
+    kids: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/>'
   };
-  const FTITLES = {
-    all: 'كل الكتب', mine: 'مقروءاتي الخاصة', progress: 'قيد القراءة', done: 'مكتملة',
-    kids: 'للصغار والأطفال'
-  };
-  function filterItems(sections) {
-    const base = [['all', FTITLES.all], ['mine', FTITLES.mine], ['progress', FTITLES.progress], ['done', FTITLES.done]];
-    const DEF = [['quran', 'القرآن وعلومه'], ['hadith', 'الحديث وعلومه'], ['kholasa', 'الخلاصة العلمية'], ['manawaat', 'منوعات'], ['works', 'الأعمال الكاملة']];
-    const src = (sections && sections.length) ? sections : DEF.map(([id, title]) => ({ id, title }));
-    const secs = src.filter(s => s.id !== 'mine' && s.id !== 'kids').map(s => [s.id, s.title]);
-    const extra = [['arbaeen', 'الأربعينيات'], ['selections', 'مختارات']]
-      .filter(([id]) => !secs.some(x => x[0] === id));
-    return base.concat(secs).concat(extra).concat([['kids', FTITLES.kids]]);
+  function chipIcon(k) {
+    const p = FICON_SVG[k] || FICON_SVG.all;
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   }
-  function chipIcon(k) { return FICONS[k] || '📚'; }
   const SOON = { arbaeen: 'الأربعينيات', selections: 'مختارات', kids: 'للصغار والأطفال', works: 'الأعمال الكاملة' };
   function emptyState(key) {
     const t = SOON[key];
