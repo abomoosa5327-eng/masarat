@@ -195,7 +195,8 @@ const ICONS = {
   quote: '<path d="M9 7H5v5h4v5H5M19 7h-4v5h4v5h-4"/>',
   spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
-  close: '<path d="m6 6 12 12M18 6 6 18"/>'
+  close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  back: '<path d="M9 6l6 6-6 6"/>'
 };
 function icon(name, cls = 'ico') {
   return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
@@ -217,6 +218,9 @@ function paintChrome(active) {
   const guest = !(typeof Auth !== 'undefined' && Auth.get());
   const head = `
   <header class="topbar"><div class="wrap">
+    <button class="backbtn" id="backBtn" type="button" aria-label="رجوع" title="رجوع">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
     <a class="brand" href="index.html">
       <img class="brandmark-img" src="assets/img/logo.png" alt="مسارين">
       <span class="brandtxt"><b>مسارين</b><span>مسار قرائي · مسار سماعي</span></span>
@@ -273,6 +277,11 @@ function paintChrome(active) {
   </nav>`;
   document.body.insertAdjacentHTML('afterbegin', head);
   document.body.insertAdjacentHTML('beforeend', foot);
+  const bk = document.getElementById('backBtn');
+  if (bk) bk.addEventListener('click', () => {
+    if (history.length > 1) history.back();
+    else location.href = 'index.html';
+  });
   document.getElementById('whoBtn').addEventListener('click', openProfile);
   document.getElementById('whoBtn2').addEventListener('click', openProfile);
 }

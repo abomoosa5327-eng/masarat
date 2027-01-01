@@ -716,3 +716,10 @@ footer.site .fbadge:focus-visible{outline:2px solid #F0C24B;outline-offset:3px}
 .soon-empty .se-ic svg{width:46px;height:46px}
 .soon-empty h3{margin:0 0 6px;color:#0C4D97;font-family:var(--serif);font-size:20px}
 .soon-empty p{margin:0;color:#7A6A4A;font-size:14.5px}
+
+/* زر الرجوع خطوة واحدة للخلف في كل الصفحات */
+.backbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--blue);display:grid;place-items:center;cursor:pointer;flex:none;margin-inline-end:8px;transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease}
+.backbtn svg{width:20px;height:20px}
+.backbtn:hover{border-color:var(--blue);box-shadow:0 4px 12px rgba(12,77,151,.18);transform:translateX(1px)}
+.backbtn:focus-visible{outline:2px solid #F0C24B;outline-offset:2px}
+@media(min-width:900px){.backbtn{display:none}}
