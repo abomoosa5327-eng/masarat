@@ -185,15 +185,41 @@ const go = p => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
+function paintUluma(BOOK) {
+  document.title = BOOK.title + ' — مسارين';
+  const t = document.getElementById('bTitle'); if (t) t.textContent = BOOK.title;
+  const bl = document.getElementById('backLink'); if (bl) bl.href = 'uluma.html';
+  const pg = document.getElementById('pager'); if (pg) pg.style.display = 'none';
+  const pr = document.querySelector('.progressbar, #bar'); if (pr && pr.parentElement) pr.parentElement.style.display = 'none';
+  const st = document.getElementById('stageInner');
+  st.innerHTML = `<div style="width:100%;max-width:900px;margin:0 auto">
+    <div style="background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+      <div><b>${M.esc(BOOK.title)}</b><div class="small muted">${M.esc(BOOK.author || 'غير محدد')}</div></div>
+      <a class="btn sm ghost" href="https://archive.org/details/${M.esc(BOOK.arch.id)}" target="_blank" rel="noopener">فتح في الأرشيف</a>
+    </div>
+    <iframe src="https://archive.org/embed/${M.esc(BOOK.arch.id)}" style="width:100%;height:78vh;border:0;border-radius:14px;background:#fff" allowfullscreen></iframe>
+  </div>`;
+}
+
 (async () => {
   const data = await (await fetch('data/books.json')).json();
   BOOK = data.books.find(b => b.id === slug) || M.customById(slug);
+  if (!BOOK) {
+    try {
+      const u = await (await fetch('data/uluma.json')).json();
+      for (const a of (u.authors || [])) {
+        const b = (a.books || []).find(x => x.id === slug);
+        if (b) { BOOK = { id: b.id, title: b.t, author: b.a, pages: b.p || 0, txt: !!b.txt, uluma: true, arch: { id: b.arch, file: b.f || 'book.pdf' } }; break; }
+      }
+    } catch (e) {}
+  }
   if (!BOOK) { document.getElementById('bTitle').textContent = 'الكتاب غير موجود'; return; }
+  if (BOOK.uluma && !BOOK.pages) { paintUluma(BOOK); return; }
   if (!BOOK.custom) BOOK = Object.assign({}, BOOK, { bundle: BOOK.bundle || 0 });
   B = BOOK.bundle || 8;
   document.title = BOOK.title + ' — مسارين';
   document.getElementById('bTitle').textContent = BOOK.title;
-  document.getElementById('backLink').href = BOOK.custom ? 'custom.html' : 'book.html?id=' + encodeURIComponent(BOOK.id);
+  document.getElementById('backLink').href = BOOK.uluma ? 'uluma.html' : (BOOK.custom ? 'custom.html' : 'book.html?id=' + encodeURIComponent(BOOK.id));
   document.getElementById('total').textContent = M.fmt(BOOK.pages);
   const s = M.bookState(BOOK.id);
   readSet = new Set(s.read);
