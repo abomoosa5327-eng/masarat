@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B3B7A"/>
+      <stop offset="0.55" stop-color="#003595"/>
+      <stop offset="1" stop-color="#062A56"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E8C87A"/>
+      <stop offset="0.5" stop-color="#C9A24A"/>
+      <stop offset="1" stop-color="#E8C87A"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <rect x="34" y="34" width="532" height="832" rx="18" fill="none" stroke="url(#gold)" stroke-width="3"/>
+  <rect x="50" y="50" width="500" height="800" rx="12" fill="none" stroke="#E8C87A" stroke-opacity="0.35" stroke-width="1.5"/>
+  <g transform="translate(300 330)" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-96 -46A34 34 0 0 1 -62 -80H-12V96H-62A34 34 0 0 0 -96 130z"/>
+    <path d="M96 -46A34 34 0 0 0 62 -80H12V96H62A34 34 0 0 1 96 130z"/>
+    <path d="M-12 -80V96"/>
+  </g>
+  <text x="300" y="560" text-anchor="middle" font-family="'Noto Naskh Arabic','Amiri','Times New Roman',serif" font-size="64" font-weight="700" fill="#F6E7BF">كتاب</text>
+  <path d="M240 606h120" stroke="url(#gold)" stroke-width="2" opacity="0.55"/>
+</svg>
