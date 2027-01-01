@@ -22,7 +22,7 @@ export async function onRequestPost({ request, env }) {
     <div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;line-height:1.9;color:#212327">
       <h2 style="color:#032A62;margin:0 0 10px">إعادة تعيين كلمة السر — مسارين</h2>
       <p>أهلًا ${u.name || ''}،</p>
-      <p>وصلنا طلب لإعادة تعيين كلمة السر لحسابك في مسارين. اضغط الرابط ده لتعيين كلمة سر جديدة:</p>
+      <p>وصلنا طلب لإعادة تعيين كلمة السر لحسابك في مسارين. اضغط هذا الرابط لتعيين كلمة سر جديدة:</p>
       <p><a href="${link}" style="display:inline-block;background:#0C4D97;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none">تعيين كلمة سر جديدة</a></p>
       <p style="color:#808285;font-size:13px">الرابط صالح لمدة ساعة ولمرة واحدة. وإن لم تكن أنت من طلبه، فتجاهل الرسالة، وستبقى كلمة السر الحالية صالحة.</p>
     </div>`;

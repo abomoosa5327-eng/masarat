@@ -303,7 +303,7 @@ document.getElementById('btnRecShow').onclick = async () => {
   const r = await Auth.api('/api/auth/recovery');
   if (r.ok && r.recovery) {
     document.getElementById('recShow').textContent = r.recovery;
-    showMsg(msg, 'الكود ده هو مفتاح حسابك — احفظه في مكان آمن.', 'ok');
+    showMsg(msg, 'هذا الكود هو مفتاح حسابك — احفظه في مكان آمن.', 'ok');
   } else showMsg(msg, 'تعذّر جلب الكود، حاول مرة أخرى.');
 };
 
