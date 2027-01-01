@@ -674,3 +674,8 @@ footer.site .fbadge:focus-visible{outline:2px solid #F0C24B;outline-offset:3px}
 .tm-clock.done{font-size:17px;color:#FFD98A;letter-spacing:0}
 .tm-actions{display:flex;gap:10px}
 @media(max-width:560px){.timer-card{gap:12px}.tm-clock{font-size:28px;padding:6px 14px}}
+
+/* صورة المستخدم في الترويسة بمقاس الشعار */
+.who .avatar,.who .avatar.has-img{width:44px;height:44px;font-size:16px}
+.who.mobi .avatar,.who.mobi .avatar.has-img{width:44px;height:44px}
+.who{padding:4px 12px 4px 4px}

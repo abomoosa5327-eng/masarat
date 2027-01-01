@@ -116,6 +116,21 @@
         <button class="btn line" id="btnOut" type="button">تسجيل الخروج</button>
       </div>
       <div style="border-top:1px solid var(--line);margin-top:18px;padding-top:18px">
+        <h3 style="font-size:16px;margin:0 0 4px">تعديل بياناتي</h3>
+        <p class="small muted" style="margin:0 0 12px">عدّل اسمك أو بريدك الإلكتروني (وهو اسم الدخول) أو كلمة السر. أي تغيير في البريد أو كلمة السر يتطلّب إدخال كلمة السر الحالية.</p>
+        <div class="field" style="max-width:360px"><label class="f" for="edName">الاسم</label>
+          <input class="i" id="edName" type="text" maxlength="60" autocomplete="name"></div>
+        <div class="field" style="max-width:360px"><label class="f" for="edEmail">البريد الإلكتروني (اسم الدخول)</label>
+          <input class="i" id="edEmail" type="email" dir="ltr" maxlength="120" autocomplete="email">
+          <div class="hint">إن غيّرته فستدخل بالبريد الجديد من المرة القادمة.</div></div>
+        <div class="field" style="max-width:360px"><label class="f" for="edCur">كلمة السر الحالية</label>
+          <input class="i" id="edCur" type="password" maxlength="100" autocomplete="current-password"></div>
+        <div class="field" style="max-width:360px"><label class="f" for="edNew">كلمة السر الجديدة (اختياري)</label>
+          <input class="i" id="edNew" type="password" maxlength="100" autocomplete="new-password" placeholder="ثمانية أحرف على الأقل"></div>
+        <button class="btn" id="btnSaveAcc" type="button">حفظ التعديلات</button>
+        <div class="msg" id="msgAcc"></div>
+      </div>
+      <div style="border-top:1px solid var(--line);margin-top:18px;padding-top:18px">
         <h3 style="font-size:16px;margin:0 0 4px">كود الاستعادة</h3>
         <p class="small muted" style="margin:0 0 10px">لو نسيت كلمة السر، الكود ده هو طريقك لاستعادة حسابك من غير إيميل. احفظه في مكان آمن.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
@@ -333,6 +348,39 @@ document.getElementById('impFile').onchange = async (e) => {
   showMsg(box, 'تمت الاستعادة. جارٍ التحديث…', 'ok');
   setTimeout(() => location.reload(), 800);
 };
+
+/* تعديل البيانات الشخصية */
+(function () {
+  const btn = document.getElementById('btnSaveAcc');
+  if (!btn) return;
+  btn.addEventListener('click', async () => {
+    const msg = document.getElementById('msgAcc');
+    const name = document.getElementById('edName').value.trim();
+    const email = document.getElementById('edEmail').value.trim().toLowerCase();
+    const currentPassword = document.getElementById('edCur').value;
+    const newPassword = document.getElementById('edNew').value;
+    if (name.length < 2) return showMsg(msg, 'اكتب الاسم كاملًا، حرفين على الأقل.');
+    if (!/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(email)) return showMsg(msg, 'اكتب بريدًا إلكترونيًا صحيحًا، مثل name@example.com.');
+    if (newPassword && newPassword.length < 8) return showMsg(msg, 'كلمة السر الجديدة ثمانية أحرف على الأقل.');
+    busy(btn, true, 'جارٍ الحفظ…');
+    try {
+      const r = await Auth.api('/api/account/update', { method: 'POST', body: JSON.stringify({ name, email, currentPassword, newPassword }) });
+      if (r.ok) {
+        M.setName(r.user.name);
+        document.getElementById('edCur').value = '';
+        document.getElementById('edNew').value = '';
+        showMsg(msg, 'تم حفظ تعديلاتك بنجاح.', 'ok');
+        const an = document.getElementById('accName'); if (an) an.textContent = r.user.name;
+        const au = document.getElementById('accUser'); if (au) au.textContent = r.user.email;
+      } else {
+        showMsg(msg, r.message || 'تعذّر حفظ التعديلات، حاول مرة أخرى.');
+      }
+    } catch (e) {
+      showMsg(msg, 'تعذّر الاتصال بالخادم، تحقّق من الشبكة وحاول مرة أخرى.');
+    }
+    busy(btn, false, 'حفظ التعديلات');
+  });
+})();
 </script>
 </body>
 </html>
