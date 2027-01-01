@@ -149,11 +149,23 @@ const M = (() => {
     return base.concat(secs).concat(extra).concat([['kids', FTITLES.kids]]);
   }
   function chipIcon(k) { return FICONS[k] || '📚'; }
+  const SOON = { arbaeen: 'الأربعينيات', selections: 'مختارات', kids: 'للصغار والأطفال', works: 'الأعمال الكاملة' };
+  function emptyState(key) {
+    const t = SOON[key];
+    const title = t ? `${t} قريبًا بإذن الله` : 'لا توجد نتائج مطابقة';
+    const sub = t ? 'نُجهّز هذا القسم الآن، وسيظهر هنا فور اكتماله. تابعنا قريبًا.'
+                  : 'جرّب كلمة بحث أخرى، أو اختر فلترًا مختلفًا.';
+    return `<div class="soon-empty">
+      <div class="se-ic">${chipIcon(key)}</div>
+      <h3>${esc(title)}</h3>
+      <p>${sub}</p>
+    </div>`;
+  }
   function chipsHtml(items, active) {
     return items.map(([k, t]) =>
       `<button class="chip2${active === k ? ' active' : ''}" data-f="${k}"><span class="ci">${chipIcon(k)}</span><span class="ct">${esc(t)}</span></button>`).join('');
   }
-  return { load, save, dayKey, startOfWeek, sums, bump, bookState, pagesTotal, markPage, addCert, name, setName, initials, avatar, setAvatar, shortName, avatarHtml, customs, customById, addCustom, updateCustom, delCustom, allBooks, coverOf, esc, fmt, fmtDate, fmtDur, code, filterItems, chipsHtml, chipIcon };
+  return { load, save, dayKey, startOfWeek, sums, bump, bookState, pagesTotal, markPage, addCert, name, setName, initials, avatar, setAvatar, shortName, avatarHtml, customs, customById, addCustom, updateCustom, delCustom, allBooks, coverOf, esc, fmt, fmtDate, fmtDur, code, filterItems, chipsHtml, chipIcon, emptyState };
 })();
 
 /* أيقونات SVG */

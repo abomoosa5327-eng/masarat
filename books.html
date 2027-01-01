@@ -88,6 +88,12 @@ function render() {
 
   // كروت كتب مربعة كبيرة — كل كتاب واخد مساحة محترمة، وتحته «قيد التقدم»
   const shown = list.slice(0, LIMIT * 6);
+  if (!shown.length) {
+    document.getElementById('grid').innerHTML = M.emptyState(FILTER);
+    document.getElementById('count').textContent = '';
+    document.getElementById('more').style.display = 'none';
+    return;
+  }
   document.getElementById('grid').innerHTML = shown.map(b => {
     const s = st(b); const read = s ? s.read.length : 0;
     const pct = b.pages ? Math.round(read / b.pages * 100) : 0;

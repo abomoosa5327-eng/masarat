@@ -75,6 +75,8 @@ const cid = new URLSearchParams(location.search).get('id');
     return true;
   }
   function draw() {
+  const anyVisible = c.groups.some(g => g.books.some(visible));
+  if (!anyVisible) { document.getElementById('groups').innerHTML = M.emptyState(F.f); return; }
   document.getElementById('groups').innerHTML = c.groups.map((g, gi) => `
     <div class="volgroup">
       <h3>${M.esc(g.title)}</h3>

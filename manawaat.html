@@ -79,7 +79,7 @@ function render() {
         <div class="a">${M.esc(b.author || '')}</div>
         <div class="meta"><span>${M.fmt(b.pages)} صفحة</span><span class="pill">${prog}</span></div></div>
     </a>`;
-  }).join('') || '<div class="empty" style="grid-column:1/-1">لا توجد كتب مطابقة.</div>';
+  }).join('') || M.emptyState(FILTER);
   document.getElementById('count').textContent = `${M.fmt(list.length)} كتابًا`;
   document.getElementById('more').style.display = list.length > shown.length ? '' : 'none';
   document.getElementById('moreBtn').textContent = `المزيد (${M.fmt(Math.max(0, list.length - shown.length))} كتابًا)`;

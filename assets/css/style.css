@@ -679,3 +679,9 @@ footer.site .fbadge:focus-visible{outline:2px solid #F0C24B;outline-offset:3px}
 .who .avatar,.who .avatar.has-img{width:44px;height:44px;font-size:16px}
 .who.mobi .avatar,.who.mobi .avatar.has-img{width:44px;height:44px}
 .who{padding:4px 12px 4px 4px}
+
+/* حالة «قريبًا» عند فراغ نتيجة الفلتر */
+.soon-empty{grid-column:1/-1;text-align:center;background:#FBF7EC;border:1px dashed #E0CFA4;border-radius:20px;padding:34px 22px;margin:6px 0}
+.soon-empty .se-ic{font-size:34px;line-height:1;margin-bottom:10px}
+.soon-empty h3{margin:0 0 6px;color:#0C4D97;font-family:var(--serif);font-size:20px}
+.soon-empty p{margin:0;color:#7A6A4A;font-size:14.5px}
