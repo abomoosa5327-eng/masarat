@@ -2555,14 +2555,15 @@
   {
    "id": "mnw-50qissa",
    "title": "خمسون قصة تحكيها لطفلك في البيت والروضة والمدرسة",
-   "author": "",
+   "author": "د. عبد الله محمد عبد المعطي؛ د. سيد عبد العزيز الجندي",
    "section": "manawaat",
    "pages": 256,
    "arch": {
     "id": "masareen-manawaat-50qissa-tifl"
    },
    "suggested": false,
-   "text_pages": 0
+   "text_pages": 255,
+   "txt": true
   },
   {
    "id": "masareen-works-qarni-224183d6",
