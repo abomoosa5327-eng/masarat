@@ -129,7 +129,7 @@ async function loadPdf() {
     const mod = await import('./assets/vendor/pdfjs/pdf.min.mjs');
     const pdfjs = mod.default || mod;
     pdfjs.GlobalWorkerOptions.workerSrc = './assets/vendor/pdfjs/pdf.worker.min.mjs';
-    const doc = await pdfjs.getDocument({ url: pdfUrl(), rangeChunkSize: 131072, disableAutoFetch: true, disableStream: false }).promise;
+    const doc = await pdfjs.getDocument({ url: pdfUrl(), rangeChunkSize: 524288, disableAutoFetch: true, disableStream: false }).promise;
     PDFDOC = doc;
     if (doc.numPages && doc.numPages !== BOOK.pages) {
       BOOK.pages = doc.numPages;
