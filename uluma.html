@@ -9,6 +9,7 @@
 <link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://archive.org" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -39,9 +40,11 @@
 <script>
 paintChrome('none');
 document.getElementById('sicon').innerHTML = icon('search');
-let DATA = { authors: [], counts: {}, topics: {} };
-const state = { q: '', topic: '', open: new Set() };
+let DATA = { authors: [], counts: {} };
+let TITLES = null;              // فهرس العناوين يُحمَّل عند أول بحث فقط
+const state = { q: '', open: new Set() };
 const fmt = n => M.fmt(n);
+const CHUNK = i => `data/uluma/b-${i}.json`;
 
 function bookRow(b) {
   const badge = b.txt ? '<span class="pill" style="background:#e8f5ec;color:#1d6b35">نص مسحوب</span>'
@@ -55,56 +58,81 @@ function bookRow(b) {
   </a>`;
 }
 
-function authorCard(a) {
-  const open = state.open.has(a.name);
-  const list = open ? a.books : a.books.slice(0, 8);
+function authorCard(a, i, overrideBooks) {
+  const open = state.open.has(i);
+  const books = overrideBooks || a.books;
+  const shown = books ? (open ? books : books.slice(0, 8)) : [];
   return `<div class="card deep" style="margin-bottom:14px">
-    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;cursor:pointer" data-author="${M.esc(a.name)}">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;cursor:pointer" data-author="${i}">
       <div class="ic" style="margin:0">${icon('user')}</div>
       <div style="flex:1;min-width:170px">
-        <h3 style="margin:0">${M.esc(a.name)}</h3>
-        <p class="small muted" style="margin:4px 0 0">${fmt(a.count)} كتابًا · ${fmt(a.pages)} صفحة${a.withText ? ' · ' + fmt(a.withText) + ' بنص مسحوب' : ''}</p>
+        <h3 style="margin:0">${M.esc(a.n)}</h3>
+        <p class="small muted" style="margin:4px 0 0">${fmt(a.c)} كتابًا · ${fmt(a.p)} صفحة${a.w ? ' · ' + fmt(a.w) + ' بنص مسحوب' : ''}</p>
       </div>
       <span class="btn sm ghost">${open ? 'أقل' : 'الكتب'}</span>
     </div>
-    ${open ? `<div style="margin-top:14px">${list.map(bookRow).join('')}
-      ${a.books.length > 8 ? `<button class="btn sm line" id="more" data-author="${M.esc(a.name)}" style="margin-top:8px">عرض كل ${fmt(a.books.length)} كتابًا</button>` : ''}</div>` : ''}
+    ${open ? `<div style="margin-top:14px">${books ? shown.map(bookRow).join('') : '<div class="small muted">جارٍ تحميل كتب المؤلف…</div>'}
+      ${books && books.length > 8 ? `<button class="btn sm line" data-author="${i}" data-more="1" style="margin-top:8px">عرض كل ${fmt(books.length)} كتابًا</button>` : ''}</div>` : ''}
   </div>`;
 }
 
 function renderChips() {
-  document.getElementById('chips').innerHTML = M.chipsHtml(M.filterItems(DATA.sections || []), state.f || 'all');
-  document.querySelectorAll('#chips .chip2').forEach(c => c.onclick = () => { state.f = c.dataset.f; renderChips(); render(); });
+  document.getElementById('chips').innerHTML = M.chipsHtml(M.filterItems(DATA.sections || []), 'all');
 }
 
-function render() {
+async function loadChunk(i) {
+  const a = DATA.authors[i];
+  if (a.books) return a.books;
+  try {
+    const r = await fetch(CHUNK(i));
+    const d = await r.json();
+    a.books = d.books || [];
+  } catch (e) { a.books = []; }
+  return a.books;
+}
+
+async function render() {
   const q = state.q.trim();
-  const list = DATA.authors.filter(a => {
-    if (state.topic && a.name !== 'غير محدد' && !(a.books || []).some(b => b.tp === state.topic)) return false;
-    if (!q) return true;
-    return a.name.includes(q) || (a.books || []).some(b => (b.t || '').includes(q));
-  });
   const el = document.getElementById('authors');
-  if (!list.length) { el.innerHTML = '<div class="empty">لا نتائج مطابقة.</div>'; return; }
-  el.innerHTML = list.map(a => {
-    if (q) { // في البحث: اعرض الكتب المطابقة فقط
-      const b = (a.books || []).filter(x => (x.t || '').includes(q) || a.name.includes(q));
-      return authorCard({ ...a, books: b.slice(0, 12) });
+  if (q) {
+    if (!TITLES) {
+      el.innerHTML = '<div class="small muted">جارٍ البحث…</div>';
+      try { TITLES = await (await fetch('data/uluma/titles.json')).json(); } catch (e) { TITLES = []; }
     }
-    return authorCard(a);
-  }).join('');
+    const hits = TITLES.filter(t => (t[1] || '').includes(q) || (DATA.authors[t[2]] || {}).n?.includes(q));
+    if (!hits.length) { el.innerHTML = '<div class="empty">لا نتائج مطابقة.</div>'; return; }
+    const byAuthor = {};
+    hits.slice(0, 400).forEach(t => { (byAuthor[t[2]] = byAuthor[t[2]] || []).push(t[0]); });
+    const ids = Object.keys(byAuthor).slice(0, 12);
+    const blocks = [];
+    for (const i of ids) {
+      const books = await loadChunk(Number(i));
+      const want = new Set(byAuthor[i]);
+      blocks.push(authorCard(DATA.authors[i], Number(i), books.filter(b => want.has(b.id) || (DATA.authors[i].n || '').includes(q))));
+    }
+    el.innerHTML = blocks.join('');
+    return;
+  }
+  if (!DATA.authors.length) {
+    el.innerHTML = '<div class="empty">الكتب تُضاف تدريجيًا من قناة «كتب العلماء». تُحدَّث هذه الصفحة تلقائيًا.</div>';
+    return;
+  }
+  el.innerHTML = DATA.authors.map((a, i) => authorCard(a, i)).join('');
 }
 
-document.addEventListener('click', e => {
+document.addEventListener('click', async e => {
   const t = e.target.closest('[data-author]');
   if (!t || e.target.closest('a')) return;
-  const name = t.getAttribute('data-author');
-  if (state.open.has(name)) state.open.delete(name); else state.open.add(name);
+  const i = Number(t.getAttribute('data-author'));
+  const more = t.hasAttribute('data-more');
+  if (more) { state.open.add(i); return render(); }
+  if (state.open.has(i)) state.open.delete(i); else state.open.add(i);
+  await loadChunk(i);
   render();
 });
 
 (async () => {
-  try { DATA = await (await fetch('data/uluma.json')).json(); } catch (e) {}
+  try { DATA = await (await fetch('data/uluma/index.json')).json(); } catch (e) {}
   const c = DATA.counts || {};
   document.getElementById('stats').innerHTML = [
     ['book', fmt(c.books || 0), 'كتابًا'],
@@ -113,22 +141,9 @@ document.addEventListener('click', e => {
     ['spark', fmt(c.withText || 0), 'بنص مسحوب']
   ].map(([ic, n, l]) => `<span class="pill" style="display:inline-flex;gap:6px;align-items:center;background:#fff">${icon(ic)}<b>${n}</b> ${l}</span>`).join('');
   renderChips();
-  const tp = Object.entries(DATA.topics || {}).sort((a, b) => b[1] - a[1]);
-  document.getElementById('topicsRow').innerHTML = [['', c.books || 0], ...tp].map(([k, v]) =>
-    `<button class="btn sm ${state.topic === k ? '' : 'ghost'}" data-topic="${M.esc(k)}">${M.esc(k || 'كل العلوم')}${v ? ` <span class="muted">${fmt(v)}</span>` : ''}</button>`).join('');
-  document.getElementById('topicsRow').addEventListener('click', e => {
-    const b = e.target.closest('[data-topic]'); if (!b) return;
-    state.topic = b.getAttribute('data-topic'); state.q = ''; document.getElementById('q').value = '';
-    const tp2 = Object.entries(DATA.topics || {}).sort((a, b2) => b2[1] - a[1]);
-    document.getElementById('topicsRow').innerHTML = [['', c.books || 0], ...tp2].map(([k, v]) =>
-      `<button class="btn sm ${state.topic === k ? '' : 'ghost'}" data-topic="${M.esc(k)}">${M.esc(k || 'كل العلوم')}${v ? ` <span class="muted">${fmt(v)}</span>` : ''}</button>`).join('');
-    render();
-  });
-  document.getElementById('q').addEventListener('input', e => { state.q = e.target.value; render(); });
-  if (!DATA.authors || !DATA.authors.length) {
-    document.getElementById('authors').innerHTML = '<div class="empty">الكتب تُضاف تدريجيًا من قناة «كتب العلماء». تُحدَّث هذه الصفحة تلقائيًا.</div>';
-    return;
-  }
+  const q = document.getElementById('q');
+  let timer = null;
+  q.addEventListener('input', e => { clearTimeout(timer); const v = e.target.value; timer = setTimeout(() => { state.q = v; render(); }, 220); });
   render();
 })();
 </script>

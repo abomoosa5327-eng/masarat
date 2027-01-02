@@ -16,6 +16,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://archive.org" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -269,11 +270,9 @@ document.getElementById('steps').innerHTML = [
   const mine = M.customs().length;
   /* مداخل الأقسام الجديدة: كتب العلماء والأطفال والأربعينيات، بأعدادها الحقيقية */
   let ulumaN = 0, kidsN = 0, arbN = 0, tarefiN = 0;
-  try { const tf = await (await fetch('data/tarefi.json')).json(); tarefiN = (tf.counts && tf.counts.books) || 0; } catch (e) {}
-  try { const u = await (await fetch('data/uluma.json')).json(); ulumaN = (u.counts && u.counts.books) || 0; } catch (e) {}
   try {
-    const more = await (await fetch('data/more.json')).json();
-    (more.books || []).forEach(b => { if (b.sec === 'kids') kidsN++; if (b.sec === 'arba3iniyat') arbN++; });
+    const c = await (await fetch('data/counts.json')).json();
+    ulumaN = c.uluma || 0; kidsN = c.kids || 0; arbN = c.arba3iniyat || 0; tarefiN = c.tarefi || 0;
   } catch (e) {}
   const secCards = [
     { href: 'uluma.html', ic: 'pages', t: 'كل كتب العلماء', d: 'كتب العلماء والفقهاء والمحدّثين، تحت كل مؤلف كتبه', n: ulumaN, u: 'كتابًا' },

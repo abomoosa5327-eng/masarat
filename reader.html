@@ -12,6 +12,7 @@
 <link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://archive.org" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
   #stageInner{width:100%;display:flex;flex-direction:column;align-items:center}
@@ -206,10 +207,13 @@ function paintUluma(BOOK) {
   BOOK = data.books.find(b => b.id === slug) || M.customById(slug);
   if (!BOOK) {
     try {
-      const u = await (await fetch('data/uluma.json')).json();
-      for (const a of (u.authors || [])) {
-        const b = (a.books || []).find(x => x.id === slug);
-        if (b) { BOOK = { id: b.id, title: b.t, author: b.a, pages: b.p || 0, txt: !!b.txt, uluma: true, arch: { id: b.arch, file: b.f || 'book.pdf' } }; break; }
+      // خريطة مقسّمة: نحمّل جزءًا صغيرًا بحسب معرّف الكتاب بدل ملف كتب العلماء كاملًا
+      let h = 2166136261;
+      for (let i = 0; i < String(slug).length; i++) { h ^= String(slug).charCodeAt(i); h = Math.imul(h, 16777619); }
+      const k = (h >>> 0) % 16;
+      const u = await (await fetch('data/uluma/m-' + k + '.json')).json();
+      const b = u[slug];
+      if (b) { BOOK = { id: slug, title: b[0], author: b[1], pages: b[2] || 0, txt: !!b[4], uluma: true, tp: b[5], arch: { id: b[3], file: 'book.pdf' } }; } }
       }
     } catch (e) {}
   }

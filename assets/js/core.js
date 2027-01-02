@@ -181,7 +181,7 @@ ${authorLine}
     if (!b) return coverSvg({});
     if (b.cover) return b.cover;
     if (b.nc) return coverSvg(b);
-    return (b.arch && b.arch.id) ? `https://archive.org/download/${b.arch.id}/page/n0_w600.jpg` : coverSvg(b);
+    return (b.arch && b.arch.id) ? `https://archive.org/download/${b.arch.id}/page/n0_w200.jpg` : coverSvg(b);
   };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = n => new Intl.NumberFormat('en-US').format(n || 0);
