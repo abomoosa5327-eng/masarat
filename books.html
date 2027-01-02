@@ -55,8 +55,8 @@ const S0 = new URLSearchParams(location.search).get('s') || '';
 let ALL = [], SECTIONS = [], COLLS = [], FILTER = S0 || 'all', LIMIT = 6;
 const st = b => M.load().books[b.id] || null;
 
-const GOTO = { selections: 'manawaat.html#mokhtarat', kids: 'kids.html', arbaeen: 'arba3iniyat.html' };
-const GOCOUNT = { selections: 'mokhtarat', kids: 'kids', arbaeen: 'arba3iniyat' };
+const GOTO = { manawaat: 'manawaat.html', selections: 'manawaat.html#mokhtarat', kids: 'kids.html', arbaeen: 'arba3iniyat.html' };
+const GOCOUNT = { manawaat: 'manawaat', selections: 'mokhtarat', kids: 'kids', arbaeen: 'arba3iniyat' };
 let COUNTS = {};
 function countFor(k) {
   if (k === 'all') return ALL.length;
