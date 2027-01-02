@@ -264,7 +264,27 @@ ${authorLine}
     return items.map(([k, t]) =>
       `<button class="chip2${active === k ? ' active' : ''}" data-f="${k}"><span class="ci">${chipIcon(k)}</span><span class="ct">${esc(t)}</span></button>`).join('');
   }
-  return { load, save, dayKey, startOfWeek, sums, bump, bookState, pagesTotal, markPage, addCert, name, setName, initials, avatar, setAvatar, shortName, avatarHtml, customs, customById, addCustom, updateCustom, delCustom, allBooks, coverOf, coverSvg, esc, fmt, fmtDate, fmtDur, arCount, arHours, arMinutes, code, filterItems, libraryFilters, chipsHtml, chipIcon, emptyState };
+  // شريط الأقسام الثمانية — يُعرض أعلى كل صفحة قسم (بند ١٧)
+  const SECTIONS8 = [
+    ['all', 'كل الكتب', 'books.html'],
+    ['mine', 'مقروءاتي الخاصة', 'custom.html'],
+    ['progress', 'قيد القراءة', 'books.html?f=progress'],
+    ['done', 'مكتملة', 'books.html?f=done'],
+    ['quran', 'القرآن وعلومه', 'books.html?s=quran'],
+    ['hadith', 'الحديث وعلومه', 'books.html?s=hadith'],
+    ['kholasa', 'الخلاصة العلمية', 'books.html?s=kholasa'],
+    ['manawaat', 'منوعات', 'manawaat.html']
+  ];
+  const sectionStrip = key => {
+    const css = '<style>.secstrip{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}'
+      + '.secstrip::-webkit-scrollbar{display:none}'
+      + '.secstrip a{flex:0 0 auto;display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;'
+      + 'border:1px solid var(--line,#e5e7eb);background:#fff;color:inherit;text-decoration:none;font-size:14px;white-space:nowrap}'
+      + '.secstrip a.on{background:#0C4D97;color:#fff;border-color:#0C4D97;font-weight:600}</style>';
+    const html = SECTIONS8.map(([k, t, h]) => `<a href="${h}"${k === key ? ' class="on" aria-current="page"' : ''}>${esc(t)}</a>`).join('');
+    return css + `<nav class="secstrip" aria-label="أقسام المكتبة">${html}</nav>`;
+  };
+  return { load, save, dayKey, startOfWeek, sums, bump, bookState, pagesTotal, markPage, addCert, name, setName, initials, avatar, setAvatar, shortName, avatarHtml, customs, customById, addCustom, updateCustom, delCustom, allBooks, coverOf, coverSvg, esc, fmt, fmtDate, fmtDur, arCount, arHours, arMinutes, code, filterItems, libraryFilters, chipsHtml, chipIcon, emptyState, sectionStrip, SECTIONS8 };
 })();
 
 /* أيقونات SVG */
