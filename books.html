@@ -56,14 +56,26 @@ let ALL = [], SECTIONS = [], COLLS = [], FILTER = S0 || 'all', LIMIT = 6;
 const st = b => M.load().books[b.id] || null;
 
 const GOTO = { selections: 'manawaat.html#mokhtarat', kids: 'kids.html', arbaeen: 'arba3iniyat.html' };
+const GOCOUNT = { selections: 'mokhtarat', kids: 'kids', arbaeen: 'arba3iniyat' };
+let COUNTS = {};
+function countFor(k) {
+  if (k === 'all') return ALL.length;
+  if (k === 'mine') return M.customs().length;
+  if (k === 'progress') return ALL.filter(b => { const s = st(b); return s && s.read.length > 0 && s.read.length < b.pages; }).length;
+  if (k === 'done') return ALL.filter(b => { const s = st(b); return s && s.read.length >= b.pages; }).length;
+  return ALL.filter(b => b.section === k).length;
+}
 function renderChips() {
   const items = M.filterItems(SECTIONS);
-  const secLinks = `<a class="chip2 go" href="uluma.html"><span class="ci">${M.chipIcon('all')}</span><span class="ct">كل كتب العلماء</span></a>` +
-    `<a class="chip2 go" href="tarefi.html"><span class="ci">${M.chipIcon('works')}</span><span class="ct">كتب الطريفي</span></a>`;
-  const chips = items.map(([k, t]) => GOTO[k]
-    ? `<a class="chip2 go" href="${GOTO[k]}"><span class="ci">${M.chipIcon(k)}</span><span class="ct">${M.esc(t)}</span></a>`
-    : `<button class="chip2${FILTER === k ? ' active' : ''}" data-f="${k}"><span class="ci">${M.chipIcon(k)}</span><span class="ct">${M.esc(t)}</span></button>`).join('');
-  document.getElementById('chips').innerHTML = secLinks + chips;
+  const lead = `<a class="chip2 go" href="uluma.html"><span class="ci">${M.chipIcon('all')}</span><span class="ct">كل كتب العلماء</span><span class="cn">${M.fmt(COUNTS.uluma || 0)}</span></a>` +
+    `<a class="chip2 go" href="tarefi.html"><span class="ci">${M.chipIcon('works')}</span><span class="ct">كتب الطريفي</span><span class="cn">${M.fmt(COUNTS.tarefi || 0)}</span></a>`;
+  const chips = items.map(([k, t]) => {
+    if (GOTO[k]) return `<a class="chip2 go" href="${GOTO[k]}"><span class="ci">${M.chipIcon(k)}</span><span class="ct">${M.esc(t)}</span><span class="cn">${M.fmt(COUNTS[GOCOUNT[k]] || 0)}</span></a>`;
+    const n = countFor(k);
+    if (!n && k !== 'mine') return '';
+    return `<button class="chip2${FILTER === k ? ' active' : ''}" data-f="${k}"><span class="ci">${M.chipIcon(k)}</span><span class="ct">${M.esc(t)}</span><span class="cn">${M.fmt(n)}</span></button>`;
+  }).join('');
+  document.getElementById('chips').innerHTML = lead + chips;
   document.querySelectorAll('#chips .chip2:not(.go)').forEach(c => c.onclick = () => { FILTER = c.dataset.f; LIMIT = 6; renderChips(); render(); });
 }
 
@@ -122,7 +134,11 @@ function render() {
 }
 
 (async () => {
-  const data = await (await fetch('data/books.json')).json();
+  const [data, cnt] = await Promise.all([
+    fetch('data/books.json').then(r => r.json()),
+    fetch('data/counts.json').then(r => r.json()).catch(() => ({}))
+  ]);
+  COUNTS = cnt || {};
   SECTIONS = data.sections || [];
   COLLS = data.collections || [];
   ALL = M.allBooks(data.books);
