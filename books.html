@@ -23,7 +23,6 @@
 <section class="bookhero" style="padding:40px 0 40px">
   <div class="wrap" style="grid-template-columns:1fr">
     <div>
-      <span class="kicker">المكتبة</span>
       <h1>المكتبة</h1>
       <p style="color:var(--slate);max-width:62ch;margin:0">اختر كتابًا واقرأه داخل المنصة. تُحسب لك كل صفحة تمرّ عليها، وتُفتح لك الشهادة بعد إتمام الكتاب والقسم.</p>
     </div>
@@ -169,7 +168,7 @@ async function render() {
     return;
   }
   document.getElementById('count').textContent = FILTER === 'all'
-    ? `${M.fmt(Number(COUNTS.books) || (list.length + (Number(COUNTS.uluma) || 0)))} كتابًا في المنصة: ${M.fmt(Number(COUNTS.lib) || list.length)} في المكتبة + ${M.fmt(COUNTS.uluma || 0)} في كتب العلماء — يُعرض ${M.fmt(shown.length + uHits.length)} الآن، و«المزيد» يكمل.`
+    ? `${M.fmt(Number(COUNTS.lib) || list.length)} كتابًا في المكتبة القرائية + ${M.fmt(COUNTS.uluma || 0)} في كتب العلماء = ${M.fmt(Number(COUNTS.books) || (list.length + (Number(COUNTS.uluma) || 0)))} كتابًا — يُعرض ${M.fmt(shown.length + uHits.length)} الآن، و«المزيد» يكمل.`
     : `${M.fmt(list.length)} كتابًا` + (list.length > shown.length ? ` — يُعرض ${M.fmt(shown.length)}` : '');
   const mw = document.getElementById('more');
   const remainLib = Math.max(0, list.length - shown.length);
