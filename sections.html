@@ -38,14 +38,13 @@ document.getElementById('secGrid').innerHTML = '<div class="small muted">جار�
   let c = {};
   try { c = await (await fetch('data/counts.json')).json(); } catch (e) {}
   const items = [
-    { href: 'uluma.html',        t: 'كتب العلماء',      d: 'كتب العلماء والفقهاء والمحدّثين، تحت كل مؤلف كتبه', n: c.uluma, u: 'كتابًا', ic: 'pages' },
+    { href: 'books.html',        t: 'كل الكتب',         d: 'كل ما يُقرأ داخل المنصة: القرآن وعلومه، الحديث، الخلاصة العلمية، المنوعات، والأعمال الكاملة', n: c.books, u: 'كتابًا', ic: 'pages' },
+    { href: 'uluma.html',        t: 'كتب العلماء',      d: 'كتب العلماء والفقهاء والمحدّثين، تحت كل مؤلف كتبه', n: c.uluma, u: 'كتابًا', ic: 'book' },
+    { href: 'works.html',        t: 'الأعمال الكاملة',  d: 'الكتب التي تجمع مؤلفًا كاملًا أو سلسلة لمؤلف واحد', n: c.works, u: 'كتابًا', ic: 'layers' },
     { href: 'arba3iniyat.html',  t: 'الأربعينيات',      d: 'أربعون حديثًا في كل كتاب مع شرحها وفوائدها',        n: c.arba3iniyat, u: 'كتابًا', ic: 'book' },
     { href: 'kids.html',         t: 'للصغار والأطفال',  d: 'كتب مصوّرة مبسّطة في العقيدة والآداب والسيرة',      n: c.kids, u: 'كتابًا', ic: 'spark' },
-    { href: 'manawaat.html#mokhtarat', t: 'مختارات',    d: 'كتب منتقاة من المنوعات لفائدة سريعة لغير المتخصص',  n: c.mokhtarat, u: 'كتابًا', ic: 'star' },
     { href: 'manawaat.html',     t: 'منوعات',           d: 'تأصيل وثقافة: مقالات وكتب مختارة في فنون متعددة',  n: c.manawaat, u: 'كتابًا', ic: 'menu' },
-    { href: 'tarefi.html',       t: 'كتب الطريفي',      d: 'تفريغات محاضرات ودروس الشيخ عبد العزيز الطريفي',   n: c.tarefi, u: 'كتابًا', ic: 'user' },
-    { href: 'works.html',        t: 'الأعمال الكاملة',  d: 'أعمال كاملة لمؤلفين في مجالات فكرية وأدبية',        n: c.works, u: 'كتابًا', ic: 'layers' },
-    { href: 'books.html',        t: 'المكتبة الأساسية', d: 'القرآن وعلومه، الحديث، الخلاصة العلمية، منوعات',   n: c.books, u: 'كتابًا', ic: 'pages' },
+    { href: 'manawaat.html#mokhtarat', t: 'مختارات',    d: 'كتب منتقاة من المنوعات لفائدة سريعة لغير المتخصص',  n: c.mokhtarat, u: 'كتابًا', ic: 'star' },
     { href: 'listen.html',       t: 'المسار السماعي',   d: 'ثمانية أقسام صوتية تُشغَّل داخل المنصة',            n: null, u: '', ic: 'head' },
     { href: 'participants.html', t: 'المشاركون',        d: 'إنجازات المشاركين وتقييماتهم وشهاداتهم',            n: null, u: '', ic: 'star' }
   ];

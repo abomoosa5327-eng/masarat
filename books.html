@@ -68,7 +68,7 @@ function countFor(k) {
 function renderChips() {
   const items = M.filterItems(SECTIONS);
   const lead = `<a class="chip2 go" href="uluma.html"><span class="ci">${M.chipIcon('all')}</span><span class="ct">كل كتب العلماء</span><span class="cn">${M.fmt(COUNTS.uluma || 0)}</span></a>` +
-    `<a class="chip2 go" href="tarefi.html"><span class="ci">${M.chipIcon('works')}</span><span class="ct">كتب الطريفي</span><span class="cn">${M.fmt(COUNTS.tarefi || 0)}</span></a>`;
+;
   const chips = items.map(([k, t]) => {
     if (GOTO[k]) return `<a class="chip2 go" href="${GOTO[k]}"><span class="ci">${M.chipIcon(k)}</span><span class="ct">${M.esc(t)}</span><span class="cn">${M.fmt(COUNTS[GOCOUNT[k]] || 0)}</span></a>`;
     const n = countFor(k);
