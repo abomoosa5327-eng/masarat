@@ -284,7 +284,7 @@ document.getElementById('steps').innerHTML = [
 
   document.getElementById('featured').innerHTML = (data.books || []).slice(0, 4).map(b => `
       <a class="bookcard" href="book.html?id=${encodeURIComponent(b.id)}">
-        <div class="thumb"><img loading="lazy" src="${M.coverOf(b)}" alt="${M.esc(b.title)}"></div>
+        <div class="thumb"><img loading="lazy" src="${M.coverOf(b)}" alt="${M.esc(b.title)}" onerror="this.onerror=null;this.src=M.coverSvg(b)"></div>
         <div class="body"><div class="t">${M.esc(b.title)}</div>
           <div class="a">${M.esc(b.author || 'قسم القرآن وعلومه')}</div>
           <div class="meta"><span>${M.fmt(b.pages)} صفحة</span><span class="pill">اقرأ</span></div></div>

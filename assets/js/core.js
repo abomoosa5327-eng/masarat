@@ -118,7 +118,70 @@ const M = (() => {
     })));
   }
 
-  const coverOf = b => (b && b.cover) ? b.cover : ((b && b.arch && b.arch.id) ? `https://archive.org/download/${b.arch.id}/page/n0_w600.jpg` : '');
+  /* أغلفة تصميمية للكتب التي لا غلاف لها: لون القسم + العنوان + المؤلف */
+  const SECSTYLE = {
+    kids:        ['#0E6E5C', '#0A4F42', 'للصغار والأطفال'],
+    arba3iniyat: ['#7A4416', '#4E2A0C', 'الأربعينيات'],
+    manawaat:    ['#2C4A7C', '#1B3055', 'منوعات'],
+    uluma:       ['#0C4D97', '#072F5F', 'كتب العلماء'],
+    quran:       ['#0C4D97', '#072F5F', 'القرآن وعلومه'],
+    hadith:      ['#155E4B', '#0B3A2E', 'الحديث وعلومه'],
+    kholasa:     ['#5B3A7A', '#3B2452', 'الخلاصة العلمية'],
+    works:       ['#8A5A12', '#5C3A08', 'الأعمال الكاملة'],
+    mine:        ['#43506B', '#2A3345', 'مقرءاتي الخاصة']
+  };
+  function wrapTitle(t, maxChars) {
+    const words = String(t || '').replace(/\s+/g, ' ').trim().split(' ');
+    const lines = [];
+    let cur = '';
+    for (const w of words) {
+      if (!cur) { cur = w; continue; }
+      if ((cur + ' ' + w).length <= maxChars) cur += ' ' + w;
+      else { lines.push(cur); cur = w; }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  function coverSvg(b) {
+    b = b || {};
+    const sec = SECSTYLE[b.section || b.sec] || ['#43506B', '#2A3345', 'مسارين'];
+    const title = String(b.title || b.t || 'كتاب').trim();
+    const author = String(b.author || b.a || '').trim();
+    let fs = 42, lines = [];
+    for (const f of [42, 36, 31, 27, 23]) {
+      fs = f;
+      lines = wrapTitle(title, Math.floor(500 / (f * 0.56)));
+      if (lines.length <= 4) break;
+    }
+    if (lines.length > 4) { lines = lines.slice(0, 4); lines[3] = lines[3].replace(/.{2}$/, '') + '…'; }
+    const lh = Math.round(fs * 1.5);
+    const blockH = lines.length * lh;
+    const startY = 400 - Math.round(blockH / 2) + fs;
+    const titleTspans = lines.map((l, i) =>
+      `<tspan x="300" y="${startY + i * lh}">${esc(l)}</tspan>`).join('');
+    const authorLine = author
+      ? `<text x="300" y="${Math.min(740, startY + blockH + 58)}" text-anchor="middle" font-family="serif" font-size="26" fill="#EBD9A8">${esc(author.slice(0, 42))}</text>`
+      : '';
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="${sec[0]}"/><stop offset="1" stop-color="${sec[1]}"/></linearGradient></defs>
+<rect width="600" height="800" fill="url(#g)"/>
+<rect x="26" y="26" width="548" height="748" fill="none" stroke="#C09A55" stroke-width="2" opacity=".55"/>
+<rect x="40" y="40" width="520" height="720" fill="none" stroke="#FFFFFF" stroke-width="1" opacity=".18"/>
+<text x="300" y="108" text-anchor="middle" font-family="serif" font-size="24" fill="#EBD9A8" letter-spacing="2">${esc(sec[2])}</text>
+<line x1="230" y1="132" x2="370" y2="132" stroke="#C09A55" stroke-width="2" opacity=".7"/>
+<text text-anchor="middle" font-family="serif" font-weight="700" font-size="${fs}" fill="#FFFFFF">${titleTspans}</text>
+${authorLine}
+<text x="300" y="756" text-anchor="middle" font-family="serif" font-size="19" fill="#FFFFFF" opacity=".72">مسارين</text>
+</svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+  const coverOf = b => {
+    if (!b) return coverSvg({});
+    if (b.cover) return b.cover;
+    if (b.nc) return coverSvg(b);
+    return (b.arch && b.arch.id) ? `https://archive.org/download/${b.arch.id}/page/n0_w600.jpg` : coverSvg(b);
+  };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = n => new Intl.NumberFormat('en-US').format(n || 0);
   const fmtDate = iso => { const d = new Date(iso); return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`; };
@@ -183,7 +246,7 @@ const M = (() => {
     return items.map(([k, t]) =>
       `<button class="chip2${active === k ? ' active' : ''}" data-f="${k}"><span class="ci">${chipIcon(k)}</span><span class="ct">${esc(t)}</span></button>`).join('');
   }
-  return { load, save, dayKey, startOfWeek, sums, bump, bookState, pagesTotal, markPage, addCert, name, setName, initials, avatar, setAvatar, shortName, avatarHtml, customs, customById, addCustom, updateCustom, delCustom, allBooks, coverOf, esc, fmt, fmtDate, fmtDur, arCount, arHours, arMinutes, code, filterItems, chipsHtml, chipIcon, emptyState };
+  return { load, save, dayKey, startOfWeek, sums, bump, bookState, pagesTotal, markPage, addCert, name, setName, initials, avatar, setAvatar, shortName, avatarHtml, customs, customById, addCustom, updateCustom, delCustom, allBooks, coverOf, coverSvg, esc, fmt, fmtDate, fmtDur, arCount, arHours, arMinutes, code, filterItems, chipsHtml, chipIcon, emptyState };
 })();
 
 /* أيقونات SVG */
@@ -392,9 +455,41 @@ function openProfile() {
   }
 })();
 
-/* تسجيل عامل الخدمة: تثبيت على الجهاز وعمل بلا اتصال */
+/* تسجيل عامل الخدمة: تثبيت على الجهاز، عمل بلا اتصال، وتنبيه عند وجود تحديث */
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+  window.addEventListener('load', async () => {
+    try {
+      const reg = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+      let reloading = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (reloading) return;
+        reloading = true;
+        location.reload();
+      });
+      function showUpdate(worker) {
+        if (document.getElementById('swUpdateBar') || !worker) return;
+        const bar = document.createElement('div');
+        bar.id = 'swUpdateBar';
+        bar.dir = 'rtl';
+        bar.style.cssText = 'position:fixed;inset-inline:0;bottom:0;z-index:99999;background:#0C4D97;color:#fff;display:flex;gap:12px;align-items:center;justify-content:center;padding:12px 16px;font-family:inherit;font-size:15px;box-shadow:0 -2px 12px rgba(0,0,0,.18)';
+        bar.innerHTML = '<span>في تحديث للتطبيق — اضغط تحديث الآن.</span>';
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = 'تحديث الآن';
+        b.style.cssText = 'background:#C09A55;color:#fff;border:0;border-radius:8px;padding:8px 16px;font:inherit;cursor:pointer';
+        b.onclick = () => { worker.postMessage({ type: 'SKIP_WAITING' }); b.disabled = true; b.textContent = 'جارٍ التحديث…'; };
+        bar.appendChild(b);
+        document.body.appendChild(bar);
+      }
+      if (reg.waiting && navigator.serviceWorker.controller) showUpdate(reg.waiting);
+      reg.addEventListener('updatefound', () => {
+        const nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener('statechange', () => {
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) showUpdate(nw);
+        });
+      });
+      reg.update().catch(() => {});
+    } catch (e) {}
   });
 }
