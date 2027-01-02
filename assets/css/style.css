@@ -296,8 +296,12 @@ footer.site .copy{border-top:1px solid var(--line);margin-top:26px;padding-top:1
   .nav{margin-inline-start:auto}
   .nav a{display:none}
   .who.mobi{display:none}
-  .who{display:flex;padding:4px 10px 4px 4px;gap:6px;margin-inline-start:4px}
-  .who .whoname{display:inline-block;font-size:12.5px;font-weight:600;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .topbar .wrap{gap:10px;min-width:0}
+  .brand{min-width:0;flex:0 0 auto}
+  .brandtxt{min-width:0;overflow:hidden}
+  .nav{min-width:0;flex-shrink:1}
+  .who{display:flex;padding:4px 10px 4px 4px;gap:6px;margin-inline-start:4px;min-width:0;max-width:44vw}
+  .who .whoname{display:inline-block;font-size:12.5px;font-weight:600;max-width:min(96px,24vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
   .who.mobi .avatar{width:34px;height:34px}
   .tabbar{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:70;background:rgba(255,255,255,.97);
     backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
@@ -658,7 +662,7 @@ footer.site .fbadge:focus-visible{outline:2px solid #F0C24B;outline-offset:3px}
 .lt-body{position:relative;z-index:1;text-align:center;padding:2px 6px 0}
 .lt-attr{margin:0 0 4px;font-size:12.5px;font-weight:800;letter-spacing:.2px}
 .lt-q{margin:6px 0 8px;font-family:var(--serif);font-size:19.5px;line-height:1.8;font-weight:700}
-.lt-foot{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:2px;padding-inline-end:44px;padding-inline-start:8px}
+.lt-foot{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:2px;padding-inline:52px}
 .lt-src{font-size:12.5px;font-weight:800}
 .lt-dots{display:inline-flex;gap:4px}
 .lt-dots i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.3}
