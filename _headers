@@ -1,0 +1,14 @@
+/data/*
+  Cache-Control: public, max-age=600, must-revalidate
+
+/data/uluma/*
+  Cache-Control: public, max-age=86400
+
+/assets/*
+  Cache-Control: public, max-age=86400
+
+/sw.js
+  Cache-Control: no-cache
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate

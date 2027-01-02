@@ -290,6 +290,7 @@ function paintChrome(active) {
   const nav = [
     ['index.html', 'الرئيسية', 'home', 'book'],
     ['books.html', 'المكتبة', 'books', 'pages'],
+    ['sections.html', 'الأقسام', 'sec', 'menu'],
     ['ask.html', 'اسألني', 'ask', 'search'],
     ['listen.html', 'المسار السماعي', 'listen', 'head'],
     ['achievements.html', 'إنجازاتي', 'ach', 'cert']

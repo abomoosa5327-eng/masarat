@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أقسام الموقع — مسارين</title>
+<meta name="theme-color" content="#003595">
+<link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://archive.org" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<script src="assets/js/core.js"></script>
+
+<section class="bookhero" style="padding:40px 0 26px">
+  <div class="wrap" style="grid-template-columns:1fr">
+    <div>
+      <span class="kicker">خريطة الموقع</span>
+      <h1>أقسام مسارين</h1>
+      <p style="color:var(--slate);max-width:70ch;margin:0">كل أقسام المنصة في صفحة واحدة، بعدد الكتب الحقيقي في كل قسم. اختر قسمًا لتتصفّحه، وكل كتاب يُقرأ داخل المنصة.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="wrap">
+    <div class="grid c3" id="secGrid"></div>
+  </div>
+</section>
+
+<script>
+paintChrome('sec');
+document.getElementById('secGrid').innerHTML = '<div class="small muted">جارٍ التحميل…</div>';
+(async () => {
+  let c = {};
+  try { c = await (await fetch('data/counts.json')).json(); } catch (e) {}
+  const items = [
+    { href: 'uluma.html',        t: 'كتب العلماء',      d: 'كتب العلماء والفقهاء والمحدّثين، تحت كل مؤلف كتبه', n: c.uluma, u: 'كتابًا', ic: 'pages' },
+    { href: 'arba3iniyat.html',  t: 'الأربعينيات',      d: 'أربعون حديثًا في كل كتاب مع شرحها وفوائدها',        n: c.arba3iniyat, u: 'كتابًا', ic: 'book' },
+    { href: 'kids.html',         t: 'للصغار والأطفال',  d: 'كتب مصوّرة مبسّطة في العقيدة والآداب والسيرة',      n: c.kids, u: 'كتابًا', ic: 'spark' },
+    { href: 'manawaat.html#mokhtarat', t: 'مختارات',    d: 'كتب منتقاة من المنوعات لفائدة سريعة لغير المتخصص',  n: c.mokhtarat, u: 'كتابًا', ic: 'star' },
+    { href: 'manawaat.html',     t: 'منوعات',           d: 'تأصيل وثقافة: مقالات وكتب مختارة في فنون متعددة',  n: c.manawaat, u: 'كتابًا', ic: 'menu' },
+    { href: 'tarefi.html',       t: 'كتب الطريفي',      d: 'تفريغات محاضرات ودروس الشيخ عبد العزيز الطريفي',   n: c.tarefi, u: 'كتابًا', ic: 'user' },
+    { href: 'works.html',        t: 'الأعمال الكاملة',  d: 'أعمال كاملة لمؤلفين في مجالات فكرية وأدبية',        n: c.works, u: 'كتابًا', ic: 'layers' },
+    { href: 'books.html',        t: 'المكتبة الأساسية', d: 'القرآن وعلومه، الحديث، الخلاصة العلمية، منوعات',   n: c.books, u: 'كتابًا', ic: 'pages' },
+    { href: 'listen.html',       t: 'المسار السماعي',   d: 'ثمانية أقسام صوتية تُشغَّل داخل المنصة',            n: null, u: '', ic: 'head' },
+    { href: 'participants.html', t: 'المشاركون',        d: 'إنجازات المشاركين وتقييماتهم وشهاداتهم',            n: null, u: '', ic: 'star' }
+  ];
+  document.getElementById('secGrid').innerHTML = items.map(x => `
+    <a class="card" href="${x.href}" style="text-decoration:none">
+      <div class="ic">${icon(x.ic || 'book')}</div>
+      <h3>${M.esc(x.t)}</h3>
+      <p class="small muted">${M.esc(x.d)}</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:8px">
+        <span class="pill">${x.n == null ? 'مفتوح' : M.fmt(x.n) + ' ' + x.u}</span>
+        <span class="btn sm ghost">تصفّح</span>
+      </div>
+    </a>`).join('');
+})();
+</script>
+</body>
+</html>
