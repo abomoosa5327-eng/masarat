@@ -476,12 +476,12 @@
     renderTiles(); renderSuggest(); renderLog(); renderRatings(); bindAdd();
     const m = location.hash.match(/^#i=(.+)$/);
     const sm = location.hash.match(/^#s=([a-z]+)$/);
-    if (m) openItem(decodeURIComponent(m[1]));
+    if (m) { openItem(decodeURIComponent(m[1])); setTimeout(() => $('#panelSec').scrollIntoView({ block: 'start' }), 120); }
     else if (sm) { openSection(sm[1], true); }
     else if (location.hash === '#sections') document.getElementById('tilesSec').scrollIntoView({ behavior: 'smooth' });
     window.addEventListener('hashchange', () => {
       const h = location.hash.match(/^#i=(.+)$/);
-      if (h) openItem(decodeURIComponent(h[1]));
+      if (h) { openItem(decodeURIComponent(h[1])); setTimeout(() => $('#panelSec').scrollIntoView({ block: 'start' }), 120); }
     });
     window.addEventListener('beforeunload', () => { if (P && CUR) persist(true); });
     document.addEventListener('visibilitychange', () => { if (document.hidden && P && CUR) persist(true); });
