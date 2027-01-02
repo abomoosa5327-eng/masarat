@@ -3,7 +3,9 @@ import { json, totals } from './_utils.js';
 
 export async function onRequestGet({ request, env }) {
   const u = String(new URL(request.url).searchParams.get('u') || '').trim().toLowerCase();
-  if (!/^[a-z0-9_.-]{3,32}$/.test(u)) return json({ ok: false, error: 'bad_user' }, 400);
+  // الحساب قد يكون باسم مستخدم أو ببريد إلكتروني (التسجيل بالبريد يجعل البريد هو الاسم)
+  const okUser = /^[a-z0-9_.-]{3,32}$/.test(u) || /^[a-z0-9._%+-]{1,64}@[a-z0-9.-]{1,64}\.[a-z]{2,12}$/.test(u);
+  if (!okUser) return json({ ok: false, error: 'bad_user' }, 400);
   const row = await env.DB.prepare('SELECT id, username, name, created_at FROM users WHERE username_lc = ?').bind(u).first();
   if (!row) return json({ ok: false, error: 'not_found' }, 404);
   let state = {};
