@@ -72,7 +72,7 @@ function renderChips() {
   const chips = items.map(([k, t]) => {
     if (GOTO[k]) return `<a class="chip2 go" href="${GOTO[k]}"><span class="ci">${M.chipIcon(k)}</span><span class="ct">${M.esc(t)}</span><span class="cn">${M.fmt(COUNTS[GOCOUNT[k]] || 0)}</span></a>`;
     const n = countFor(k);
-    if (!n && k !== 'mine') return '';
+    if (!n) return '';
     return `<button class="chip2${FILTER === k ? ' active' : ''}" data-f="${k}"><span class="ci">${M.chipIcon(k)}</span><span class="ct">${M.esc(t)}</span><span class="cn">${M.fmt(n)}</span></button>`;
   }).join('');
   document.getElementById('chips').innerHTML = lead + chips;
