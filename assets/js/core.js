@@ -489,6 +489,13 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
           if (nw.state === 'installed' && navigator.serviceWorker.controller) showUpdate(nw);
         });
       });
+      // فحص دوري: قد تكون النسخة الجديدة جاهزة قبل تركيب المستمع
+      setInterval(() => {
+        if (reg.waiting && navigator.serviceWorker.controller) showUpdate(reg.waiting);
+      }, 4000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && reg.waiting && navigator.serviceWorker.controller) showUpdate(reg.waiting);
+      });
       reg.update().catch(() => {});
     } catch (e) {}
   });
