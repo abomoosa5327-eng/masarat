@@ -128,7 +128,8 @@ const M = (() => {
     hadith:      ['#155E4B', '#0B3A2E', 'الحديث وعلومه'],
     kholasa:     ['#5B3A7A', '#3B2452', 'الخلاصة العلمية'],
     works:       ['#8A5A12', '#5C3A08', 'الأعمال الكاملة'],
-    mine:        ['#43506B', '#2A3345', 'مقرءاتي الخاصة']
+    mine:        ['#43506B', '#2A3345', 'مقرءاتي الخاصة'],
+    tarefi:      ['#123E5C', '#0A2438', 'كتب الطريفي']
   };
   function wrapTitle(t, maxChars) {
     const words = String(t || '').replace(/\s+/g, ' ').trim().split(' ');

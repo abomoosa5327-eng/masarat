@@ -60,7 +60,7 @@ function render() {
 (async () => {
   try {
     const d = await (await fetch('data/tarefi.json')).json();
-    ALL = (d.books || []).map(b => ({ id: b.id, title: b.t, author: b.a, pages: b.p || 0, arch: { id: b.arch }, nc: b.nc }));
+    ALL = (d.books || []).map(b => ({ id: b.id, title: b.t, author: b.a, pages: b.p || 0, section: b.section || 'tarefi', arch: { id: b.arch }, nc: b.nc }));
   } catch (e) {}
   document.getElementById('q').addEventListener('input', () => { LIMIT = 6; render(); });
   document.getElementById('moreBtn').onclick = () => { LIMIT += 6; render(); };
