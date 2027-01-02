@@ -273,6 +273,7 @@ const ICONS = {
   head: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13.5" width="4.5" height="7" rx="2"/><rect x="17" y="13.5" width="4.5" height="7" rx="2"/>',
   cert: '<circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5 7 22l5-2.5L17 22l-1.5-8.5"/>',
   check: '<path d="m4 12.5 5 5L20 6.5"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h3M8 17h6"/>',
   medal: '<circle cx="12" cy="9" r="6"/><path d="m9 14.5-1.6 6.5 4.6-2.6 4.6 2.6L15 14.5"/><path d="m9.6 9 1.7 1.7L14.8 7"/>',
   star: '<path d="m12 3.6 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.8l5.9-.9z"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
@@ -308,7 +309,7 @@ function paintChrome(active, opts) {
   const planCta = (opts && opts.plan) ? `
   <section class="plan-cta" style="padding:30px 0 6px">
     <div class="wrap" style="text-align:center">
-      <a class="btn plan-btn" href="mokhatat.html" style="font-size:17px;padding:16px 30px;border-radius:999px;box-shadow:0 10px 24px rgba(16,32,64,.16)">احصل على خطتك الشهرية ✅</a>
+      <a class="btn plan-btn" href="mokhatat.html"><span class="pb-ic">${icon('cal')}</span><span class="pb-t">احصل على خطتك الشهرية</span></a>
       <p class="small muted" style="margin:10px 0 0">لوحة تخطيط ومتابعة شهرية جاهزة للطباعة — نموذج مطبوع بمثال، ونموذج فارغ تكتب عليه بالقلم.</p>
     </div>
   </section>` : '';
