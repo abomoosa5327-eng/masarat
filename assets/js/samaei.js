@@ -796,7 +796,13 @@
     else if (location.hash === '#sections') document.getElementById('tilesSec').scrollIntoView({ behavior: 'smooth' });
     window.addEventListener('hashchange', () => {
       const h = location.hash.match(/^#i=(.+)$/);
-      if (h) { openItem(decodeURIComponent(h[1])); setTimeout(() => $('#panelSec').scrollIntoView({ block: 'start' }), 120); }
+      if (h) { openItem(decodeURIComponent(h[1])); setTimeout(() => $('#panelSec').scrollIntoView({ block: 'start' }), 120); return; }
+      const g2 = location.hash.match(/^#g=(.+)$/);
+      if (g2) {
+        const hit = byId(decodeURIComponent(g2[1]));
+        if (hit && hit.item.kids) openGroup(hit.item);
+        else if (hit && hit.item.type === 'list') openSoon(hit.item, hit.sec);
+      }
     });
     window.addEventListener('beforeunload', () => { if (P && CUR) persist(true); });
     document.addEventListener('visibilitychange', () => { if (document.hidden && P && CUR) persist(true); });
