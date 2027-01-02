@@ -349,7 +349,7 @@ function paintUluma(BOOK) {
     const rec = await pgOf(BOOK.id);
     if (rec && rec.i) { BOOK.pg = rec.i; if (rec.n) BOOK.pages = rec.n; }
     if (rec && rec.l) { BOOK.lin = rec.l; }
-    if (rec && rec.s) { BOOK.sp = rec; BOOK.pages = rec.n || BOOK.pages; }
+    if (rec && (rec.s || rec.pg)) { BOOK.sp = rec; BOOK.pages = rec.n || BOOK.pages; }
   }
   if (BOOK.uluma && !BOOK.pages && !BOOK.pg) { paintUluma(BOOK); return; }
   if (!BOOK.custom) BOOK = Object.assign({}, BOOK, { bundle: BOOK.bundle || 0 });
