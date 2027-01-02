@@ -150,6 +150,9 @@ p{margin:0 0 1em}
 .stat .k{font-size:13.5px;color:var(--slate)}
 .stat .v{font-family:var(--display);font-size:34px;color:var(--blue-82);line-height:1.2;margin-top:4px}
 .stat .u{font-size:12.5px;color:var(--slate)}
+.stat .v,.stat .u,.stat .tiny{white-space:nowrap}
+.stat .v .un{font-family:var(--font);font-size:15px;font-weight:600;margin-inline-start:4px}
+@media (max-width:640px){.stat{padding:16px 14px}.stat .v{font-size:24px}.stat .v .un{font-size:12px;margin-inline-start:3px}.stat .u{font-size:11.5px}.stat .tiny{font-size:10.5px}}
 .stat.gold{background:linear-gradient(180deg,#FFFDF7,#FBF4E4);border-color:#EFE0BE}
 
 /* مكتبة */
