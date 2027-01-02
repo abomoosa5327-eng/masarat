@@ -284,7 +284,14 @@ function starRow(n, cls = 'stars-static') {
 }
 
 /* الترويسة والتذييل وشريط التنقل السفلي */
-function paintChrome(active) {
+function paintChrome(active, opts) {
+  const planCta = (opts && opts.plan) ? `
+  <section class="plan-cta" style="padding:30px 0 6px">
+    <div class="wrap" style="text-align:center">
+      <a class="btn plan-btn" href="mokhatat.html" style="font-size:17px;padding:16px 30px;border-radius:999px;box-shadow:0 10px 24px rgba(16,32,64,.16)">احصل على خطتك الشهرية ✅</a>
+      <p class="small muted" style="margin:10px 0 0">لوحة تخطيط ومتابعة شهرية جاهزة للطباعة — نموذج مطبوع بمثال، ونموذج فارغ تكتب عليه بالقلم.</p>
+    </div>
+  </section>` : '';
   const nav = [
     ['index.html', 'الرئيسية', 'home', 'book'],
     ['books.html', 'المكتبة', 'books', 'pages'],
@@ -325,7 +332,7 @@ function paintChrome(active) {
       </div>
       <a class="btn" href="https://t.me/dgegtyn/15" target="_blank" rel="noopener">افتح القناة</a>
     </div>
-  </section>
+  </section>${planCta}
   <footer class="site"><div class="wrap">
     <div class="fcol">
       <div class="fbrand"><img class="brandmark-img sm" src="assets/img/logo.png" alt="مسارين"><b>مسارين</b></div>
