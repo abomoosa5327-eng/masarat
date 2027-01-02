@@ -11,7 +11,7 @@ export async function onRequestGet({ request, env }) {
   const u = await currentUser(request, env);
   if (!u) return json({ ok: false }, 401);
   const state = await load(env, u.id);
-  state.profile = { name: u.name };
+  state.profile = Object.assign({}, state.profile || {}, { name: u.name });
   return json({ ok: true, user: { id: u.id, name: u.name, username: u.username, pub: await pubToken(env, u.id) }, state });
 }
 
@@ -24,7 +24,7 @@ export async function onRequestPut({ request, env }) {
   if (!state || typeof state !== 'object') return json({ ok: false, message: 'bad_state' }, 400);
   if (JSON.stringify(state).length > 900000) return json({ ok: false, message: 'too_large' }, 413);
 
-  state.profile = { name: u.name };
+  state.profile = Object.assign({}, state.profile || {}, { name: u.name });
   const t = totals(state);
   await env.DB.prepare(
     'INSERT INTO state (user_id, json, pages, minutes, certs_count, updated_at) VALUES (?, ?, ?, ?, ?, ?) ' +
