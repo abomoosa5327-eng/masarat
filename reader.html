@@ -60,6 +60,11 @@ document.getElementById('backIcon').innerHTML = icon('arrowR');
 const box = () => document.getElementById('pagebox');
 /* ——— وضع PDF داخل الموقع (للكتب التي لا تتوفر لها صور صفحات) ——— */
 let PDFDOC = null, PDFLOADING = null, PDFMODE = false;
+let PGMAP = null;
+async function pgOf(id) {
+  if (!PGMAP) { try { PGMAP = await (await fetch('data/pg.json')).json(); } catch (e) { PGMAP = {}; } }
+  return PGMAP[id] || null;
+}
 const pdfUrl = () => '/pdf?u=' + encodeURIComponent('https://archive.org/download/' + BOOK.arch.id + '/book.pdf');
 async function loadPdf() {
   if (PDFDOC) return PDFDOC;
@@ -109,7 +114,9 @@ async function renderPdfPage() {
 function bundleSrc(i) { return `books/${BOOK.id}/b-${String(i).padStart(4, '0')}.webp`; }
 const plainSrc = p => `books/${BOOK.id}/p-${String(p).padStart(4, '0')}.${BOOK.ext || 'webp'}`;
 /* ——— قراءة من أرشيف الإنترنت (بدون روابط تحميل، وداخل المنصة) ——— */
-const archSrc = p => `https://archive.org/download/${BOOK.arch.id}/page/n${p - 1}_w1200.jpg`;
+const archSrc = p => BOOK.pg
+  ? `https://archive.org/download/${BOOK.pg}/pages/n${String(p).padStart(4, '0')}.webp`
+  : `https://archive.org/download/${BOOK.arch.id}/page/n${p - 1}_w1200.jpg`;
 function paintArch() {
   const el = box();
   if (!el) return;
@@ -254,7 +261,7 @@ function paintUluma(BOOK) {
       const k = (h >>> 0) % 16;
       const u = await (await fetch('data/uluma/m-' + k + '.json')).json();
       const b = u[slug];
-      if (b) { BOOK = { id: slug, title: b[0], author: b[1], pages: b[2] || 0, txt: !!b[4], uluma: true, tp: b[5], arch: { id: b[3], file: 'book.pdf' } }; }
+      if (b) { BOOK = { id: slug, title: b[0], author: b[1], pages: b[2] || 0, txt: !!b[4], uluma: true, tp: b[5], arch: { id: b[3], file: 'book.pdf' }, pg: b[6] || null }; }
     } catch (e) {}
   }
   if (!BOOK) {
@@ -275,7 +282,11 @@ function paintUluma(BOOK) {
     } catch (e) {}
   }
   if (!BOOK) { document.getElementById('bTitle').textContent = 'الكتاب غير موجود'; return; }
-  if (BOOK.uluma && !BOOK.pages) { paintUluma(BOOK); return; }
+  if (BOOK.arch && BOOK.arch.id) {
+    const rec = await pgOf(BOOK.id);
+    if (rec && rec.i) { BOOK.pg = rec.i; if (rec.n) BOOK.pages = rec.n; }
+  }
+  if (BOOK.uluma && !BOOK.pages && !BOOK.pg) { paintUluma(BOOK); return; }
   if (!BOOK.custom) BOOK = Object.assign({}, BOOK, { bundle: BOOK.bundle || 0 });
   B = BOOK.bundle || 8;
   document.title = BOOK.title + ' — مسارين';
