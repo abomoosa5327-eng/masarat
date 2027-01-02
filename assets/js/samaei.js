@@ -37,6 +37,13 @@
   }
   const statusOf = r => !r || !r.pct ? 'new' : (r.pct >= 100 ? 'done' : 'live');
   const statusTxt = st => st === 'done' ? 'مكتملة' : st === 'live' ? 'قيد الاستماع' : 'لم تبدأ';
+  const fmtPct = v => { v = Number(v) || 0; return (v >= 10 ? Math.round(v) : Math.round(v * 10) / 10) + '%'; };
+  const fmtClock = sec => {
+    sec = Math.max(0, Math.round(Number(sec) || 0));
+    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s2 = sec % 60;
+    const p = n => String(n).padStart(2, '0');
+    return h ? `${h}:${p(m)}:${p(s2)}` : `${m}:${p(s2)}`;
+  };
   function speakerOf(it) {
     let a = String(it.author || '').trim();
     if (!a) return '';
@@ -193,8 +200,9 @@
              <a class="btn" href="${altHref}" target="_blank" rel="noopener">${altTxt}</a></div>`
           : `<div class="pl-frame"><div id="ytHost"></div></div>
            <div class="pl-state">
-             <div class="pl-bar"><i id="plBar" style="width:${r.pct}%"></i></div>
-             <div class="pl-meta"><span id="plPct">${r.pct}%</span><span id="plStat">${statusTxt(statusOf(r))}</span>
+             <div class="pl-bar"><i id="plBar" style="width:${(() => { const v = Number(r.pctX != null ? r.pctX : r.pct) || 0; return v > 0 ? Math.max(1.5, v) : 0; })()}%"></i></div>
+             <div class="pl-meta"><span id="plPct">${fmtPct(r.pctX != null ? r.pctX : r.pct)}</span><span id="plStat">${statusTxt(statusOf(r))}</span>
+               <span class="pl-watch" id="plWatch">${r.iw ? `سُمع ${fmtClock(r.iw)} من ${fmtClock(r.dur)}` : 'لم يُسمع منه شيء بعد'}</span>
                <button class="btn sm ghost" id="rateBtn" type="button">${icon('star')} قيّم</button>
              </div>
              <p class="pl-note">${icon('check')} يُقاس التقدّم بزمن مشاهدتك الفعلي: التقديم اليدوي أو السحب على الشريط لا يُحتسب، ولا يكتمل المقطع إلا بمشاهدته حتى نهايته.</p>
@@ -268,6 +276,15 @@
   function startTick() { stopTick(); ticker = setInterval(persist, 1000); }
   function stopTick() { if (ticker) { clearInterval(ticker); ticker = null; } }
 
+  function paintProgress(pctX, st, iw, dur) {
+    const bar = document.getElementById('plBar'), pctEl = document.getElementById('plPct'),
+      statEl = document.getElementById('plStat'), watchEl = document.getElementById('plWatch');
+    const v = Math.max(0, Math.min(100, Number(pctX) || 0));
+    if (bar) bar.style.width = (v > 0 ? Math.max(1.5, v) : 0) + '%';
+    if (pctEl) pctEl.textContent = fmtPct(v);
+    if (statEl) statEl.textContent = statusTxt(st);
+    if (watchEl && dur) watchEl.textContent = `سُمع ${fmtClock(iw)} من ${fmtClock(dur)}`;
+  }
   function persist(force, atEnd) {
     if (!P || !CUR) return;
     let t = 0, d = 0, idx = 0;
@@ -304,16 +321,16 @@
     if (isPL) raw = Math.round((Math.min(TOTAL, dc + (d ? Math.min(1, iw / d) : 0)) / TOTAL) * 100);
     else raw = Math.round(Math.min(1, d ? iw / d : 0) * 100);
     const pct = finished ? 100 : Math.min(99, Math.max(Number(prev.pct) || 0, raw));
+    const pctX = finished ? 100 : (isPL
+      ? Math.min(99, (Math.min(TOTAL, dc + (d ? Math.min(1, iw / d) : 0)) / TOTAL) * 100)
+      : Math.min(99, d ? (iw / d) * 100 : 0));
     const watched = (Number(prev.watched) || 0) + gained;
     const st = finished ? 'done' : pct > 0 ? 'live' : 'new';
     const r = put(CUR.id, {
-      pct, pos: t >= 2 ? Math.round(t) : (prev.pos || 0), dur: Math.round(d), idx, watched,
+      pct, pctX: Math.round(pctX * 10) / 10, pos: t >= 2 ? Math.round(t) : (prev.pos || 0), dur: Math.round(d), idx, watched,
       iw: Math.round(iw), dc, status: st, updated: Date.now()
     }, { title: CUR.title, sec: CURSEC, type: CUR.type, minutes: Math.round(d / 60) });
-    const bar = document.getElementById('plBar'), pctEl = document.getElementById('plPct'), statEl = document.getElementById('plStat');
-    if (bar) bar.style.width = pct + '%';
-    if (pctEl) pctEl.textContent = pct + '%';
-    if (statEl) statEl.textContent = statusTxt(st);
+    paintProgress(pctX, st, iw, d);
     if (st === 'done' && prev.status !== 'done') onDone(CUR, r);
     flush(!!force);
     if (force) renderLog();
