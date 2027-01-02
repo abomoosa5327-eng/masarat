@@ -83,7 +83,7 @@ function paintStars() {
   const covEl = document.getElementById('cover');
   covEl.onerror = () => { covEl.onerror = null; covEl.src = M.coverSvg(BOOK); };
   covEl.src = M.coverOf(BOOK);
-  document.getElementById('by').textContent = (BOOK.subtitle ? BOOK.subtitle + ' · ' : '') + (BOOK.author || 'قسم القرآن وعلومه');
+  document.getElementById('by').textContent = [BOOK.subtitle, BOOK.author].filter(Boolean).join(' · ') || (SECTIONS.find(x => x.id === BOOK.section) || {}).title || '';
   const sec = SECTIONS.find(s => s.id === BOOK.section);
   document.getElementById('sect').textContent = sec ? sec.title : 'المكتبة';
   if (BOOK.collection) {

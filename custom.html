@@ -44,7 +44,7 @@ function render() {
         ${read >= b.pages ? '<span class="pill ok onThumb">مكتمل</span>' : '<span class="pill lilac onThumb">كتابي</span>'}</div>
       <div class="body">
         <div class="t">${M.esc(b.title)}</div>
-        <div class="a">${M.esc(b.author || 'بدون مؤلف')}</div>
+        ${b.author ? `<div class="a">${M.esc(b.author)}</div>` : ``}
         <div class="bar" style="margin-top:8px"><i style="width:${pct}%"></i></div>
         <div class="meta"><span>${M.fmt(read)} من ${M.fmt(b.pages)}</span><span>${pct}%</span></div>
         <div style="display:flex;gap:8px;margin-top:10px">
