@@ -65,7 +65,7 @@ document.getElementById('backIcon').innerHTML = icon('arrowR');
 const box = () => document.getElementById('pagebox');
 /* ——— وضع PDF داخل الموقع (للكتب التي لا تتوفر لها صور صفحات) ——— */
 let PDFDOC = null, PDFLOADING = null, PDFMODE = false;
-let PGMAP_P = null;   /* يُطلب مبكرًا بالتوازي مع بقية البيانات */
+const PGMAP_P = fetch('data/pg.json').then(r => r.json()).catch(() => ({}));  /* يبدأ فورًا بالتوازي مع books.json */
 let FIRST_IMG_P = null;  /* صورة الصفحة الأولى تُطلب فور وصول الخريطة، بالتوازي مع books.json */
 function prefetchFirst(rec) {
   if (!rec || !rec.first || FIRST_IMG_P) return FIRST_IMG_P;
@@ -117,11 +117,8 @@ async function paintSpriteArch() {
   } catch (e) {}
   paintProgress();
 }
+PGMAP_P.then(m => prefetchFirst(m[slug]));
 function pgOf(id) {
-  if (!PGMAP_P) {
-    PGMAP_P = fetch('data/pg.json').then(r => r.json()).catch(() => ({}));
-    PGMAP_P.then(m => prefetchFirst(m[slug]));
-  }
   return PGMAP_P.then(m => m[id] || null);
 }
 const pdfUrl = () => '/pdf?u=' + encodeURIComponent('https://archive.org/download/' + (BOOK.lin || BOOK.arch.id) + '/book.pdf');
