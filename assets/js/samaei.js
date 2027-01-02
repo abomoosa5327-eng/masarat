@@ -151,8 +151,7 @@
         <p>آخر ${M.fmt(ch.kids.length)} مقطعًا من القناة، تُشغَّل كلها داخل المنصة مع حفظ موضع الاستماع والتقييم.</p></div>
         <span class="pill">${M.fmt(ch.kids.length)} مقطعًا</span></div>
       <div class="sama-list">${ch.kids.map(rowHtml).join('')}</div>
-      <p class="tiny muted" style="margin:14px 0 0">${g.started ? `${M.fmt(g.done)} مكتمل من ${M.fmt(g.total)} · متوسط التقدّم ${g.pct}%` : 'لم تبدأ أي مقطع بعد.'}
-        · <a href="${M.esc(ch.url)}" target="_blank" rel="noopener">افتح القناة على يوتيوب</a></p>
+      <p class="tiny muted" style="margin:14px 0 0">${g.started ? `${M.fmt(g.done)} مكتمل من ${M.fmt(g.total)} · متوسط التقدّم ${g.pct}%` : 'لم تبدأ أي مقطع بعد.'}</p>
     </div>`;
     bindRows('#panel');
     $('#panelSec').hidden = false;
@@ -197,7 +196,6 @@
              <div class="pl-bar"><i id="plBar" style="width:${r.pct}%"></i></div>
              <div class="pl-meta"><span id="plPct">${r.pct}%</span><span id="plStat">${statusTxt(statusOf(r))}</span>
                <button class="btn sm ghost" id="rateBtn" type="button">${icon('star')} قيّم</button>
-               <a class="yt-alt" href="${altHref}" target="_blank" rel="noopener">${altTxt}</a>
              </div>
              <p class="pl-note">${icon('check')} يُقاس التقدّم بزمن مشاهدتك الفعلي: التقديم اليدوي أو السحب على الشريط لا يُحتسب، ولا يكتمل المقطع إلا بمشاهدته حتى نهايته.</p>
            </div>`}
@@ -231,7 +229,10 @@
     loadYT().then(() => {
       const host = document.getElementById('ytHost');
       if (!host) return;
-      if (!(window.YT && window.YT.Player)) { host.innerHTML = '<div class="notice err">تعذّر تحميل مشغّل اليوتيوب. استخدم زر «افتح على يوتيوب».</div>'; return; }
+      if (!(window.YT && window.YT.Player)) {
+        host.innerHTML = '<div class="notice err">تعذّر تحميل المشغّل داخل المنصة. <a class="yt-alt" href="' + M.esc(it.url) + '" target="_blank" rel="noopener">افتح على يوتيوب</a></div>';
+        return;
+      }
       const opts = {
         host: 'https://www.youtube-nocookie.com',
         playerVars: { rel: 0, modestbranding: 1, playsinline: 1, hl: 'ar' },
@@ -295,7 +296,8 @@
       const pd = Number(prev.dur) || 0, pw = Number(prev.iw) || 0;
       if (pd && pw >= pd * 0.97) dc = Math.min(TOTAL, dc + 1);
     }
-    if (atEnd) { iw = Math.max(iw, d); if (isPL) dc = Math.min(TOTAL, dc + 1); }
+    /* الوصول لنهاية المقطع لا يمنح إكمالًا إلا إذا كان معظمه قد سُمع فعلًا — يمنع القفز للنهاية */
+    if (atEnd && d && iw >= d * 0.95) { iw = d; if (isPL) dc = Math.min(TOTAL, dc + 1); }
     const itemDone = d ? iw >= d * 0.97 : false;
     const finished = isPL ? dc >= TOTAL : itemDone;
     let raw;
