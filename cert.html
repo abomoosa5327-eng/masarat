@@ -74,13 +74,8 @@ function hijri(d) {
 }
 const hijriText = d => { const h = hijri(d); return `${h.d} ${HIJRI_MONTHS[Math.max(0, Math.min(11, h.m - 1))]} ${h.y}هـ`; };
 const miladiText = d => `${d.getDate()} ${['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][d.getMonth()]} ${d.getFullYear()}م`;
-const hoursText = min => {
-  min = Math.round(min || 0);
-  const h = Math.floor(min / 60), m = min % 60;
-  if (h && m) return `${h} ساعة و${m} دقيقة`;
-  if (h) return `${h} ${h === 1 ? 'ساعة' : h === 2 ? 'ساعتان' : 'ساعات'}`;
-  return `${m} دقيقة`;
-};
+/* نص المدة بقواعد العدد والمعدود — مصدرها الوحيد M.fmtDur */
+const hoursText = min => M.fmtDur(min);
 
 /* تنظيف العنوان من التكرار: نحذف من العنوان أي مقطع يكرّر اسم المصدر */
 function cleanTitle(title, sub) {

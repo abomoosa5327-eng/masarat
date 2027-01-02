@@ -122,12 +122,22 @@ const M = (() => {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = n => new Intl.NumberFormat('en-US').format(n || 0);
   const fmtDate = iso => { const d = new Date(iso); return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`; };
+  /* قواعد العدد والمعدود في العربية: ١ مفرد، ٢ مثنى، ٣–١٠ جمع، ١١+ مفرد منصوب */
+  function arCount(n, one, two, few, many) {
+    n = Math.round(n || 0);
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n >= 3 && n <= 10) return `${fmt(n)} ${few}`;
+    return `${fmt(n)} ${many}`;
+  }
+  function arHours(n) { return arCount(n, 'ساعة', 'ساعتان', 'ساعات', 'ساعة'); }
+  function arMinutes(n) { return arCount(n, 'دقيقة', 'دقيقتان', 'دقائق', 'دقيقة'); }
   function fmtDur(min) {
     min = Math.round(min || 0);
     const h = Math.floor(min / 60), m = min % 60;
-    if (h && m) return `${fmt(h)} س ${m} د`;
-    if (h) return `${fmt(h)} ساعة`;
-    return `${m} دقيقة`;
+    if (h && m) return `${arHours(h)} و${arMinutes(m)}`;
+    if (h) return arHours(h);
+    return arMinutes(m);
   }
   /* أيقونات الفلاتر: مجموعة أيقونات خطّية حرّة (Feather/MIT) لكل فلتر، بلا أي شكل يشبه الصليب */
   const FICON_SVG = {
@@ -173,7 +183,7 @@ const M = (() => {
     return items.map(([k, t]) =>
       `<button class="chip2${active === k ? ' active' : ''}" data-f="${k}"><span class="ci">${chipIcon(k)}</span><span class="ct">${esc(t)}</span></button>`).join('');
   }
-  return { load, save, dayKey, startOfWeek, sums, bump, bookState, pagesTotal, markPage, addCert, name, setName, initials, avatar, setAvatar, shortName, avatarHtml, customs, customById, addCustom, updateCustom, delCustom, allBooks, coverOf, esc, fmt, fmtDate, fmtDur, code, filterItems, chipsHtml, chipIcon, emptyState };
+  return { load, save, dayKey, startOfWeek, sums, bump, bookState, pagesTotal, markPage, addCert, name, setName, initials, avatar, setAvatar, shortName, avatarHtml, customs, customById, addCustom, updateCustom, delCustom, allBooks, coverOf, esc, fmt, fmtDate, fmtDur, arCount, arHours, arMinutes, code, filterItems, chipsHtml, chipIcon, emptyState };
 })();
 
 /* أيقونات SVG */
