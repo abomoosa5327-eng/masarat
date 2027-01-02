@@ -1,4 +1,4 @@
-import { json, currentUser, EMPTY } from './_utils.js';
+import { json, currentUser, EMPTY, pubToken } from './_utils.js';
 
 export async function onRequestGet({ request, env }) {
   const u = await currentUser(request, env);
@@ -7,5 +7,5 @@ export async function onRequestGet({ request, env }) {
   let state = EMPTY;
   try { state = row && row.json ? JSON.parse(row.json) : EMPTY; } catch (e) { state = EMPTY; }
   state.profile = { name: u.name };
-  return json({ ok: true, user: u, state });
+  return json({ ok: true, user: { id: u.id, name: u.name, username: u.username, pub: await pubToken(env, u.id) }, state });
 }

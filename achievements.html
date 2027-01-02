@@ -77,9 +77,9 @@ paintChrome('ach');
   let data = { sections: [], collections: [], books: [] };
   try { data = await (await fetch('data/books.json')).json(); } catch (e) {}
   const u = (Auth.get() ? await Auth.api('/api/state') : null);
-  if (u && u.user && u.user.username) {
+  if (u && u.user && u.user.pub) {
     const a = document.getElementById('pubLink');
-    a.href = 'profile.html?u=' + encodeURIComponent(u.user.username);
+    a.href = 'profile.html?u=' + encodeURIComponent(u.user.pub);
   } else { document.getElementById('pubLink').style.display = 'none'; }
   const now = new Date(), wd = M.startOfWeek(now);
   const fd = x => `${x.getDate()}/${x.getMonth() + 1}`;

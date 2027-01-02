@@ -1,4 +1,4 @@
-import { json, currentUser, EMPTY, totals } from './_utils.js';
+import { json, currentUser, EMPTY, totals, pubToken } from './_utils.js';
 
 async function load(env, userId) {
   const row = await env.DB.prepare('SELECT json FROM state WHERE user_id = ?').bind(userId).first();
@@ -12,7 +12,7 @@ export async function onRequestGet({ request, env }) {
   if (!u) return json({ ok: false }, 401);
   const state = await load(env, u.id);
   state.profile = { name: u.name };
-  return json({ ok: true, user: u, state });
+  return json({ ok: true, user: { id: u.id, name: u.name, username: u.username, pub: await pubToken(env, u.id) }, state });
 }
 
 export async function onRequestPut({ request, env }) {
