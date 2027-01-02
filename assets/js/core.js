@@ -230,13 +230,21 @@ ${authorLine}
     kids: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/>'
   };
   const FTITLES = { all: 'كل الكتب', mine: 'مقروءاتي الخاصة', progress: 'قيد القراءة', done: 'مكتملة', kids: 'للصغار والأطفال' };
-  /* شريط الفلاتر: ثمانية عناصر فقط بهذا الترتيب.
+  /* شريط فلاتر «كل الكتب»: ثمانية عناصر فقط بهذا الترتيب.
      الأقسام الخمسة (العلماء، الأعمال الكاملة، الأربعينيات، مختارات، الصغار) لا تظهر هنا، بل داخل «منوعات». */
-  function filterItems() {
+  function libraryFilters() {
     return [
       ['all', FTITLES.all], ['mine', FTITLES.mine], ['progress', FTITLES.progress], ['done', FTITLES.done],
       ['quran', 'القرآن وعلومه'], ['hadith', 'الحديث وعلومه'], ['kholasa', 'الخلاصة العلمية'], ['manawaat', 'منوعات']
     ];
+  }
+  /* شريط الفلاتر في بقية الأقسام: الأقسام الخاصة بالصفحة */
+  function filterItems(sections) {
+    const base = [['all', FTITLES.all], ['mine', FTITLES.mine], ['progress', FTITLES.progress], ['done', FTITLES.done]];
+    const DEF = [['quran', 'القرآن وعلومه'], ['hadith', 'الحديث وعلومه'], ['kholasa', 'الخلاصة العلمية'], ['manawaat', 'منوعات'], ['works', 'الأعمال الكاملة']];
+    const src = (sections && sections.length) ? sections : DEF.map(([id, title]) => ({ id, title }));
+    const secs = src.filter(s => s.id !== 'mine' && s.id !== 'kids').map(s => [s.id, s.title]);
+    return base.concat(secs);
   }
   function chipIcon(k) {
     const p = FICON_SVG[k] || FICON_SVG.all;
@@ -256,7 +264,7 @@ ${authorLine}
     return items.map(([k, t]) =>
       `<button class="chip2${active === k ? ' active' : ''}" data-f="${k}"><span class="ci">${chipIcon(k)}</span><span class="ct">${esc(t)}</span></button>`).join('');
   }
-  return { load, save, dayKey, startOfWeek, sums, bump, bookState, pagesTotal, markPage, addCert, name, setName, initials, avatar, setAvatar, shortName, avatarHtml, customs, customById, addCustom, updateCustom, delCustom, allBooks, coverOf, coverSvg, esc, fmt, fmtDate, fmtDur, arCount, arHours, arMinutes, code, filterItems, chipsHtml, chipIcon, emptyState };
+  return { load, save, dayKey, startOfWeek, sums, bump, bookState, pagesTotal, markPage, addCert, name, setName, initials, avatar, setAvatar, shortName, avatarHtml, customs, customById, addCustom, updateCustom, delCustom, allBooks, coverOf, coverSvg, esc, fmt, fmtDate, fmtDur, arCount, arHours, arMinutes, code, filterItems, libraryFilters, chipsHtml, chipIcon, emptyState };
 })();
 
 /* أيقونات SVG */

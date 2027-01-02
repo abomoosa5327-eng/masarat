@@ -67,11 +67,10 @@ function countFor(k) {
   return ALL.filter(b => b.section === k).length;
 }
 function renderChips() {
-  const items = M.filterItems();
+  const items = M.libraryFilters();
   const chips = items.map(([k, t]) => {
     if (GOTO[k]) return `<a class="chip2 go" href="${GOTO[k]}"><span class="ci">${M.chipIcon(k)}</span><span class="ct">${M.esc(t)}</span><span class="cn">${M.fmt(COUNTS[GOCOUNT[k]] || 0)}</span></a>`;
     const n = countFor(k);
-    if (!n) return '';
     return `<button class="chip2${FILTER === k ? ' active' : ''}" data-f="${k}"><span class="ci">${M.chipIcon(k)}</span><span class="ct">${M.esc(t)}</span><span class="cn">${M.fmt(n)}</span></button>`;
   }).join('');
   document.getElementById('chips').innerHTML = chips;
@@ -97,6 +96,7 @@ function render() {
         <div><h3 style="margin:0 0 4px">${M.esc(c.t)}</h3><p class="small muted" style="margin:0">${M.esc(c.d)}</p></div>
         <span class="pill">${M.fmt(c.n || 0)} ${c.u}</span>
       </div></a>`).join('') : '';
+  const colls = [];   /* مجموعات (المجلدات) — تُبنى من بيانات collections إن وُجدت */
   document.getElementById('colls').innerHTML = secCards + colls.map(c => {
     const books = ALL.filter(b => b.collection === c.id);
     const total = books.reduce((s, b) => s + b.pages, 0);
