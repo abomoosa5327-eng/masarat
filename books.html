@@ -68,7 +68,7 @@ const st = b => M.load().books[b.id] || null;
 const GOTO = { manawaat: 'manawaat.html', selections: 'manawaat.html#mokhtarat', kids: 'kids.html', arbaeen: 'arba3iniyat.html' };
 const GOCOUNT = { manawaat: 'manawaat', selections: 'mokhtarat', kids: 'kids', arbaeen: 'arba3iniyat' };
 let COUNTS = {};
-function libraryTotal() { return ALL.length + (Number(COUNTS.uluma) || 0); }
+function libraryTotal() { return Number(COUNTS.books) || (ALL.length + (Number(COUNTS.uluma) || 0)); }
 function countFor(k) {
   if (k === 'all') return libraryTotal();
   if (k === 'mine') return M.customs().length;
@@ -165,7 +165,7 @@ async function render() {
     return;
   }
   document.getElementById('count').textContent = FILTER === 'all'
-    ? `${M.fmt(libraryTotal())} كتابًا في المكتبة + ${M.fmt(COUNTS.uluma || 0)} في كتب العلماء — يُعرض ${M.fmt(list.length)} هنا، وابحث لتشمل القسمين.`
+    ? `${M.fmt(Number(COUNTS.lib) || ALL.length)} كتابًا في المكتبة + ${M.fmt(COUNTS.uluma || 0)} في كتب العلماء — يُعرض ${M.fmt(list.length)} هنا، وابحث لتشمل القسمين.`
     : `${M.fmt(list.length)} كتابًا` + (list.length > shown.length ? ` — يُعرض ${M.fmt(shown.length)}` : '');
   const mw = document.getElementById('more');
   mw.style.display = list.length > shown.length ? '' : 'none';
