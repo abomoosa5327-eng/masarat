@@ -10,7 +10,7 @@ function json(obj, status = 200) {
   });
 }
 const clean = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, n);
-const BID = /^[a-z0-9-]{3,40}$/;
+const BID = /^[A-Za-z0-9_~-]{3,80}$/;
 
 async function readAll(env, book) {
   const list = await env.REVIEWS.list({ prefix: `r:${book}:`, limit: 400 });
