@@ -391,3 +391,10 @@ function openProfile() {
     }
   }
 })();
+
+/* تسجيل عامل الخدمة: تثبيت على الجهاز وعمل بلا اتصال */
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+  });
+}

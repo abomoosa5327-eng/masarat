@@ -68,11 +68,12 @@
 <script>
 paintChrome('ach');
 (async () => {
-  const data = await (await fetch('data/books.json')).json();
   const s = M.sums();
   const d = M.load();
   const nm = M.name() || 'ضيف';
   document.getElementById('hello').textContent = `أهلًا ${nm} — هذا ما أثبتّه حتى الآن.`;
+  let data = { sections: [], collections: [], books: [] };
+  try { data = await (await fetch('data/books.json')).json(); } catch (e) {}
   const u = (Auth.get() ? await Auth.api('/api/state') : null);
   if (u && u.user && u.user.username) {
     const a = document.getElementById('pubLink');
