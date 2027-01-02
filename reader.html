@@ -121,7 +121,7 @@ const plainSrc = p => `books/${BOOK.id}/p-${String(p).padStart(4, '0')}.${BOOK.e
 /* ——— قراءة من أرشيف الإنترنت (بدون روابط تحميل، وداخل المنصة) ——— */
 const imgProxy = u => '/img?u=' + encodeURIComponent(u);
 const archSrc = p => BOOK.pg
-  ? imgProxy(`https://archive.org/download/${BOOK.pg}/n${String(p).padStart(4, '0')}.webp`)
+  ? imgProxy(`https://archive.org/download/${BOOK.pg}/pages/n${String(p).padStart(4, '0')}.webp`)
   : imgProxy(`https://archive.org/download/${BOOK.arch.id}/page/n${p - 1}_w1200.jpg`);
 const archSrcSmall = p => BOOK.pg
   ? archSrc(p)
