@@ -305,6 +305,47 @@ function starRow(n, cls = 'stars-static') {
 }
 
 /* الترويسة والتذييل وشريط التنقل السفلي */
+/* ——— أزرار الفوتر: مشاركة المنصة وتثبيتها كتطبيق ——— */
+let INSTALL_EVT = null;
+function wireFooterActions() {
+  const share = document.getElementById('shareBtn');
+  const install = document.getElementById('installBtn');
+  const note = document.getElementById('installNote');
+  if (share) {
+    share.hidden = false;
+    share.onclick = async () => {
+      const url = location.origin + '/';
+      const text = 'مسارين — مسار قرائي وسماعي: كتب تُقرأ صفحة بصفحة داخل المنصة، ومحاضرات تُشغَّل في مكانها.';
+      try { if (navigator.share) { await navigator.share({ title: 'مسارين', text, url }); return; } } catch (e) {}
+      try {
+        await navigator.clipboard.writeText(url);
+        const sp = share.querySelector('span');
+        sp.textContent = 'تم نسخ الرابط';
+        setTimeout(() => { sp.textContent = 'شارك المنصة'; }, 2200);
+      } catch (e) { window.prompt('انسخ رابط المنصة:', url); }
+    };
+  }
+  if (install) {
+    const standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+    if (!standalone) {
+      install.hidden = false;
+      install.onclick = async () => {
+        if (INSTALL_EVT) {
+          INSTALL_EVT.prompt();
+          const r = await INSTALL_EVT.userChoice.catch(() => null);
+          if (r && r.outcome === 'accepted') { INSTALL_EVT = null; install.hidden = true; if (note) note.hidden = true; }
+          return;
+        }
+        if (note) note.hidden = !note.hidden;
+      };
+    }
+  }
+}
+if (typeof window !== 'undefined') {
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); INSTALL_EVT = e; const b = document.getElementById('installBtn'); if (b) b.hidden = false; });
+  window.addEventListener('appinstalled', () => { INSTALL_EVT = null; const b = document.getElementById('installBtn'); if (b) b.hidden = true; const n = document.getElementById('installNote'); if (n) n.hidden = true; });
+}
+
 function paintChrome(active, opts) {
   const planCta = (opts && opts.plan) ? `
   <section class="plan-cta" style="padding:30px 0 6px">
@@ -376,12 +417,16 @@ function paintChrome(active, opts) {
     <div class="fbadges">
       <a class="fbadge" href="https://khatma.islamic1.workers.dev/#/app" target="_blank" rel="noopener" title="ختمتين — ختمتي الشهرية والسنوية" aria-label="ختمتين — ختمتي الشهرية والسنوية"><img src="assets/img/khatma.png" alt="ختمتين" width="40" height="40" loading="lazy" decoding="async"></a>
       <a class="fbadge" href="https://daqiqatayn.pages.dev" target="_blank" rel="noopener" title="دقيقتين — فائدة في دقيقتين" aria-label="دقيقتين — فائدة في دقيقتين"><img src="assets/img/daqiqatayn.png" alt="دقيقتين" width="40" height="40" loading="lazy" decoding="async"></a>
+      <button class="fbtn" id="shareBtn" type="button" hidden><span>شارك المنصة</span></button>
+      <button class="fbtn" id="installBtn" type="button" hidden><span>تثبيت كتطبيق</span></button>
+      <p class="fnote" id="installNote" hidden>للتثبيت: من قائمة المتصفح اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
     </div>
   </div></footer>
   <nav class="tabbar">
     ${nav.map(([h, t, k, ic]) => `<a href="${h}" class="${k === active ? 'active' : ''}">${icon(ic, 'ico')}<span>${t.replace('المسار السماعي', 'السماعي')}</span></a>`).join('')}
   </nav>`;
   document.body.insertAdjacentHTML('afterbegin', head);
+  wireFooterActions();
   document.body.insertAdjacentHTML('beforeend', foot);
   const bk = document.getElementById('backBtn');
   if (bk) bk.addEventListener('click', () => {
