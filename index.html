@@ -370,7 +370,19 @@ document.getElementById('steps').innerHTML = [
       </div></div>`).join('');
   document.getElementById('sectionsRow').innerHTML = secCards;
 
-  document.getElementById('featured').innerHTML = (data.books || []).slice(0, 4).map(b => `
+  /* «كتب مقترحة للبدء»: غلاف حقيقي لكل كتاب — نختار كتبًا لها غلاف فعلي (cover أو عنصر أرشيف بغلافه)، والغلاف النصي احتياط فقط */
+  const _bs = data.books || [];
+  const _feat = [];
+  _bs.filter(b => b.cover).forEach(b => { if (_feat.length < 4) _feat.push(b); });
+  const _seenArch = new Set();
+  for (const b of _bs) {
+    if (_feat.length >= 4) break;
+    const aid = b.arch && b.arch.id;
+    if (!aid || _seenArch.has(aid) || _feat.some(x => x.id === b.id)) continue;
+    _seenArch.add(aid); _feat.push(b);
+  }
+  const _featList = _feat.length ? _feat : _bs.slice(0, 4);
+  document.getElementById('featured').innerHTML = _featList.map(b => `
       <a class="bookcard" href="book.html?id=${encodeURIComponent(b.id)}">
         <div class="thumb"><img loading="lazy" src="${M.coverOf(b)}" alt="${M.esc(b.title)}" onerror="this.onerror=function(){this.style.display='none'};this.src=M.coverSvg(b)"></div>
         <div class="body"><div class="t">${M.esc(b.title)}</div>
