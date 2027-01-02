@@ -222,6 +222,14 @@ function paintUluma(BOOK) {
         arch: { id: b.arch, file: b.f || 'book.pdf' } };
     } catch (e) {}
   }
+  if (!BOOK) {
+    try {
+      const tf = await (await fetch('data/tarefi.json')).json();
+      const b = (tf.books || []).find(x => x.id === slug);
+      if (b) BOOK = { id: b.id, title: b.t, author: b.a, pages: b.p || 0, txt: !!b.txt, uluma: true,
+        back: 'tarefi.html', arch: { id: b.arch, file: b.f || 'book.pdf' } };
+    } catch (e) {}
+  }
   if (!BOOK) { document.getElementById('bTitle').textContent = 'الكتاب غير موجود'; return; }
   if (BOOK.uluma && !BOOK.pages) { paintUluma(BOOK); return; }
   if (!BOOK.custom) BOOK = Object.assign({}, BOOK, { bundle: BOOK.bundle || 0 });
