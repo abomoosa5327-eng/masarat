@@ -1,4 +1,4 @@
-import { json, currentUser, clean, checkPass, makePass } from '../_utils.js';
+import { json, currentUser, clean, checkPass, makePass, recoveryCode, normRecovery } from '../_utils.js';
 
 const isEmail = s => /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(s);
 
@@ -13,6 +13,7 @@ export async function onRequestPost({ request, env }) {
   const email = clean(b.email, 120).toLowerCase();
   const currentPassword = String(b.currentPassword || '');
   const newPassword = String(b.newPassword || '');
+  const code = String(b.code || '');
 
   if (name.length < 2) return json({ ok: false, field: 'name', message: 'اكتب الاسم كاملًا، حرفين على الأقل.' }, 400);
   if (!isEmail(email)) return json({ ok: false, field: 'email', message: 'اكتب بريدًا إلكترونيًا صحيحًا، مثل name@example.com.' }, 400);
@@ -25,9 +26,18 @@ export async function onRequestPost({ request, env }) {
   const passChanged = newPassword.length > 0;
 
   if (emailChanged || passChanged) {
-    if (!currentPassword) return json({ ok: false, field: 'currentPassword', message: 'أدخل كلمة السر الحالية لتأكيد التغيير.' }, 400);
-    const ok = await checkPass(currentPassword, row.pass);
-    if (!ok) return json({ ok: false, field: 'currentPassword', message: 'كلمة السر الحالية غير صحيحة.' }, 400);
+    const wantCode = normRecovery(await recoveryCode(env, row));
+    const given = normRecovery(currentPassword);
+    // كود التحقق في خانة كلمة السر: نرفضه برسالة صريحة بدل «كلمة السر غير صحيحة»
+    if (given && given === wantCode && given.length >= 8) {
+      return json({ ok: false, field: 'code', message: 'هذا كود تحقق، ضعه في خانة كود التحقق.' }, 400);
+    }
+    let ok = currentPassword ? await checkPass(currentPassword, row.pass) : false;
+    if (!ok && code) ok = normRecovery(code) === wantCode;
+    if (!ok) {
+      if (!currentPassword && !code) return json({ ok: false, field: 'currentPassword', message: 'أدخل كلمة السر الحالية أو كود التحقق لتأكيد التغيير.' }, 400);
+      return json({ ok: false, field: 'currentPassword', message: 'كلمة السر الحالية غير صحيحة.' }, 400);
+    }
   }
 
   if (emailChanged) {

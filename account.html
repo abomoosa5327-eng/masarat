@@ -137,7 +137,11 @@ document.getElementById('backFloat').addEventListener('click', function () {
           <input class="i" id="edEmail" type="email" dir="ltr" maxlength="120" autocomplete="email">
           <div class="hint">إن غيّرته فستدخل بالبريد الجديد من المرة القادمة.</div></div>
         <div class="field" style="max-width:360px"><label class="f" for="edCur">كلمة السر الحالية</label>
-          <input class="i" id="edCur" type="password" maxlength="100" autocomplete="current-password"></div>
+          <input class="i" id="edCur" type="password" maxlength="100" autocomplete="current-password">
+          <div class="hint">كلمة السر التي تدخل بها، لا كود التحقق.</div></div>
+        <div class="field" style="max-width:360px"><label class="f" for="edCode">كود التحقق (بديل عن كلمة السر الحالية)</label>
+          <input class="i" id="edCode" type="text" dir="ltr" maxlength="24" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="one-time-code">
+          <div class="hint">إن لم تكن تعرف كلمة سرّك الحالية، اضغط «إظهار الكود» أسفل الصفحة وانسخه هنا.</div></div>
         <div class="field" style="max-width:360px"><label class="f" for="edNew">كلمة السر الجديدة (اختياري)</label>
           <input class="i" id="edNew" type="password" maxlength="100" autocomplete="new-password" placeholder="ثمانية أحرف على الأقل"></div>
         <button class="btn" id="btnSaveAcc" type="button">حفظ التعديلات</button>
@@ -391,22 +395,26 @@ document.getElementById('impFile').onchange = async (e) => {
     const name = document.getElementById('edName').value.trim();
     const email = document.getElementById('edEmail').value.trim().toLowerCase();
     const currentPassword = document.getElementById('edCur').value;
+    const code = (document.getElementById('edCode') || {}).value || '';
     const newPassword = document.getElementById('edNew').value;
     if (name.length < 2) return showMsg(msg, 'اكتب الاسم كاملًا، حرفين على الأقل.');
     if (!/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(email)) return showMsg(msg, 'اكتب بريدًا إلكترونيًا صحيحًا، مثل name@example.com.');
     if (newPassword && newPassword.length < 8) return showMsg(msg, 'كلمة السر الجديدة ثمانية أحرف على الأقل.');
     busy(btn, true, 'جارٍ الحفظ…');
     try {
-      const r = await Auth.api('/api/account/update', { method: 'POST', body: JSON.stringify({ name, email, currentPassword, newPassword }) });
+      const r = await Auth.api('/api/account/update', { method: 'POST', body: JSON.stringify({ name, email, currentPassword, code, newPassword }) });
       if (r.ok) {
         M.setName(r.user.name);
         document.getElementById('edCur').value = '';
+        const ec = document.getElementById('edCode'); if (ec) ec.value = '';
         document.getElementById('edNew').value = '';
         showMsg(msg, 'تم حفظ تعديلاتك بنجاح.', 'ok');
         const an = document.getElementById('accName'); if (an) an.textContent = r.user.name;
         const au = document.getElementById('accUser'); if (au) au.textContent = r.user.email;
       } else {
         showMsg(msg, r.message || 'تعذّر حفظ التعديلات، حاول مرة أخرى.');
+        if (r.field === 'code') { const ec = document.getElementById('edCode'); if (ec) { ec.focus(); } }
+        else if (r.field === 'currentPassword') { const ep = document.getElementById('edCur'); if (ep) { ep.focus(); } }
       }
     } catch (e) {
       showMsg(msg, 'تعذّر الاتصال بالخادم، تحقّق من الشبكة وحاول مرة أخرى.');
