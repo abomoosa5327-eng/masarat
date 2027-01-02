@@ -78,6 +78,11 @@ async function paintSpriteArch() {
     pb.addEventListener('click', () => pb.classList.toggle('zoom'));
   }
   const sp = BOOK.sp, per = sp.per || 50, cols = sp.cols || 5;
+  const sheetUrl = (sh) => {
+    const nm = sp.sf ? `${sp.sf}/${sp.np || 't'}${String(sh).padStart(sp.pd || 3, '0')}.webp`
+                     : `sheets/s${String(sh).padStart(2, '0')}.webp`;
+    return '/img?u=' + encodeURIComponent(`https://archive.org/download/${sp.i}/${nm}`);
+  };
   const cv = document.getElementById('spc');
   try {
     let img;
@@ -86,10 +91,10 @@ async function paintSpriteArch() {
       img = await loadImg(local ? local + 'n0001.webp' : '/img?u=' + encodeURIComponent(`https://archive.org/download/${sp.first}/pages/n0001.webp`));
       cv.width = img.naturalWidth; cv.height = img.naturalHeight;
       cv.getContext('2d').drawImage(img, 0, 0);
+      if (BOOK.pages > 1) { const u1 = local ? local + 't001.webp' : sheetUrl(1); if (!SHEETS.has(u1)) SHEETS.set(u1, loadImg(u1)); }
     } else {
       const sheet = Math.floor((page - 1) / per) + 1;
-      const url = local ? local + 't' + String(sheet).padStart(3, '0') + '.webp'
-        : '/img?u=' + encodeURIComponent(`https://archive.org/download/${sp.i}/sheets/s${String(sheet).padStart(2, '0')}.webp`);
+      const url = local ? local + 't' + String(sheet).padStart(3, '0') + '.webp' : sheetUrl(sheet);
       if (!SHEETS.has(url)) SHEETS.set(url, loadImg(url));
       img = await SHEETS.get(url);
       const idx = (page - 1) % per, r = Math.floor(idx / cols), c = idx % cols;
@@ -98,8 +103,7 @@ async function paintSpriteArch() {
       cv.getContext('2d').drawImage(img, c * cw, r * ch, cw, ch, 0, 0, cw, ch);
       if (page + 1 <= BOOK.pages) {
         const ns = Math.floor(page / per) + 1;
-        const nurl = local ? local + 't' + String(ns).padStart(3, '0') + '.webp'
-          : '/img?u=' + encodeURIComponent(`https://archive.org/download/${sp.i}/sheets/s${String(ns).padStart(2, '0')}.webp`);
+        const nurl = local ? local + 't' + String(ns).padStart(3, '0') + '.webp' : sheetUrl(ns);
         if (!SHEETS.has(nurl)) SHEETS.set(nurl, loadImg(nurl));
       }
     }
