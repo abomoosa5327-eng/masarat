@@ -52,6 +52,16 @@
 paintChrome('books');
 document.getElementById('sicon').innerHTML = icon('search');
 const S0 = new URLSearchParams(location.search).get('s') || '';
+let UTITLES = null, UAUTHORS = null;
+async function ensureU() {
+  if (UTITLES) return;
+  const [t, ix] = await Promise.all([
+    fetch('data/uluma/titles.json').then(r => r.json()).catch(() => []),
+    fetch('data/uluma/index.json').then(r => r.json()).catch(() => ({ authors: [] }))
+  ]);
+  UTITLES = Array.isArray(t) ? t : [];
+  UAUTHORS = (ix && ix.authors) || [];
+}
 let ALL = [], SECTIONS = [], COLLS = [], FILTER = S0 || 'all', LIMIT = 6;
 const st = b => M.load().books[b.id] || null;
 
@@ -77,9 +87,15 @@ function renderChips() {
   document.querySelectorAll('#chips .chip2:not(.go)').forEach(c => c.onclick = () => { FILTER = c.dataset.f; LIMIT = 6; renderChips(); render(); const g = document.getElementById('grid'); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 }
 
-function render() {
+async function render() {
   const q = document.getElementById('q').value.trim();
   let list = ALL.filter(b => !q || (b.title + ' ' + (b.author || '') + ' ' + (b.subtitle || '')).includes(q));
+  // بحث موحّد: كتب العلماء تُبحَث كمان وتظهر بمصدرها
+  let uHits = [];
+  if (q) {
+    await ensureU();
+    uHits = UTITLES.filter(t => (t[1] || '').includes(q) || (((UAUTHORS[t[2]] || {}).n) || '').includes(q)).slice(0, 60);
+  }
   if (FILTER === 'progress') list = list.filter(b => { const s = st(b); return s && s.read.length > 0 && s.read.length < b.pages; });
   else if (FILTER === 'done') list = list.filter(b => { const s = st(b); return s && s.read.length >= b.pages; });
   else if (FILTER === 'kids') list = list.filter(b => b.kids || b.section === 'kids');
@@ -117,13 +133,13 @@ function render() {
 
   // كروت كتب مربعة كبيرة — كل كتاب واخد مساحة محترمة، وتحته «قيد التقدم»
   const shown = list.slice(0, LIMIT * 2);
-  if (!shown.length) {
+  if (!shown.length && !uHits.length) {
     document.getElementById('grid').innerHTML = M.emptyState(FILTER);
     document.getElementById('count').textContent = '';
     document.getElementById('more').style.display = 'none';
     return;
   }
-  document.getElementById('grid').innerHTML = shown.map(b => {
+  const libHtml = shown.map(b => {
     const s = st(b); const read = s ? s.read.length : 0;
     const pct = b.pages ? Math.round(read / b.pages * 100) : 0;
     const done = read >= b.pages;
@@ -135,9 +151,21 @@ function render() {
         <div class="a">${M.esc(b.author || (SECTIONS.find(x => x.id === b.section) || {}).title || '')}</div>
         <div class="meta"><span>${M.fmt(b.pages)} صفحة</span><span class="pill">${prog}</span></div></div>
     </a>`;
-  }).join('') || '<div class="empty" style="grid-column:1/-1">لا توجد كتب مطابقة.</div>';
+  }).join('');
+  const uHtml = uHits.map(t => `<a class="bookcard" href="reader.html?book=${encodeURIComponent(t[0])}">
+      <div class="thumb"><img loading="lazy" src="${M.coverSvg({ title: t[1] })}" alt=""></div>
+      <div class="body"><div class="t">${M.esc(t[1] || 'بدون عنوان')}</div>
+        <div class="a">${M.esc(((UAUTHORS[t[2]] || {}).n) || '')}</div>
+        <div class="meta"><span class="pill" style="background:#0C4D97;color:#fff">من كتب العلماء</span></div></div>
+    </a>`).join('');
+  document.getElementById('grid').innerHTML = (libHtml + uHtml) || '<div class="empty" style="grid-column:1/-1">لا توجد كتب مطابقة.</div>';
+  if (q) {
+    document.getElementById('count').textContent = `${M.fmt(list.length)} في المكتبة + ${M.fmt(uHits.length)} في كتب العلماء`;
+    document.getElementById('more').style.display = 'none';
+    return;
+  }
   document.getElementById('count').textContent = FILTER === 'all'
-    ? `${M.fmt(libraryTotal())} كتابًا في المكتبة — يُعرض ${M.fmt(list.length)} هنا، وكتب العلماء (${M.fmt(COUNTS.uluma || 0)}) في قسمها.`
+    ? `${M.fmt(libraryTotal())} كتابًا في المكتبة + ${M.fmt(COUNTS.uluma || 0)} في كتب العلماء — يُعرض ${M.fmt(list.length)} هنا، وابحث لتشمل القسمين.`
     : `${M.fmt(list.length)} كتابًا` + (list.length > shown.length ? ` — يُعرض ${M.fmt(shown.length)}` : '');
   const mw = document.getElementById('more');
   mw.style.display = list.length > shown.length ? '' : 'none';
