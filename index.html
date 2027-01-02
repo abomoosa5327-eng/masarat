@@ -290,7 +290,7 @@ document.getElementById('steps').innerHTML = [
         <span class="pill">${M.fmt(c.n)} ${c.u}</span>
         <a class="btn sm ghost" href="${c.href}">تصفّح</a>
       </div></div>`).join('');
-  document.getElementById('sectionsRow').innerHTML = secCards + (data.sections || []).filter(sec => !sec.hide_card).map(sec => {
+  document.getElementById('sectionsRow').innerHTML = secCards + (data.sections || []).filter(sec => !sec.hide_card && ['quran','hadith','kholasa','mine'].includes(sec.id)).map(sec => {
     const n = sec.id === 'mine' ? mine : (sec.id === 'works' ? 0 : (counts[sec.id] || 0));
     const href = sec.page ? sec.page : (sec.collection ? `collection.html?id=${sec.collection}` : `books.html?s=${encodeURIComponent(sec.id)}`);
     const label = sec.id === 'mine' ? (n ? `${n} كتابًا أضفتها` : 'أضف أول كتاب') :
