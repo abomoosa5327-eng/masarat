@@ -512,8 +512,13 @@
   /* ——— تقييمات المسموعات (علنية) ——— */
   async function renderRatings() {
     const box = $('#ratings');
-    let d = null;
-    try { d = await (await fetch('/api/feed')).json(); } catch (e) {}
+    box.innerHTML = `<div class="sama-empty" style="grid-column:1/-1"><b>جارٍ تحميل التقييمات…</b></div>`;
+    let d = null, failed = false;
+    try { d = await (await fetch('/api/feed')).json(); } catch (e) { failed = true; }
+    if (failed) {
+      box.innerHTML = `<div class="sama-empty" style="grid-column:1/-1">${icon('star')}<b>تعذّر تحميل التقييمات</b><span>حدّث الصفحة للمحاولة مرة أخرى.</span></div>`;
+      return;
+    }
     const all = ((d && d.reviews) || []).filter(x => String(x.book || '').startsWith('sm-'));
     if (!all.length) {
       box.innerHTML = `<div class="sama-empty" style="grid-column:1/-1">${icon('star')}<b>لا تقييمات منشورة بعد</b>
