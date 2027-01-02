@@ -41,6 +41,16 @@
   </div>
 </section>
 
+<section class="section" id="mokhtarat" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:6px">
+      <div><span class="kicker">مختارات</span><h2>كتب منتقاة من المنوعات</h2></div>
+    </div>
+    <p class="small muted" style="max-width:70ch;margin:0 0 18px">اختيار لفائدة سريعة لغير المتخصص: عقيدة، وأذكار وآداب، وتزكية، وردود مختصرة على شبهات — منتقاة من كتب قسم المنوعات نفسه، وتُقرأ داخل المنصة.</p>
+    <div class="grid c4" id="mokhGrid"></div>
+  </div>
+</section>
+
 <section class="section" style="padding-top:8px">
   <div class="wrap">
     <div class="grid c4" id="grid"></div>
@@ -56,7 +66,7 @@ const TILES = [
   { href: 'uluma.html',ic: 'book',  t: 'كتب العلماء',     sub: 'مؤلفات العلماء' },
   { href: 'works.html',ic: 'user',  t: 'الأعمال الكاملة', sub: 'مؤلفون وكتبهم' },
   { href: 'arba3iniyat.html', ic: 'book', t: 'الأربعينيات', sub: 'أربعون حديثًا' },
-  { href: null,        ic: 'pages', t: 'مختارات',         sub: 'قريبًا' },
+  { href: '#mokhtarat', ic: 'pages', t: 'مختارات',       sub: 'كتب منتقاة' },
   { href: 'kids.html', ic: 'spark', t: 'للصغار والأطفال', sub: 'كتب مصوّرة للأطفال' }
 ];
 document.getElementById('tiles').innerHTML = TILES.map(x => x.href
@@ -107,6 +117,24 @@ function render() {
       section: b.sec, arch: { id: b.arch }
     })));
   } catch (e) {}
+  const MOKH = ["masareen-1_n5lhpgyo", "masareen-1sv6qxoepe", "masareen-1gqvhpfrcl", "masareen-1x_fh7aqe-", "masareen-1asswx6oeu", "masareen-1ggjrzux2c", "masareen-1w2qlq0zwo", "masareen-13-bogi1qg", "masareen-178sbdlnox", "masareen-1r_itft-n3", "masareen-1xvpt2rugq", "masareen-1xznzlyp70", "masareen-1uoqwy77ja", "masareen-1wco85eze8", "masareen-1vyxuocumc", "masareen-11t5p6ge1z", "masareen-18zh773kq2", "masareen-1ykigwqcht", "masareen-1fxhzwau4j", "masareen-1mewlyn_pe", "masareen-1wlwyunjmm", "masareen-1di5muvglr", "masareen-1aorznuxum", "masareen-1qvabqvvbz", "masareen-1kjgvewcjr", "masareen-1-qkrc6n1a", "masareen-1b3edg3ezg", "masareen-1xaq1puxed"];
+  const card = b => {
+    const s = st(b); const read = s ? s.read.length : 0;
+    const pct = b.pages ? Math.round(read / b.pages * 100) : 0;
+    const done = read >= b.pages;
+    const href = (b.custom || b.arch) ? `reader.html?book=${encodeURIComponent(b.id)}` : `book.html?id=${encodeURIComponent(b.id)}`;
+    const prog = !b.pages ? 'قراءة مباشرة' : (done ? 'مكتمل' : (read ? `قيد التقدم · ${pct}%` : 'لم تبدأ'));
+    return `<a class="bookcard" href="${href}">
+      <div class="thumb"><img loading="lazy" src="${M.coverOf(b)}" alt="${M.esc(b.title)}" onerror="this.onerror=null;this.src=M.coverSvg(b)"></div>
+      <div class="body"><div class="t">${M.esc(b.title)}</div>
+        <div class="a">${M.esc(b.author || '')}</div>
+        <div class="meta"><span>${b.pages ? M.fmt(b.pages) + ' صفحة' : 'كتاب'}</span><span class="pill">${prog}</span></div></div>
+    </a>`;
+  };
+  const byId = {};
+  ALL.forEach(b => { byId[b.id] = b; });
+  document.getElementById('mokhGrid').innerHTML = MOKH.map(id => byId[id]).filter(Boolean).map(card).join('');
+  ALL = ALL.filter(b => MOKH.indexOf(b.id) === -1);
   document.getElementById('q').addEventListener('input', () => { LIMIT = 6; render(); });
   document.getElementById('moreBtn').onclick = () => { LIMIT += 6; render(); };
   renderChips(); render();
