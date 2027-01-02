@@ -57,7 +57,8 @@ function renderChips() {
   const items = M.filterItems(SECTIONS);
   const secLinks = `<a class="chip2 go" href="uluma.html">كل كتب العلماء</a>` +
     `<a class="chip2 go" href="arba3iniyat.html">الأربعينيات</a>` +
-    `<a class="chip2 go" href="kids.html">للصغار والأطفال</a>`;
+    `<a class="chip2 go" href="kids.html">للصغار والأطفال</a>` +
+    `<a class="chip2 go" href="tarefi.html">كتب الطريفي</a>`;
   document.getElementById('chips').innerHTML = secLinks + M.chipsHtml(items, FILTER);
   document.querySelectorAll('#chips .chip2:not(.go)').forEach(c => c.onclick = () => { FILTER = c.dataset.f; LIMIT = 6; renderChips(); render(); });
 }

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كتب الشيخ عبد العزيز الطريفي — مسارين</title>
+<meta name="theme-color" content="#003595">
+<link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<script src="assets/js/core.js"></script>
+
+<section class="bookhero" style="padding:40px 0 28px">
+  <div class="wrap" style="grid-template-columns:1fr">
+    <div>
+      <span class="kicker">قسم مستقل</span>
+      <h1>كتب الشيخ عبد العزيز الطريفي</h1>
+      <p style="color:var(--slate);max-width:70ch;margin:0">تفريغات محاضرات ودروس الشيخ عبد العزيز الطريفي في العقيدة والفقه والسلوك، تُقرأ داخل المنصة صفحةً بعد صفحة، ويُحفظ موضع قراءتك، وتصدر لك شهادة بعد إتمام الكتاب.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:16px">
+  <div class="wrap">
+    <div class="toolbar"><div class="search"><span id="sicon"></span><input id="q" placeholder="ابحث باسم كتاب"></div></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:8px">
+  <div class="wrap">
+    <div class="grid c4" id="grid"></div>
+    <div class="moreWrap" id="more" style="display:none"><button class="btn ghost" id="moreBtn">المزيد</button></div>
+    <p class="small muted center" id="count" style="margin-top:18px"></p>
+    <p class="small muted center" style="margin-top:6px"><a href="manawaat.html">العودة إلى منوعات</a></p>
+  </div>
+</section>
+
+<script>
+paintChrome('none');
+document.getElementById('sicon').innerHTML = icon('search');
+let ALL = [], LIMIT = 6;
+function render() {
+  const q = document.getElementById('q').value.trim();
+  const list = ALL.filter(b => !q || b.title.includes(q));
+  const shown = list.slice(0, LIMIT * 6);
+  document.getElementById('grid').innerHTML = shown.map(b => `
+      <a class="bookcard" href="reader.html?book=${encodeURIComponent(b.id)}">
+        <div class="thumb"><img loading="lazy" src="${M.coverOf(b)}" alt="${M.esc(b.title)}" onerror="this.onerror=null;this.src=M.coverSvg(b)"></div>
+        <div class="body"><div class="t">${M.esc(b.title)}</div>
+          <div class="a">${M.esc(b.author || '')}</div>
+          <div class="meta"><span>${b.pages ? M.fmt(b.pages) + ' صفحة' : 'قراءة مباشرة'}</span><span class="pill">اقرأ</span></div></div>
+      </a>`).join('') || M.emptyState('all');
+  document.getElementById('count').textContent = `${M.fmt(list.length)} كتابًا`;
+  document.getElementById('more').style.display = list.length > shown.length ? '' : 'none';
+  document.getElementById('moreBtn').textContent = `المزيد (${M.fmt(Math.max(0, list.length - shown.length))} كتابًا)`;
+}
+(async () => {
+  try {
+    const d = await (await fetch('data/tarefi.json')).json();
+    ALL = (d.books || []).map(b => ({ id: b.id, title: b.t, author: b.a, pages: b.p || 0, arch: { id: b.arch }, nc: b.nc }));
+  } catch (e) {}
+  document.getElementById('q').addEventListener('input', () => { LIMIT = 6; render(); });
+  document.getElementById('moreBtn').onclick = () => { LIMIT += 6; render(); };
+  render();
+})();
+</script>
+</body>
+</html>

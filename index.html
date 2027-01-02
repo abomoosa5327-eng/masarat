@@ -268,7 +268,8 @@ document.getElementById('steps').innerHTML = [
   } catch (e) {}
   const mine = M.customs().length;
   /* مداخل الأقسام الجديدة: كتب العلماء والأطفال والأربعينيات، بأعدادها الحقيقية */
-  let ulumaN = 0, kidsN = 0, arbN = 0;
+  let ulumaN = 0, kidsN = 0, arbN = 0, tarefiN = 0;
+  try { const tf = await (await fetch('data/tarefi.json')).json(); tarefiN = (tf.counts && tf.counts.books) || 0; } catch (e) {}
   try { const u = await (await fetch('data/uluma.json')).json(); ulumaN = (u.counts && u.counts.books) || 0; } catch (e) {}
   try {
     const more = await (await fetch('data/more.json')).json();
@@ -277,7 +278,8 @@ document.getElementById('steps').innerHTML = [
   const secCards = [
     { href: 'uluma.html', ic: 'pages', t: 'كل كتب العلماء', d: 'كتب العلماء والفقهاء والمحدّثين، تحت كل مؤلف كتبه', n: ulumaN, u: 'كتابًا' },
     { href: 'arba3iniyat.html', ic: 'book', t: 'الأربعينيات', d: 'أربعون حديثًا في كل كتاب مع شرحها وفوائدها', n: arbN, u: 'كتابًا' },
-    { href: 'kids.html', ic: 'spark', t: 'للصغار والأطفال', d: 'كتب مصوّرة مبسّطة في العقيدة والآداب والسيرة', n: kidsN, u: 'كتابًا' }
+    { href: 'kids.html', ic: 'spark', t: 'للصغار والأطفال', d: 'كتب مصوّرة مبسّطة في العقيدة والآداب والسيرة', n: kidsN, u: 'كتابًا' },
+    { href: 'tarefi.html', ic: 'user', t: 'كتب الطريفي', d: 'تفريغات محاضرات ودروس الشيخ عبد العزيز الطريفي', n: tarefiN, u: 'كتابًا' }
   ].map(c => `<div class="card">
       <div class="ic">${icon(c.ic)}</div>
       <h3>${M.esc(c.t)}</h3><p class="small muted">${M.esc(c.d)}</p>
