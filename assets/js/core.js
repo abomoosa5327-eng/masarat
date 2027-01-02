@@ -181,7 +181,7 @@ ${authorLine}
     if (!b) return coverSvg({});
     if (b.cover) return b.cover;
     if (b.nc) return coverSvg(b);
-    return (b.arch && b.arch.id) ? ('/img?u=' + encodeURIComponent(`https://archive.org/services/img/${b.arch.id}`)) : coverSvg(b);
+    return (b.arch && b.arch.id) ? `https://archive.org/services/img/${b.arch.id}` : coverSvg(b);
   };
   // أي صورة تغلاف مكسورة تُستبدل بغلاف مُولَّد (حرف/عنوان على خلفية) بدل أيقونة الصورة المفقودة
   if (typeof document !== 'undefined') {
