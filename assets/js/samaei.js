@@ -37,6 +37,13 @@
   }
   const statusOf = r => !r || !r.pct ? 'new' : (r.pct >= 100 ? 'done' : 'live');
   const statusTxt = st => st === 'done' ? 'مكتملة' : st === 'live' ? 'قيد الاستماع' : 'لم تبدأ';
+  const fmtPct = v => { v = Number(v) || 0; return (v >= 10 ? Math.round(v) : Math.round(v * 10) / 10) + '%'; };
+  const fmtClock = sec => {
+    sec = Math.max(0, Math.round(Number(sec) || 0));
+    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s2 = sec % 60;
+    const p = n => String(n).padStart(2, '0');
+    return h ? `${h}:${p(m)}:${p(s2)}` : `${m}:${p(s2)}`;
+  };
   function speakerOf(it) {
     let a = String(it.author || '').trim();
     if (!a) return '';
@@ -151,8 +158,7 @@
         <p>آخر ${M.fmt(ch.kids.length)} مقطعًا من القناة، تُشغَّل كلها داخل المنصة مع حفظ موضع الاستماع والتقييم.</p></div>
         <span class="pill">${M.fmt(ch.kids.length)} مقطعًا</span></div>
       <div class="sama-list">${ch.kids.map(rowHtml).join('')}</div>
-      <p class="tiny muted" style="margin:14px 0 0">${g.started ? `${M.fmt(g.done)} مكتمل من ${M.fmt(g.total)} · متوسط التقدّم ${g.pct}%` : 'لم تبدأ أي مقطع بعد.'}
-        · <a href="${M.esc(ch.url)}" target="_blank" rel="noopener">افتح القناة على يوتيوب</a></p>
+      <p class="tiny muted" style="margin:14px 0 0">${g.started ? `${M.fmt(g.done)} مكتمل من ${M.fmt(g.total)} · متوسط التقدّم ${g.pct}%` : 'لم تبدأ أي مقطع بعد.'}</p>
     </div>`;
     bindRows('#panel');
     $('#panelSec').hidden = false;
@@ -194,10 +200,10 @@
              <a class="btn" href="${altHref}" target="_blank" rel="noopener">${altTxt}</a></div>`
           : `<div class="pl-frame"><div id="ytHost"></div></div>
            <div class="pl-state">
-             <div class="pl-bar"><i id="plBar" style="width:${r.pct}%"></i></div>
-             <div class="pl-meta"><span id="plPct">${r.pct}%</span><span id="plStat">${statusTxt(statusOf(r))}</span>
+             <div class="pl-bar"><i id="plBar" style="width:${(() => { const v = Number(r.pctX != null ? r.pctX : r.pct) || 0; return v > 0 ? Math.max(1.5, v) : 0; })()}%"></i></div>
+             <div class="pl-meta"><span id="plPct">${fmtPct(r.pctX != null ? r.pctX : r.pct)}</span><span id="plStat">${statusTxt(statusOf(r))}</span>
+               <span class="pl-watch" id="plWatch">${r.iw ? `سُمع ${fmtClock(r.iw)} من ${fmtClock(r.dur)}` : 'لم يُسمع منه شيء بعد'}</span>
                <button class="btn sm ghost" id="rateBtn" type="button">${icon('star')} قيّم</button>
-               <a class="yt-alt" href="${altHref}" target="_blank" rel="noopener">${altTxt}</a>
              </div>
              <p class="pl-note">${icon('check')} يُقاس التقدّم بزمن مشاهدتك الفعلي: التقديم اليدوي أو السحب على الشريط لا يُحتسب، ولا يكتمل المقطع إلا بمشاهدته حتى نهايته.</p>
            </div>`}
@@ -231,7 +237,10 @@
     loadYT().then(() => {
       const host = document.getElementById('ytHost');
       if (!host) return;
-      if (!(window.YT && window.YT.Player)) { host.innerHTML = '<div class="notice err">تعذّر تحميل مشغّل اليوتيوب. استخدم زر «افتح على يوتيوب».</div>'; return; }
+      if (!(window.YT && window.YT.Player)) {
+        host.innerHTML = '<div class="notice err">تعذّر تحميل المشغّل داخل المنصة. <a class="yt-alt" href="' + M.esc(it.url) + '" target="_blank" rel="noopener">افتح على يوتيوب</a></div>';
+        return;
+      }
       const opts = {
         host: 'https://www.youtube-nocookie.com',
         playerVars: { rel: 0, modestbranding: 1, playsinline: 1, hl: 'ar' },
@@ -267,6 +276,15 @@
   function startTick() { stopTick(); ticker = setInterval(persist, 1000); }
   function stopTick() { if (ticker) { clearInterval(ticker); ticker = null; } }
 
+  function paintProgress(pctX, st, iw, dur) {
+    const bar = document.getElementById('plBar'), pctEl = document.getElementById('plPct'),
+      statEl = document.getElementById('plStat'), watchEl = document.getElementById('plWatch');
+    const v = Math.max(0, Math.min(100, Number(pctX) || 0));
+    if (bar) bar.style.width = (v > 0 ? Math.max(1.5, v) : 0) + '%';
+    if (pctEl) pctEl.textContent = fmtPct(v);
+    if (statEl) statEl.textContent = statusTxt(st);
+    if (watchEl && dur) watchEl.textContent = `سُمع ${fmtClock(iw)} من ${fmtClock(dur)}`;
+  }
   function persist(force, atEnd) {
     if (!P || !CUR) return;
     let t = 0, d = 0, idx = 0;
@@ -295,23 +313,24 @@
       const pd = Number(prev.dur) || 0, pw = Number(prev.iw) || 0;
       if (pd && pw >= pd * 0.97) dc = Math.min(TOTAL, dc + 1);
     }
-    if (atEnd) { iw = Math.max(iw, d); if (isPL) dc = Math.min(TOTAL, dc + 1); }
+    /* الوصول لنهاية المقطع لا يمنح إكمالًا إلا إذا كان معظمه قد سُمع فعلًا — يمنع القفز للنهاية */
+    if (atEnd && d && iw >= d * 0.95) { iw = d; if (isPL) dc = Math.min(TOTAL, dc + 1); }
     const itemDone = d ? iw >= d * 0.97 : false;
     const finished = isPL ? dc >= TOTAL : itemDone;
     let raw;
     if (isPL) raw = Math.round((Math.min(TOTAL, dc + (d ? Math.min(1, iw / d) : 0)) / TOTAL) * 100);
     else raw = Math.round(Math.min(1, d ? iw / d : 0) * 100);
     const pct = finished ? 100 : Math.min(99, Math.max(Number(prev.pct) || 0, raw));
+    const pctX = finished ? 100 : (isPL
+      ? Math.min(99, (Math.min(TOTAL, dc + (d ? Math.min(1, iw / d) : 0)) / TOTAL) * 100)
+      : Math.min(99, d ? (iw / d) * 100 : 0));
     const watched = (Number(prev.watched) || 0) + gained;
     const st = finished ? 'done' : pct > 0 ? 'live' : 'new';
     const r = put(CUR.id, {
-      pct, pos: t >= 2 ? Math.round(t) : (prev.pos || 0), dur: Math.round(d), idx, watched,
+      pct, pctX: Math.round(pctX * 10) / 10, pos: t >= 2 ? Math.round(t) : (prev.pos || 0), dur: Math.round(d), idx, watched,
       iw: Math.round(iw), dc, status: st, updated: Date.now()
     }, { title: CUR.title, sec: CURSEC, type: CUR.type, minutes: Math.round(d / 60) });
-    const bar = document.getElementById('plBar'), pctEl = document.getElementById('plPct'), statEl = document.getElementById('plStat');
-    if (bar) bar.style.width = pct + '%';
-    if (pctEl) pctEl.textContent = pct + '%';
-    if (statEl) statEl.textContent = statusTxt(st);
+    paintProgress(pctX, st, iw, d);
     if (st === 'done' && prev.status !== 'done') onDone(CUR, r);
     flush(!!force);
     if (force) renderLog();
@@ -487,15 +506,30 @@
     const url = document.getElementById('url').value.trim();
     const box = document.getElementById('result');
     if (!/^https?:\/\//i.test(url)) { box.innerHTML = '<div class="notice err">ألصق رابطًا صحيحًا يبدأ بـ https://</div>'; return; }
+    /* النموذج يقبل روابط يوتيوب فقط */
+    if (!/^https?:\/\/(?:[\w-]+\.)*(?:youtube\.com|youtu\.be)(?:\/|$)/i.test(url)) {
+      box.innerHTML = '<div class="notice err">هذا الرابط ليس من يوتيوب. يقبل النموذج روابط يوتيوب فقط، مثل https://www.youtube.com/watch?v=… أو https://youtu.be/…</div>';
+      return;
+    }
+    if (!ytIdOf(url)) {
+      box.innerHTML = '<div class="notice err">الرابط من يوتيوب لكنه لا يحتوي على معرّف فيديو صالح. انسخ رابط الفيديو من صفحته.</div>';
+      return;
+    }
     box.innerHTML = '<div class="notice blue">جارٍ استخراج بيانات المحاضرة…</div>';
     let d = null;
     try { const r = await fetch('/api/media?url=' + encodeURIComponent(url)); if (r.ok) d = await r.json(); } catch (e) {}
     if (d && d.ok) {
       MEDIA = d;
       box.innerHTML = mediaCard(d, !d.minutes);
-      if (!d.minutes && /youtu/.test(d.host || '')) {
+      if (!d.minutes) {
         const mins = await ytDuration(url);
         if (mins) { MEDIA.minutes = mins; box.innerHTML = mediaCard(MEDIA, false); }
+        else {
+          box.innerHTML = '<div class="notice err" style="margin-bottom:12px">تعذّر قراءة مدة الفيديو من يوتيوب. أدخل المدة بالدقائق يدويًا لإتمام الإضافة.</div>' + manualCard();
+          const t = document.getElementById('mTitle'), sp = document.getElementById('mSpeaker');
+          if (t) t.value = d.title || '';
+          if (sp) sp.value = d.author || '';
+        }
       }
       bindSave(url);
     } else { MEDIA = null; box.innerHTML = manualCard(); bindSave(url); }
@@ -520,8 +554,9 @@
         <div class="field"><label class="f">المدة بالدقائق</label><input class="i num" id="mMin" inputmode="numeric" placeholder="60"></div>
       </div><div class="medacts"><button class="btn gold block" id="saveBtn" type="button" disabled>أضف إلى إنجازي</button></div></div>`;
   }
+  const ytIdOf = u => (String(u || '').match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/) || [])[1] || '';
   function ytDuration(url) {
-    const id = (url.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{6,})/) || [])[1];
+    const id = ytIdOf(url);
     if (!id) return Promise.resolve(null);
     return loadYT().then(() => new Promise(res => {
       if (!(window.YT && window.YT.Player)) return res(null);
