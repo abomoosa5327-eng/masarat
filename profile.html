@@ -76,7 +76,8 @@ const u = new URLSearchParams(location.search).get('u');
   }
   document.title = j.user.name + ' — مسارين';
   document.getElementById('uname').textContent = j.user.name;
-  document.getElementById('usub').textContent = '@' + j.user.username + ' · عضو منذ ' + M.fmtDate(j.user.joined);
+  const uname = j.user.username.includes('@') ? j.user.username : '@' + j.user.username;
+  document.getElementById('usub').textContent = uname + ' · عضو منذ ' + M.fmtDate(j.user.joined);
   document.getElementById('stats').innerHTML = `
     <div class="stat t-today"><div class="k">الصفحات</div><div class="v num">${M.fmt(j.totals.pages)}</div><div class="u">صفحة مقروءة</div></div>
     <div class="stat t-week"><div class="k">دقائق السماع</div><div class="v num">${M.fmt(j.totals.minutes)}</div><div class="u">${M.fmtDur(j.totals.minutes)}</div></div>
