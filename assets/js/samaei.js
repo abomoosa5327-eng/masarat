@@ -1,8 +1,9 @@
 /* مسارين — المسار السماعي: الأقسام الثمانية، المشغّل المدمج، تتبّع الاستماع، التقييمات */
 (() => {
-  const TYPES = { video: 'مقطع واحد', playlist: 'قائمة تشغيل', channel: 'قناة على يوتيوب', telegram: 'قناة على تليجرام' };
-  const TICON = { video: 'head', playlist: 'pages', channel: 'link', telegram: 'link' };
+  const TYPES = { video: 'مقطع واحد', playlist: 'قائمة تشغيل', channel: 'قناة على يوتيوب', telegram: 'قناة على تليجرام', list: 'قائمة مقاطع' };
+  const TICON = { video: 'head', playlist: 'pages', channel: 'link', telegram: 'link', list: 'play' };
   let DATA = null, CURSEC = null, CUR = null, P = null, TOTAL = 1;
+  let NEXT = null, autoTimer = null, autoOn = false, cdLeft = 0;
   let acc = 0, lastT = null, ticker = null, dirty = false, savedAt = 0, playing = false;
   const $ = s => document.querySelector(s);
   const byId = id => {
@@ -75,7 +76,7 @@
       for (const it of s.items) {
         it.sec = s.id;
         if (it.type === 'telegram' && it.ref && !it.tg) it.tg = String(it.ref);
-        if (it.type !== 'channel' || !Array.isArray(it.videos) || !it.videos.length) continue;
+        if (!['channel', 'list'].includes(it.type) || !Array.isArray(it.videos) || !it.videos.length) continue;
         it.kids = it.videos.map(v => ({
           id: it.id + '~' + v.vid, type: 'video', vid: v.vid, title: v.title,
           url: 'https://www.youtube.com/watch?v=' + v.vid,
@@ -114,25 +115,34 @@
     const r = rec(it.id), st = statusOf(r), pct = r ? r.pct : 0;
     const isGrp = !!it.kids, g = isGrp ? grpStat(it) : null;
     const ext = it.type === 'telegram' || (it.type === 'channel' && !isGrp);
+    const soon = it.type === 'list' && !isGrp;          // قائمة أُعلنت ولم تُضف مقاطعها بعد
     const sub = isGrp
-      ? `${clipsTxt(it.kids.length)} تعمل داخل المنصة`
+      ? `${clipsTxt(it.kids.length)} داخل المنصة`
+      : soon ? 'قائمة مقاطع · تُضاف قريبًا'
       : `${TYPES[it.type] || ''}${it.ytitle && it.ytitle !== it.title ? ' · ' + M.esc(it.ytitle) : ''}`;
     const barPct = isGrp ? g.pct : pct;
     const badge = isGrp
       ? (g.started ? `${M.fmt(g.done)} من ${M.fmt(g.total)} مكتمل` : clipsTxt(g.total))
+      : soon ? 'قريبًا'
       : (st === 'new' ? (ext ? 'خارجي' : 'لم تبدأ') : statusTxt(st) + ' · ' + pct + '%');
     return `<button class="sama-row" data-id="${it.id}" type="button">
         <span class="sr-ic">${icon(isGrp ? 'play' : (TICON[it.type] || 'head'))}</span>
         <span class="sr-t"><b>${M.esc(it.title)}</b>
           <span class="sr-s">${sub}</span>
           ${barPct ? `<span class="sr-p"><i style="width:${barPct}%"></i></span>` : ''}</span>
-        <span class="sr-b ${isGrp ? (g.done === g.total ? 'done' : g.started ? 'live' : 'new') : st}">${badge}</span>
+        <span class="sr-b ${isGrp ? (g.done === g.total ? 'done' : g.started ? 'live' : 'new') : soon ? 'soon' : st}">${badge}</span>
         <span class="sr-go">${icon('back')}</span>
       </button>`;
   }
   function bindRows(scope) {
     document.querySelectorAll(scope + ' .sama-row').forEach(b => {
-      b.onclick = () => { const hit = byId(b.dataset.id); if (hit && hit.item.kids) openGroup(hit.item); else openItem(b.dataset.id); };
+      b.onclick = () => {
+        const hit = byId(b.dataset.id);
+        if (!hit) return;
+        if (hit.item.kids) openGroup(hit.item);
+        else if (hit.item.type === 'list') openSoon(hit.item, hit.sec);
+        else openItem(b.dataset.id);
+      };
     });
   }
 
@@ -170,8 +180,8 @@
     CUR = null; CURSEC = ch.sec || CURSEC; renderTiles();
     const g = grpStat(ch);
     $('#panel').innerHTML = `<div class="sama-sec">
-      <div class="sec-head"><div><span class="kicker">قناة</span><h2>${M.esc(ch.title)}</h2>
-        <p>آخر ${clipsTxt(ch.kids.length)} من القناة، تُشغَّل كلها داخل المنصة مع حفظ موضع الاستماع والتقييم.</p></div>
+      <div class="sec-head"><div><span class="kicker">${ch.type === 'list' ? 'قائمة' : 'قناة'}</span><h2>${M.esc(ch.title)}</h2>
+        <p>${ch.type === 'list' ? 'مقاطع هذه القائمة' : 'آخر ' + clipsTxt(ch.kids.length) + ' من القناة'}، تُشغَّل كلها داخل المنصة مع حفظ موضع الاستماع والتقييم.</p></div>
         <span class="pill">${clipsTxt(ch.kids.length)}</span></div>
       <div class="sama-list">${ch.kids.map(rowHtml).join('')}</div>
       <p class="tiny muted" style="margin:14px 0 0">${g.started ? `${M.fmt(g.done)} مكتمل من ${M.fmt(g.total)} · متوسط التقدّم ${g.pct}%` : 'لم تبدأ أي مقطع بعد.'}</p>
@@ -180,6 +190,21 @@
     $('#panelSec').hidden = false;
     $('#panelSec').scrollIntoView({ behavior: 'smooth', block: 'start' });
     history.replaceState(null, '', '#g=' + ch.id);
+  }
+
+  /* قائمة أُعلنت ولم تصل مقاطعها بعد: صفحة هادئة بلا أي شارة حمراء */
+  function openSoon(it, sec) {
+    CUR = null; CURSEC = sec ? sec.id : CURSEC; renderTiles();
+    $('#panel').innerHTML = `<div class="sama-sec">
+      <div class="sec-head"><div><span class="kicker">قائمة</span><h2>${M.esc(it.title)}</h2>
+        <p>هذه القائمة قيد التجهيز، وستُضاف مقاطعها وتُشغَّل داخل المنصة مثل بقية القوائم.</p></div>
+        <span class="pill">قريبًا</span></div>
+      <div class="sama-empty">${icon('play')}<b>لم تُضف مقاطعها بعد</b>
+        <span>اختر قسمًا آخر من الأقسام الثمانية، أو ارجع إلى «بثوث (بودكاست)» لبقية القوائم.</span></div>
+    </div>`;
+    $('#panelSec').hidden = false;
+    $('#panelSec').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    history.replaceState(null, '', '#g=' + it.id);
   }
 
   /* ——— العنصر ——— */
@@ -194,6 +219,13 @@
     const par = hit.parent;
     const rest = par ? par.kids.filter(x => x.id !== it.id) : hit.sec.items.filter(x => x.id !== it.id);
     const backTo = par ? par.title : hit.sec.title;
+    /* المادة التالية في نفس القناة/القسم: للانتقال التلقائي بعد انتهاء المقطع */
+    const seq = par ? par.kids : hit.sec.items;
+    const i0 = seq.findIndex(x => x.id === it.id);
+    NEXT = null;
+    for (let i = i0 + 1; i < seq.length; i++) { if (seq[i].type !== 'telegram') { NEXT = seq[i]; break; } }
+    stopAuto();
+    const auto = autoOn; autoOn = false;
     const altHref = M.esc(it.url);
     const altTxt = isTg ? 'افتح على تليجرام' : 'افتح على يوتيوب';
     const subLine = isTg
@@ -220,9 +252,16 @@
              <div class="pl-meta"><span id="plPct">${fmtPct(r.pctX != null ? r.pctX : r.pct)}</span><span id="plStat">${statusTxt(statusOf(r))}</span>
                <span class="pl-watch" id="plWatch">${r.iw ? `سُمع ${fmtClock(r.iw)} من ${fmtClock(r.dur)}` : 'لم يُسمع منه شيء بعد'}</span>
                <button class="btn sm ghost" id="rateBtn" type="button">${icon('star')} قيّم</button>
+               ${NEXT ? `<button class="btn sm ghost" id="plNextBtn" type="button">${icon('arrowL')} المقطع التالي</button>` : ''}
              </div>
              <p class="pl-note">${icon('check')} يُقاس التقدّم بزمن مشاهدتك الفعلي: التقديم اليدوي أو السحب على الشريط لا يُحتسب، ولا يكتمل المقطع إلا بمشاهدته حتى نهايته.</p>
            </div>`}
+      ${NEXT ? `<div class="pl-next" id="plNext" hidden>
+        <span class="pn-t">انتهى المقطع · التالي: <b>${M.esc(NEXT.title)}</b></span>
+        <span class="pn-cd" id="plCd"></span>
+        <span class="pn-btns"><button class="btn sm gold" id="plGoNext" type="button">${icon('play')} شغّله الآن</button>
+          <button class="btn sm ghost" id="plStay" type="button">إلغاء</button></span>
+      </div>` : ''}
       <div class="pl-rate" id="plRate"></div>
       <div class="pl-rest">
         <h3>${par ? 'بقية مقاطع القناة' : 'بقية ' + M.esc(hit.sec.title)}</h3>
@@ -239,15 +278,19 @@
     $('#backSec').onclick = () => par ? openGroup(par) : openSection(hit.sec.id, true);
     document.querySelectorAll('#panel .pl-rest .sama-row').forEach(b => b.onclick = () => { openItem(b.dataset.id); $('#panelSec').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     $('#panelSec').hidden = false;
-    if (!location.hash.startsWith('#i=')) history.replaceState(null, '', '#i=' + it.id);
+    history.replaceState(null, '', '#i=' + it.id);
+    const gn = $('#plGoNext'), gb = $('#plNextBtn'), gs = $('#plStay');
+    if (gn) gn.onclick = goNext;
+    if (gb) gb.onclick = goNext;
+    if (gs) gs.onclick = () => { stopAuto(); const bar = $('#plNext'); if (bar) bar.hidden = true; };
     loadReviews(it.id, $('#plRate'));
     if (!ext) {
       if ($('#rateBtn')) $('#rateBtn').onclick = () => rateModal(it);
-      mountPlayer(it);
+      mountPlayer(it, auto);
     }
   }
 
-  function mountPlayer(it) {
+  function mountPlayer(it, auto) {
     const r = rec(it.id) || {};
     lastT = null; playing = false;
     loadYT().then(() => {
@@ -259,7 +302,7 @@
       }
       const opts = {
         host: 'https://www.youtube-nocookie.com',
-        playerVars: { rel: 0, modestbranding: 1, playsinline: 1, hl: 'ar' },
+        playerVars: { rel: 0, modestbranding: 1, playsinline: 1, hl: 'ar', autoplay: auto ? 1 : 0 },
         events: {
           onReady: ev => {
             P = ev.target;
@@ -269,12 +312,18 @@
             } catch (e) { TOTAL = 1; }
             const pos = Number(r.pos) || 0;
             if (pos > 5) { try { P.seekTo(pos, true); } catch (e) {} }
+            if (auto) { try { P.playVideo(); } catch (e) {} }
             startTick();
           },
           onStateChange: ev => {
             if (ev.data === window.YT.PlayerState.PLAYING) { playing = true; startTick(); }
             else if (ev.data === window.YT.PlayerState.PAUSED) { playing = false; stopTick(); persist(true); }
-            else if (ev.data === window.YT.PlayerState.ENDED) { playing = true; persist(true, true); playing = false; stopTick(); }
+            else if (ev.data === window.YT.PlayerState.ENDED) {
+              playing = true; persist(true, true); playing = false; stopTick();
+              let lastOfPL = false;
+              try { lastOfPL = CUR && CUR.type === 'playlist' && TOTAL > 1 && (P.getPlaylistIndex() || 0) < TOTAL - 1; } catch (e) {}
+              if (NEXT && !lastOfPL) startAuto();      // الانتقال للدرس التالي داخل المشغّل
+            }
           }
         }
       };
@@ -287,6 +336,30 @@
       }
       new window.YT.Player(host, opts);
     });
+  }
+
+  /* ——— الانتقال التلقائي للدرس التالي ——— */
+  function stopAuto() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
+  function startAuto() {
+    const bar = document.getElementById('plNext'), cd = document.getElementById('plCd');
+    if (!bar || !NEXT) return;
+    bar.hidden = false; cdLeft = 7;
+    if (cd) cd.textContent = 'يبدأ خلال ' + M.fmt(cdLeft) + ' ثوانٍ';
+    stopAuto();
+    autoTimer = setInterval(() => {
+      if (document.querySelector('.modal.open')) return;   // ننتظر إغلاق نافذة التقييم
+      cdLeft -= 1;
+      if (cdLeft <= 0) { stopAuto(); goNext(); return; }
+      if (cd) cd.textContent = 'يبدأ خلال ' + M.fmt(cdLeft) + ' ثوانٍ';
+    }, 1000);
+  }
+  function goNext() {
+    if (!NEXT) return;
+    const id = NEXT.id;
+    stopAuto(); autoOn = true;
+    openItem(id);
+    const p = document.getElementById('panelSec');
+    if (p) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function startTick() { stopTick(); ticker = setInterval(persist, 1000); }
@@ -686,7 +759,11 @@
     const sm = location.hash.match(/^#s=([a-z]+)$/);
     const gm = location.hash.match(/^#g=(.+)$/);
     if (m) { openItem(decodeURIComponent(m[1])); setTimeout(() => $('#panelSec').scrollIntoView({ block: 'start' }), 120); }
-    else if (gm) { const g = byId(decodeURIComponent(gm[1])); if (g && g.item.kids) openGroup(g.item); }
+    else if (gm) {
+      const g = byId(decodeURIComponent(gm[1]));
+      if (g && g.item.kids) openGroup(g.item);
+      else if (g && g.item.type === 'list') openSoon(g.item, g.sec);
+    }
     else if (sm) { openSection(sm[1], true); }
     else if (location.hash === '#sections') document.getElementById('tilesSec').scrollIntoView({ behavior: 'smooth' });
     window.addEventListener('hashchange', () => {

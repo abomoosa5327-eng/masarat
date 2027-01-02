@@ -692,7 +692,7 @@
      "id": "sm-mok-2",
      "type": "video",
      "ref": "FFAyIaIu7-A",
-     "title": "الميت دماغيًا",
+     "title": "الميت دماغيا",
      "url": "https://www.youtube.com/watch?v=FFAyIaIu7-A",
      "vid": "FFAyIaIu7-A",
      "thumb": "https://i.ytimg.com/vi/FFAyIaIu7-A/mqdefault.jpg",
@@ -808,6 +808,28 @@
      "thumb": "https://i.ytimg.com/vi/4LvIasUHjzA/mqdefault.jpg",
      "author": "تَذكِره ",
      "ytitle": "غض البصر // الشيخ خالد السبت"
+    },
+    {
+     "id": "sm-mok-13",
+     "type": "video",
+     "ref": "3Ybt2Rah1Ks",
+     "title": "هكذا علمتني الحياة",
+     "url": "https://www.youtube.com/watch?v=3Ybt2Rah1Ks",
+     "vid": "3Ybt2Rah1Ks",
+     "thumb": "https://i.ytimg.com/vi/3Ybt2Rah1Ks/mqdefault.jpg",
+     "author": "خزائن الرحمن",
+     "ytitle": "هكذا علّمتني الحياة {1} {{40}} الشيخ علي بن عبد الخالق القرني"
+    },
+    {
+     "id": "sm-mok-14",
+     "type": "video",
+     "ref": "b7q4YALhAJY",
+     "title": "إياك والتلون",
+     "url": "https://www.youtube.com/watch?v=b7q4YALhAJY",
+     "vid": "b7q4YALhAJY",
+     "thumb": "https://i.ytimg.com/vi/b7q4YALhAJY/mqdefault.jpg",
+     "author": "خزائن الرحمن",
+     "ytitle": "إيّاك والتلوُّنَ! {{25}} الشيخ علي بن عبد الخالق القرني"
     }
    ]
   },
@@ -1373,6 +1395,28 @@
        "title": "إتيكيت عربة التسوق! ❌✅ هل ترتكبين هذا الخطأ في السوبر ماركت؟ | #اتيكيت_فتيات | عالم #صلصال #shorts"
       }
      ]
+    },
+    {
+     "id": "sm-pod-17",
+     "type": "list",
+     "ref": "alajawid",
+     "title": "الأجاويد",
+     "url": "",
+     "videos": []
+    },
+    {
+     "id": "sm-pod-16",
+     "type": "list",
+     "ref": "mubdun-list",
+     "title": "بودكاست مبدعون",
+     "url": "https://www.youtube.com/watch?v=MDNFOiN-G7E",
+     "author": "مبدعون",
+     "videos": [
+      {
+       "vid": "MDNFOiN-G7E",
+       "title": "القراءة السريعة"
+      }
+     ]
     }
    ]
   },
@@ -1779,7 +1823,7 @@
   },
   {
    "id": "qasaid",
-   "title": "قصائد وأشعار",
+   "title": "قصائد إيمانية",
    "desc": "نونيّات وقصائد في العقيدة والآداب ووصف الجنة، بصوت عدد من المنشدين والقُرّاء.",
    "icon": "pen",
    "items": [
