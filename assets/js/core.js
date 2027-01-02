@@ -348,8 +348,8 @@ function paintChrome(active) {
       <span class="tiny">بياناتك محفوظة في حسابك.</span>
     </div>
     <div class="fbadges">
-      <a class="fbadge" href="https://khatma.islamic1.workers.dev/#/app" target="_blank" rel="noopener" title="ختمتين — ختمتي الشهرية والسنوية" aria-label="ختمتين — ختمتي الشهرية والسنوية"><img src="assets/img/khatma.png" alt="ختمتين"></a>
-      <a class="fbadge" href="https://daqiqatayn.pages.dev" target="_blank" rel="noopener" title="دقيقتين — فائدة في دقيقتين" aria-label="دقيقتين — فائدة في دقيقتين"><img src="assets/img/daqiqatayn.png" alt="دقيقتين"></a>
+      <a class="fbadge" href="https://khatma.islamic1.workers.dev/#/app" target="_blank" rel="noopener" title="ختمتين — ختمتي الشهرية والسنوية" aria-label="ختمتين — ختمتي الشهرية والسنوية"><img src="assets/img/khatma.png" alt="ختمتين" width="40" height="40" loading="lazy" decoding="async"></a>
+      <a class="fbadge" href="https://daqiqatayn.pages.dev" target="_blank" rel="noopener" title="دقيقتين — فائدة في دقيقتين" aria-label="دقيقتين — فائدة في دقيقتين"><img src="assets/img/daqiqatayn.png" alt="دقيقتين" width="40" height="40" loading="lazy" decoding="async"></a>
     </div>
   </div></footer>
   <nav class="tabbar">
