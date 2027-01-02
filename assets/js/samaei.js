@@ -35,7 +35,7 @@
     if (!force && now - savedAt < 6000) return;
     savedAt = now; dirty = false; M.save();
   }
-  const statusOf = r => !r || !r.pct ? 'new' : (r.pct >= 95 ? 'done' : 'live');
+  const statusOf = r => !r || !r.pct ? 'new' : (r.pct >= 100 ? 'done' : 'live');
   const statusTxt = st => st === 'done' ? 'مكتملة' : st === 'live' ? 'قيد الاستماع' : 'لم تبدأ';
   function speakerOf(it) {
     let a = String(it.author || '').trim();
@@ -199,6 +199,7 @@
                <button class="btn sm ghost" id="rateBtn" type="button">${icon('star')} قيّم</button>
                <a class="yt-alt" href="${altHref}" target="_blank" rel="noopener">${altTxt}</a>
              </div>
+             <p class="pl-note">${icon('check')} يُقاس التقدّم بزمن مشاهدتك الفعلي: التقديم اليدوي أو السحب على الشريط لا يُحتسب، ولا يكتمل المقطع إلا بمشاهدته حتى نهايته.</p>
            </div>`}
       <div class="pl-rate" id="plRate"></div>
       <div class="pl-rest">
@@ -248,7 +249,7 @@
           onStateChange: ev => {
             if (ev.data === window.YT.PlayerState.PLAYING) { playing = true; startTick(); }
             else if (ev.data === window.YT.PlayerState.PAUSED) { playing = false; stopTick(); persist(true); }
-            else if (ev.data === window.YT.PlayerState.ENDED) { playing = true; persist(true); playing = false; stopTick(); }
+            else if (ev.data === window.YT.PlayerState.ENDED) { playing = true; persist(true, true); playing = false; stopTick(); }
           }
         }
       };
@@ -266,30 +267,46 @@
   function startTick() { stopTick(); ticker = setInterval(persist, 1000); }
   function stopTick() { if (ticker) { clearInterval(ticker); ticker = null; } }
 
-  function persist(force) {
+  function persist(force, atEnd) {
     if (!P || !CUR) return;
     let t = 0, d = 0, idx = 0;
     try { t = P.getCurrentTime() || 0; d = P.getDuration() || 0; idx = (P.getPlaylistIndex && P.getPlaylistIndex()) || 0; } catch (e) { return; }
+    const prev = rec(CUR.id) || {};
+    /* الزمن الحقيقي المسموع: أي قفزة في المؤشر (تقديم أو رجوع) لا تُحتسب استماعًا */
+    let gained = 0;
     if (lastT != null && t > lastT) {
       const delta = t - lastT;
-      if (delta < 6) {           // قفزات التقديم ليست استماعًا
-        acc += delta;
-        if (acc >= 60) { const m = Math.floor(acc / 60); acc -= m * 60; M.bump('minutes', m); }
-      }
+      if (delta < 6) gained = delta;
     }
     lastT = t;
     if (!d) return;
     // لا نكتب فوق تقدّم محفوظ إلا أثناء تشغيل فعلي
     if (!playing && !force) return;
     if (!force && t < 2) return;
-    const raw = Math.max(0, Math.min(100, Math.round(((idx + t / d) / TOTAL) * 100)));
-    const prev = rec(CUR.id) || {};
-    const pct = Math.max(Number(prev.pct) || 0, raw);   // التقدّم لا يتراجع
-    const watched = (prev.watched || 0) + (force ? 0 : 1);
-    const st = pct >= 95 ? 'done' : pct > 0 ? 'live' : 'new';
+    if (gained > 0) {
+      acc += gained;
+      if (acc >= 60) { const m = Math.floor(acc / 60); acc -= m * 60; M.bump('minutes', m); }
+    }
+    const isPL = CUR.type === 'playlist' && TOTAL > 1;
+    const sameIdx = Number(prev.idx || 0) === idx;
+    let iw = (sameIdx ? (Number(prev.iw) || 0) : 0) + gained;   // المسموع فعلًا من المقطع الحالي
+    let dc = Number(prev.dc) || 0;                              // عدد المقاطع المكتملة في القائمة
+    if (!sameIdx) {
+      const pd = Number(prev.dur) || 0, pw = Number(prev.iw) || 0;
+      if (pd && pw >= pd * 0.97) dc = Math.min(TOTAL, dc + 1);
+    }
+    if (atEnd) { iw = Math.max(iw, d); if (isPL) dc = Math.min(TOTAL, dc + 1); }
+    const itemDone = d ? iw >= d * 0.97 : false;
+    const finished = isPL ? dc >= TOTAL : itemDone;
+    let raw;
+    if (isPL) raw = Math.round((Math.min(TOTAL, dc + (d ? Math.min(1, iw / d) : 0)) / TOTAL) * 100);
+    else raw = Math.round(Math.min(1, d ? iw / d : 0) * 100);
+    const pct = finished ? 100 : Math.min(99, Math.max(Number(prev.pct) || 0, raw));
+    const watched = (Number(prev.watched) || 0) + gained;
+    const st = finished ? 'done' : pct > 0 ? 'live' : 'new';
     const r = put(CUR.id, {
       pct, pos: t >= 2 ? Math.round(t) : (prev.pos || 0), dur: Math.round(d), idx, watched,
-      status: st, updated: Date.now()
+      iw: Math.round(iw), dc, status: st, updated: Date.now()
     }, { title: CUR.title, sec: CURSEC, type: CUR.type, minutes: Math.round(d / 60) });
     const bar = document.getElementById('plBar'), pctEl = document.getElementById('plPct'), statEl = document.getElementById('plStat');
     if (bar) bar.style.width = pct + '%';

@@ -738,6 +738,8 @@ footer.site .fbadge:focus-visible{outline:2px solid #F0C24B;outline-offset:3px}
 .sama-tile:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(8,21,44,.14);border-color:var(--sky-9)}
 .sama-tile.active{border-color:var(--blue);background:linear-gradient(170deg,#F3FAFF,#E4F3FD);box-shadow:0 0 0 2px rgba(12,77,151,.16)}
 .sama-tile.active .ic{background:var(--blue);color:#fff;border-color:var(--blue)}
+.pl-note{display:flex;gap:7px;align-items:flex-start;margin:10px 0 0;font-size:12px;line-height:1.7;color:var(--slate)}
+.pl-note .ico{width:14px;height:14px;flex:none;margin-top:3px;color:var(--blue)}
 .yt-alt{font-size:11.5px;color:var(--slate);text-decoration:underline;text-underline-offset:3px;margin-inline-start:auto}
 .yt-alt:hover{color:var(--blue)}
 .pl-frame.tg{background:#fff;padding:0;overflow:hidden}
