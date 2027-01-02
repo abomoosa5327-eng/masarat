@@ -419,7 +419,7 @@
     if (!box) return;
     box.innerHTML = '<div class="tiny muted">جارٍ تحميل التقييمات…</div>';
     let d = null;
-    try { d = await (await fetch('/api/reviews?book=' + encodeURIComponent(id))).json(); } catch (e) {}
+    try { d = await Auth.api('/api/reviews?book=' + encodeURIComponent(id)); } catch (e) {}
     if (!d || !d.ok) { box.innerHTML = '<div class="tiny muted">تعذّر تحميل التقييمات.</div>'; return; }
     const items = (d.items || []).slice(0, 4);
     box.innerHTML = `<div class="rv-head">
@@ -435,7 +435,7 @@
     // نقرأ تقييمي السابق أولًا حتى أقدر أعدّله أو أحذفه
     let mine = null;
     try {
-      const d = await (await fetch('/api/reviews?book=' + encodeURIComponent(it.id))).json();
+      const d = await Auth.api('/api/reviews?book=' + encodeURIComponent(it.id));
       mine = (d && d.mine) || null;
     } catch (e) {}
     const id = 'rvm' + Date.now().toString(36);

@@ -55,6 +55,21 @@ const u = new URLSearchParams(location.search).get('u');
   try { data = await (await fetch('data/books.json')).json(); } catch (e) {}
   const byId = {};
   data.books.forEach(b => byId[b.id] = b);
+  // عناوين وأعداد صفحات كتب العلماء: تُجلب الأجزاء المطلوبة فقط
+  const shardOf = id => { let h = 2166136261; for (let i = 0; i < String(id).length; i++) { h ^= String(id).charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) % 16; };
+  async function fillUluma(ids) {
+    const need = [...new Set(ids.filter(id => !byId[id]).map(shardOf))];
+    for (const k of need) {
+      try {
+        const m = await (await fetch('data/uluma/m-' + k + '.json')).json();
+        for (const id in m) {
+          if (byId[id]) continue;
+          const a = m[id];
+          byId[id] = { id, title: a[0], author: a[1], pages: a[2] || 0, arch: { id: a[3] } };
+        }
+      } catch (e) {}
+    }
+  }
   let j;
   let uu = u;
   if (!uu && Auth.get()) {
@@ -78,6 +93,7 @@ const u = new URLSearchParams(location.search).get('u');
   }
   // نحوّل الرابط إلى المعرّف العام الرمزي بدل البريد أو اسم الدخول
   if (j.canonical && j.canonical !== u) history.replaceState(null, '', 'profile.html?u=' + encodeURIComponent(j.canonical));
+  await fillUluma((j.books || []).map(b => b.id).concat((j.reviews || []).map(r => r.book)));
   document.title = j.user.name + ' — مسارين';
   document.getElementById('uname').textContent = j.user.name;
   document.getElementById('usub').textContent = 'قارئ في مسارين · عضو منذ ' + M.fmtDate(j.user.joined);
