@@ -430,36 +430,52 @@
         ${x.text ? `<p>${M.esc(x.text)}</p>` : ''}</div>`).join('')}`;
   }
 
-  function rateModal(it, cert) {
+  async function rateModal(it, cert) {
     if (!Auth.get()) { Auth.go('/listen.html#i=' + it.id); return; }
+    // نقرأ تقييمي السابق أولًا حتى أقدر أعدّله أو أحذفه
+    let mine = null;
+    try {
+      const d = await (await fetch('/api/reviews?book=' + encodeURIComponent(it.id))).json();
+      mine = (d && d.mine) || null;
+    } catch (e) {}
     const id = 'rvm' + Date.now().toString(36);
+    const cur = mine ? (mine.rating || 0) : 0;
     document.body.insertAdjacentHTML('beforeend', `
       <div class="modal open" id="${id}"><div class="box">
         <h3>تقييم «${M.esc(it.title)}»</h3>
-        <p class="small muted">تقييمك يظهر لكل المستمعين مع اسمك.</p>
+        <p class="small muted">${mine ? 'لديك تقييم محفوظ لهذه المحاضرة — يمكنك تعديله أو حذفه في أي وقت.' : 'تقييمك يظهر لكل المستمعين مع اسمك.'}</p>
         <div class="field"><label class="f">تقييمك</label>
-          <div class="stars" id="${id}s">${[1, 2, 3, 4, 5].map(i => `<button type="button" data-v="${i}">${icon('star')}</button>`).join('')}</div></div>
+          <div class="stars" id="${id}s">${[1, 2, 3, 4, 5].map(i => `<button type="button" data-v="${i}" class="${i <= cur ? 'on' : ''}">${icon('star')}</button>`).join('')}</div></div>
         <div class="field"><label class="f">ما استفدته (اختياري)</label>
-          <textarea class="i" id="${id}t" placeholder="اكتب فائدة مما سمعت…"></textarea></div>
+          <textarea class="i" id="${id}t" placeholder="اكتب فائدة مما سمعت…">${mine && mine.text ? M.esc(mine.text) : ''}</textarea></div>
         <div class="actions">
-          <button class="btn gold" id="${id}b" type="button">حفظ التقييم</button>
+          <button class="btn gold" id="${id}b" type="button">${mine ? 'حفظ التعديل' : 'حفظ التقييم'}</button>
+          ${mine ? `<button class="btn ghost" id="${id}d" type="button" style="color:#a3271f">حذف تقييمي</button>` : ''}
           ${cert ? `<a class="btn ghost" href="cert.html?id=${cert.id}">عرض الشهادة</a>` : ''}
           <button class="btn ghost" type="button" onclick="document.getElementById('${id}').remove()">إغلاق</button>
         </div></div></div>`);
-    let rating = 0;
+    let rating = cur;
     const box = document.getElementById(id + 's');
     box.querySelectorAll('button').forEach(b => b.onclick = () => {
       rating = Number(b.dataset.v);
       box.querySelectorAll('button').forEach(x => x.classList.toggle('on', Number(x.dataset.v) <= rating));
     });
+    const refresh = () => { loadReviews(it.id, document.getElementById('plRate')); renderRatings(); };
     document.getElementById(id + 'b').onclick = async () => {
       const text = document.getElementById(id + 't').value.trim();
       if (!rating && !text) return;
       const btn = document.getElementById(id + 'b');
       btn.disabled = true; btn.textContent = 'جارٍ الحفظ…';
       const r = await Auth.api('/api/reviews', { method: 'POST', body: JSON.stringify({ book: it.id, rating, text }) });
-      if (r.ok) { document.getElementById(id).remove(); loadReviews(it.id, document.getElementById('plRate')); toast('حُفظ تقييمك، وشكرًا لك.'); }
-      else { btn.disabled = false; btn.textContent = 'حفظ التقييم'; toast(r.status === 401 ? 'سجّل الدخول أولًا.' : 'تعذّر حفظ التقييم.'); }
+      if (r.ok) { document.getElementById(id).remove(); refresh(); toast(mine ? 'حُدّث تقييمك.' : 'حُفظ تقييمك، وشكرًا لك.'); }
+      else { btn.disabled = false; btn.textContent = mine ? 'حفظ التعديل' : 'حفظ التقييم'; toast(r.status === 401 ? 'سجّل الدخول أولًا.' : 'تعذّر حفظ التقييم.'); }
+    };
+    const del = document.getElementById(id + 'd');
+    if (del) del.onclick = async () => {
+      del.disabled = true; del.textContent = 'جارٍ الحذف…';
+      const r = await Auth.api('/api/reviews?book=' + encodeURIComponent(it.id), { method: 'DELETE' });
+      if (r.ok) { document.getElementById(id).remove(); refresh(); toast('حُذف تقييمك.'); }
+      else { del.disabled = false; del.textContent = 'حذف تقييمي'; toast('تعذّر حذف التقييم.'); }
     };
   }
 
