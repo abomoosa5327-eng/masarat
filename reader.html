@@ -66,6 +66,12 @@ const box = () => document.getElementById('pagebox');
 /* ——— وضع PDF داخل الموقع (للكتب التي لا تتوفر لها صور صفحات) ——— */
 let PDFDOC = null, PDFLOADING = null, PDFMODE = false;
 let PGMAP_P = null;   /* يُطلب مبكرًا بالتوازي مع بقية البيانات */
+let FIRST_IMG_P = null;  /* صورة الصفحة الأولى تُطلب فور وصول الخريطة، بالتوازي مع books.json */
+function prefetchFirst(rec) {
+  if (!rec || !rec.first || FIRST_IMG_P) return FIRST_IMG_P;
+  FIRST_IMG_P = loadImg('/img?u=' + encodeURIComponent(`https://archive.org/download/${rec.first}/pages/n0001.webp`));
+  return FIRST_IMG_P;
+}
 const SHEETS = new Map();
 function loadImg(src) {
   return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
@@ -88,7 +94,8 @@ async function paintSpriteArch() {
     let img;
     const local = sp.pg ? `/pg/${BOOK.id}/` : null;
     if (page === 1 && (local || sp.first)) {
-      img = await loadImg(local ? local + 'n0001.webp' : '/img?u=' + encodeURIComponent(`https://archive.org/download/${sp.first}/pages/n0001.webp`));
+      img = local ? await loadImg(local + 'n0001.webp')
+        : await (FIRST_IMG_P || loadImg('/img?u=' + encodeURIComponent(`https://archive.org/download/${sp.first}/pages/n0001.webp`)));
       cv.width = img.naturalWidth; cv.height = img.naturalHeight;
       cv.getContext('2d').drawImage(img, 0, 0);
       if (BOOK.pages > 1) { const u1 = local ? local + 't001.webp' : sheetUrl(1); if (!SHEETS.has(u1)) SHEETS.set(u1, loadImg(u1)); }
@@ -111,7 +118,10 @@ async function paintSpriteArch() {
   paintProgress();
 }
 function pgOf(id) {
-  if (!PGMAP_P) PGMAP_P = fetch('data/pg.json').then(r => r.json()).catch(() => ({}));
+  if (!PGMAP_P) {
+    PGMAP_P = fetch('data/pg.json').then(r => r.json()).catch(() => ({}));
+    PGMAP_P.then(m => prefetchFirst(m[slug]));
+  }
   return PGMAP_P.then(m => m[id] || null);
 }
 const pdfUrl = () => '/pdf?u=' + encodeURIComponent('https://archive.org/download/' + (BOOK.lin || BOOK.arch.id) + '/book.pdf');
