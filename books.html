@@ -55,13 +55,15 @@ const S0 = new URLSearchParams(location.search).get('s') || '';
 let ALL = [], SECTIONS = [], COLLS = [], FILTER = S0 || 'all', LIMIT = 6;
 const st = b => M.load().books[b.id] || null;
 
+const GOTO = { selections: 'manawaat.html#mokhtarat', kids: 'kids.html', arbaeen: 'arba3iniyat.html' };
 function renderChips() {
   const items = M.filterItems(SECTIONS);
-  const secLinks = `<a class="chip2 go" href="uluma.html">كل كتب العلماء</a>` +
-    `<a class="chip2 go" href="arba3iniyat.html">الأربعينيات</a>` +
-    `<a class="chip2 go" href="kids.html">للصغار والأطفال</a>` +
-    `<a class="chip2 go" href="tarefi.html">كتب الطريفي</a>`;
-  document.getElementById('chips').innerHTML = secLinks + M.chipsHtml(items, FILTER);
+  const secLinks = `<a class="chip2 go" href="uluma.html"><span class="ci">${M.chipIcon('all')}</span><span class="ct">كل كتب العلماء</span></a>` +
+    `<a class="chip2 go" href="tarefi.html"><span class="ci">${M.chipIcon('works')}</span><span class="ct">كتب الطريفي</span></a>`;
+  const chips = items.map(([k, t]) => GOTO[k]
+    ? `<a class="chip2 go" href="${GOTO[k]}"><span class="ci">${M.chipIcon(k)}</span><span class="ct">${M.esc(t)}</span></a>`
+    : `<button class="chip2${FILTER === k ? ' active' : ''}" data-f="${k}"><span class="ci">${M.chipIcon(k)}</span><span class="ct">${M.esc(t)}</span></button>`).join('');
+  document.getElementById('chips').innerHTML = secLinks + chips;
   document.querySelectorAll('#chips .chip2:not(.go)').forEach(c => c.onclick = () => { FILTER = c.dataset.f; LIMIT = 6; renderChips(); render(); });
 }
 

@@ -231,16 +231,14 @@ ${authorLine}
     const p = FICON_SVG[k] || FICON_SVG.all;
     return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   }
-  const SOON = { arbaeen: 'الأربعينيات', selections: 'مختارات', kids: 'للصغار والأطفال', works: 'الأعمال الكاملة' };
   function emptyState(key) {
-    const t = SOON[key];
-    const title = t ? `${t} قريبًا بإذن الله` : 'لا توجد نتائج مطابقة';
-    const sub = t ? 'نُجهّز هذا القسم الآن، وسيظهر هنا فور اكتماله. تابعنا قريبًا.'
-                  : 'جرّب كلمة أخرى في البحث، أو اختر تصنيفًا مختلفًا.';
+    const hints = { mine: 'لم تُضِف كتبًا خاصة بعد. تقدر تضيف كتابك من صفحة مقروءاتي الخاصة.',
+                    progress: 'لم تبدأ أي كتاب بعد. افتح أي كتاب وابدأ القراءة ليظهر هنا.',
+                    done: 'لا كتاب مكتمل بعد. أكمل صفحات أي كتاب ليظهر هنا.' };
     return `<div class="soon-empty">
       <div class="se-ic">${chipIcon(key)}</div>
-      <h3>${esc(title)}</h3>
-      <p>${sub}</p>
+      <h3>لا توجد كتب في هذا التصنيف</h3>
+      <p>${esc(hints[key] || 'جرّب كلمة أخرى في البحث، أو اختر تصنيفًا مختلفًا.')}</p>
     </div>`;
   }
   function chipsHtml(items, active) {
