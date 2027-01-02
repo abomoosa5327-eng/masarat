@@ -35,7 +35,12 @@
   </div>
 </section>
 
-<section class="section" style="padding:6px 0 0"><div class="wrap"><div id="secStrip"></div><script>document.getElementById("secStrip").innerHTML = M.sectionStrip("manawaat");</script></div></section>
+<section class="section" style="padding:6px 0 0"><div class="wrap"><div id="secStrip"></div><script>document.getElementById("secStrip").innerHTML = M.sectionStrip("manawaat");</script><script>(function(){var b=document.getElementById('stripShare');if(!b)return;b.onclick=function(){
+  var d={title:document.title,text:'مسارين — مسار قرائي وسماعي',url:location.origin+'/index.html'};
+  if(navigator.share){navigator.share(d).catch(function(){});return;}
+  var t=document.createElement('textarea');t.value=d.url;document.body.appendChild(t);t.select();
+  try{document.execCommand('copy');b.textContent='تم النسخ';}catch(e){}
+  setTimeout(function(){t.remove();b.textContent='مشاركة';},1500);};})();</script></div></section>
 
 <section class="section" style="padding-top:16px">
   <div class="wrap">

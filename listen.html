@@ -28,13 +28,18 @@
       <p style="color:var(--slate);max-width:66ch;margin:0">ثمانية أقسام صوتية: تلاوات قديمة، ودروس العلماء، ومحاضرات دعوية، ومحاضرات مختارة، وبثوث (بودكاست)، وكتب صوتية، وقصائد إيمانية، ومقاطع قصيرة. تُفتح القوائم وتُشغَّل داخل المنصة، ويُحفظ موضع استماعك في كل مادة، وتصدر لك شهادتك بعد إتمامها.</p>
       <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
         <a class="btn gold" href="#tilesSec">استكشف الأقسام الثمانية</a>
-        <button class="btn gold" id="addBtn" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg> أضف محاضرة سمعتها خارج المنصة</button>
+        <button class="btn beige" id="addBtn" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg> أضف محاضرة سمعتها خارج المنصة</button>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" style="padding:6px 0 0"><div class="wrap"><div id="secStrip"></div><script>document.getElementById("secStrip").innerHTML = M.sectionStrip("all");</script></div></section>
+<section class="section" style="padding:6px 0 0"><div class="wrap"><div id="secStrip"></div><script>document.getElementById("secStrip").innerHTML = M.sectionStrip("all");</script><script>(function(){var b=document.getElementById('stripShare');if(!b)return;b.onclick=function(){
+  var d={title:document.title,text:'مسارين — مسار قرائي وسماعي',url:location.origin+'/index.html'};
+  if(navigator.share){navigator.share(d).catch(function(){});return;}
+  var t=document.createElement('textarea');t.value=d.url;document.body.appendChild(t);t.select();
+  try{document.execCommand('copy');b.textContent='تم النسخ';}catch(e){}
+  setTimeout(function(){t.remove();b.textContent='مشاركة';},1500);};})();</script></div></section>
 
 <section class="section tight" id="tilesSec">
   <div class="wrap">

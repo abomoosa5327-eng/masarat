@@ -124,23 +124,33 @@
     const badge = isGrp
       ? (g.started ? `${M.fmt(g.done)} من ${M.fmt(g.total)} مكتمل` : clipsTxt(g.total))
       : soon ? 'قريبًا'
-      : (st === 'new' ? (ext ? 'خارجي' : 'لم تبدأ') : statusTxt(st) + ' · ' + pct + '%');
+      : (st === 'new' ? (ext ? 'خارجي' : 'لم تبدأ') : (st === 'done' ? icon('check') + ' مكتملة' : statusTxt(st) + ' · ' + pct + '%'));
     return `<button class="sama-row" data-id="${it.id}" type="button">
         <span class="sr-ic">${icon(isGrp ? 'play' : (TICON[it.type] || 'head'))}</span>
         <span class="sr-t"><b>${M.esc(it.title)}</b>
           <span class="sr-s">${sub}</span>
           ${barPct ? `<span class="sr-p"><i style="width:${barPct}%"></i></span>` : ''}</span>
         <span class="sr-b ${isGrp ? (g.done === g.total ? 'done' : g.started ? 'live' : 'new') : soon ? 'soon' : st}">${badge}</span>
+        ${(!isGrp && !soon && it.url) ? `<span class="sr-play" data-play="${it.id}" role="button" tabindex="0" title="شغّل داخل المنصة">شغّل هنا</span>` : ''}
         <span class="sr-go">${icon('back')}</span>
       </button>`;
   }
   function bindRows(scope) {
     document.querySelectorAll(scope + ' .sama-row').forEach(b => {
-      b.onclick = () => {
+      b.onclick = (e) => {
         const hit = byId(b.dataset.id);
         if (!hit) return;
+        /* «شغّل هنا»: المشغّل المضمّن داخل المنصة (خيار ثانوي) */
+        if (e.target.closest && e.target.closest('.sr-play')) {
+          e.preventDefault(); e.stopPropagation();
+          openItem(b.dataset.id);
+          const ps = $('#panelSec'); if (ps) ps.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
         if (hit.item.kids) openGroup(hit.item);
         else if (hit.item.type === 'list') openSoon(hit.item, hit.sec);
+        /* الافتراضي: يفتح يوتيوب في تاب جديد */
+        else if (hit.item.url) { const w = window.open(hit.item.url, '_blank', 'noopener'); if (!w) openItem(b.dataset.id); }
         else openItem(b.dataset.id);
       };
     });
@@ -618,7 +628,7 @@
           <span class="lg-bar"><i style="width:${r.pct}%"></i></span></span>
         <span class="lg-meta">
           <span class="lg-dur">${dur}</span>
-          <span class="lg-st ${st}">${statusTxt(st)} · ${r.pct}%</span>
+          <span class="lg-st ${st}">${st === 'done' ? icon('check') + ' مكتملة' : statusTxt(st) + ' · ' + r.pct + '%'}</span>
         </span>
         <button class="btn sm ghost lg-go" data-id="${id}" type="button">${st === 'done' ? 'أعد السماع' : 'أكمل'}</button>
       </div>`;

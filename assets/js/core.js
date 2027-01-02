@@ -280,8 +280,19 @@ ${authorLine}
       + '.secstrip::-webkit-scrollbar{display:none}'
       + '.secstrip a{flex:0 0 auto;display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;'
       + 'border:1px solid var(--line,#e5e7eb);background:#fff;color:inherit;text-decoration:none;font-size:14px;white-space:nowrap}'
-      + '.secstrip a.on{background:#0C4D97;color:#fff;border-color:#0C4D97;font-weight:600}</style>';
-    const html = SECTIONS8.map(([k, t, h]) => `<a href="${h}"${k === key ? ' class="on" aria-current="page"' : ''}>${esc(t)}</a>`).join('');
+      + '.secstrip a.on{background:#0C4D97;color:#fff;border-color:#0C4D97;font-weight:600}'
+      + '.secstrip .strip-share{flex:0 0 auto;padding:9px 14px;border-radius:999px;border:1px solid var(--line,#e5e7eb);'
+      + 'background:#FBF3DF;color:#8A6A24;font:inherit;font-size:14px;white-space:nowrap;cursor:pointer}</style>';
+    const INNER = [
+      ['uluma', 'كتب العلماء', 'uluma.html'],
+      ['works', 'الأعمال الكاملة', 'works.html'],
+      ['arba3iniyat', 'الأربعينيات', 'arba3iniyat.html'],
+      ['mokhtarat', 'مختارات', 'manawaat.html#mokhtarat'],
+      ['kids', 'للصغار والأطفال', 'kids.html'],
+      ['listen', 'المسار السماعي', 'listen.html']
+    ];
+    const html = SECTIONS8.concat(INNER).map(([k, t, h]) => `<a href="${h}"${k === key ? ' class="on" aria-current="page"' : ''}>${esc(t)}</a>`).join('')
+      + '<button type="button" class="strip-share" id="stripShare">مشاركة</button>';
     return css + `<nav class="secstrip" aria-label="أقسام المكتبة">${html}</nav>`;
   };
   return { load, save, dayKey, startOfWeek, sums, bump, bookState, pagesTotal, markPage, addCert, name, setName, initials, avatar, setAvatar, shortName, avatarHtml, customs, customById, addCustom, updateCustom, delCustom, allBooks, coverOf, coverSvg, esc, fmt, fmtDate, fmtDur, arCount, arHours, arMinutes, code, filterItems, libraryFilters, chipsHtml, chipIcon, emptyState, sectionStrip, SECTIONS8 };
