@@ -150,6 +150,8 @@ p{margin:0 0 1em}
 .stat .k{font-size:13.5px;color:var(--slate)}
 .stat .v{font-family:var(--display);font-size:34px;color:var(--blue-82);line-height:1.2;margin-top:4px}
 .stat .u{font-size:12.5px;color:var(--slate)}
+.vol .n .done-ic{display:inline-flex;color:var(--ok)}
+.vol .n .done-ic svg{width:20px;height:20px}
 .stat .v .sep{margin:0 8px;opacity:.55;font-weight:400}
 .stat .v .dur{font-family:var(--font);font-size:.58em;font-weight:600;white-space:nowrap}
 @media (max-width:640px){.stats{grid-template-columns:1fr}.stat{padding:16px}.stat .v{font-size:26px}.stat .v .dur{font-size:.6em}}

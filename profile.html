@@ -109,7 +109,7 @@ const u = new URLSearchParams(location.search).get('u');
     const pages = b ? b.pages : x.read;
     const pct = pages ? Math.round(x.read / pages * 100) : 0;
     return `<a class="vol" href="${b ? 'book.html?id=' + encodeURIComponent(x.id) : '#'}">
-      <span class="n">${x.finished ? '✓' : pct + '%'}</span>
+      <span class="n">${x.finished ? `<span class="done-ic">${icon('book')}</span>` : pct + '%'}</span>
       <span class="tt"><b>${M.esc(title)}</b><span>${M.fmt(x.read)} من ${M.fmt(pages)} صفحة</span></span>
       <span class="pct">${x.finished ? 'مكتمل' : 'قيد القراءة'}</span></a>`;
   }).join('') : '<div class="empty">لم يبدأ كتابًا بعد.</div>';

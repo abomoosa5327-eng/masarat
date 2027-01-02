@@ -290,12 +290,17 @@ document.getElementById('formForgot').addEventListener('submit', async e => {
   if (af) af.onchange = async () => {
     const f = af.files[0]; if (!f) return;
     const img = new Image();
-    img.onload = () => {
+    img.onload = async () => {
       const max = 240, rr = Math.min(1, max / Math.max(img.width, img.height));
       const c = document.createElement('canvas');
       c.width = Math.round(img.width * rr); c.height = Math.round(img.height * rr);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      M.setAvatar(c.toDataURL('image/webp', 0.75));
+      const data = c.toDataURL('image/webp', 0.75);
+      M.setAvatar(data);
+      // ادفع الصورة إلى الخادم فورًا قبل إعادة التحميل، وإلا عادت حالة الخادم القديمة ومحتها
+      const av = document.getElementById('accAvatar');
+      if (av) av.innerHTML = `<span class="avatar has-img avatar"><img src="${data}" alt=""></span>`;
+      try { await Auth.api('/api/state', { method: 'PUT', body: JSON.stringify({ state: M.load() }) }); } catch (e) {}
       location.reload();
     };
     img.src = URL.createObjectURL(f);
