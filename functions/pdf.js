@@ -99,12 +99,21 @@ export async function onRequestGet({ request, env }) {
   const first = Math.floor(start / SLICE), last = Math.floor(end / SLICE);
   const idx = [];
   for (let i = first; i <= last; i++) idx.push(i);
-  let parts;
-  try {
-    parts = await Promise.all(idx.map(i => getSlice(cache, u, i)));
-  } catch (e) {
-    return new Response('upstream failed', { status: 502, headers: CORS });
-  }
+  // جلب محدود التزامن (٤ شرائح) مع إعادة محاولة واحدة: أرشيف يرفض الطلبات المتوازية الكثيرة
+  const parts = new Array(idx.length);
+  let bad = false;
+  const worker = async (w) => {
+    for (let k = w; k < idx.length; k += 4) {
+      let ok = false;
+      for (let attempt = 0; attempt < 2 && !ok; attempt++) {
+        try { parts[k] = await getSlice(cache, u, idx[k]); ok = true; }
+        catch (e) { await new Promise(r => setTimeout(r, 120 * (attempt + 1))); }
+      }
+      if (!ok) { bad = true; return; }
+    }
+  };
+  await Promise.all([0, 1, 2, 3].map(worker));
+  if (bad) return new Response('upstream failed', { status: 502, headers: CORS });
   const joined = new Uint8Array(parts.reduce((a, p) => a + p.length, 0));
   let off = 0;
   for (const p of parts) { joined.set(p, off); off += p.length; }
