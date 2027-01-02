@@ -1,5 +1,5 @@
 /* مسارين — عامل الخدمة: تثبيت على الجهاز وعمل بلا اتصال، مع تحديث فوري بعد كل نشر */
-const V = 'masarayn-2027-01-02-1';
+const V = 'masarayn-2027-01-02-2';
 const SHELL = [
   '/', '/listen', '/books', '/uluma', '/kids', '/arba3iniyat', '/manawaat',
   '/achievements', '/ask', '/offline.html', '/manifest.webmanifest',
