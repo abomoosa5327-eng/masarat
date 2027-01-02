@@ -24,6 +24,8 @@ body{font-family:'THSans',system-ui,'Segoe UI',Tahoma,sans-serif;background:#e9e
 .bar button{font-family:inherit;font-size:14px;font-weight:700;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer}
 .bar button.on{background:var(--sky);border-color:var(--sky);color:#fff}
 .bar button.primary{background:var(--sand-l);border-color:#e3d3a6;color:#7a5a12}
+.bar a.dl{font-family:inherit;font-size:14px;font-weight:700;padding:9px 16px;border-radius:999px;border:1px solid var(--sky);background:var(--sky);color:#fff;text-decoration:none}
+.bar a.dl.alt{background:#fff;color:var(--sky)}
 .bar .hint{font-size:12px;color:#6b7787;margin-inline-start:auto}
 
 /* ===== الورقة ===== */
@@ -89,9 +91,13 @@ table{width:100%;border-collapse:collapse;table-layout:fixed}
 .legend{display:flex;gap:4mm;justify-content:center;font-size:7pt;color:#6b7787;padding-top:.6mm}
 
 /* ===== طباعة ===== */
-@page{size:A4 landscape;margin:6mm}
+@page{size:297mm 210mm;margin:6mm}
 @media print{
-  html,body{background:#fff}
+  html,body{background:#fff;width:297mm}
+  .body{display:flex!important;flex-direction:row!important;gap:3mm!important}
+  .right{width:35%!important}
+  .left{width:65%!important}
+  .weeks{display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:1fr 1fr!important;gap:2.4mm!important}
   .bar{display:none!important}
   .stage{padding:0;gap:0;display:block}
   .sheet{width:285mm;height:198mm;border:0;box-shadow:none;padding:0;margin:0;page-break-after:always;break-after:page;overflow:hidden}
@@ -100,7 +106,8 @@ table{width:100%;border-collapse:collapse;table-layout:fixed}
   table,tr,td,th{break-inside:avoid;page-break-inside:avoid}
   .wk{page-break-inside:avoid}
 }
-body.only-blank .sheet.example{display:none}
+body.only-blank .sheet.example{display:none!important}
+body.only-example .sheet.blank{display:none!important}
 body.only-blank .sheet.blank{page-break-after:auto}
 
 /* موبايل */
@@ -123,6 +130,8 @@ body.only-blank .sheet.blank{page-break-after:auto}
   <button id="bBlank" type="button">نموذج فارغ للطباعة</button>
   <button id="bPrintBlank" class="primary" type="button">طباعة النموذج الفارغ فقط</button>
   <button id="bPrintAll" type="button">طباعة الكل</button>
+  <a class="dl" href="assets/pdf/plan-blank.pdf" download>تحميل النموذج الفارغ PDF</a>
+  <a class="dl alt" href="assets/pdf/plan-example.pdf" download>تحميل المثال PDF</a>
   <span class="hint">A4 عرضي · ورقة لكل نموذج</span>
 </div>
 
@@ -376,6 +385,9 @@ body.only-blank .sheet.blank{page-break-after:auto}
 <script>
 (function () {
   var body = document.body;
+  var mode = new URLSearchParams(location.search).get('print');
+  if (mode === 'blank') { body.classList.add('only-blank'); document.getElementById('sheetExample').style.display = 'none'; }
+  if (mode === 'example') { body.classList.add('only-example'); document.getElementById('sheetBlank').style.display = 'none'; }
   var bEx = document.getElementById('bExample');
   var bBl = document.getElementById('bBlank');
   var ex = document.getElementById('sheetExample');
