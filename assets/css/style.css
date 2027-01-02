@@ -932,3 +932,14 @@ footer.site .fbadge:focus-visible{outline:2px solid #F0C24B;outline-offset:3px}
 .btn.plan-btn .pb-ic .ico{width:18px;height:18px}
 .btn.plan-btn .pb-t{white-space:nowrap}
 @media (max-width:480px){.btn.plan-btn{font-size:16px;padding:14px 22px;gap:10px}}
+
+/* أهداف لمس مريحة على الموبايل: روابط الفوتر والنجوم والأزرار ≥ ٤٠px */
+@media(max-width:600px){
+  footer.site a{display:flex;align-items:center;min-height:44px;padding:10px 2px;margin-bottom:2px}
+  .stars.static span,.stars-static span{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px}
+  .stars.static .ico,.stars-static .ico{width:26px;height:26px}
+  .stars button{min-width:40px;min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+  .stars button .ico{width:30px;height:30px}
+  #revs a,#board a{min-height:40px;display:inline-flex;align-items:center}
+  .moreWrap .btn,#revBtn{min-height:44px}
+}
