@@ -341,10 +341,51 @@
     const mins = it.type === 'video'
       ? Math.max(1, r.minutes || Math.round((r.dur || 60) / 60))
       : Math.max(1, Math.round((r.watched || r.dur || 60) / 60));
-    const cert = M.addCert({ kind: 'lecture', title: it.title, subtitle: speakerOf(it), minutes: mins, item: it.id });
+    const certData = { kind: 'lecture', title: it.title, subtitle: speakerOf(it), minutes: mins, item: it.id };
+    flush(true); renderLog();
+    if (!Auth.get()) {                       // زائر: نحفظ الإنجاز ونطلب الدخول بدل تحويل مفاجئ
+      stashPending(certData);
+      showLoginPrompt(it);
+      return;
+    }
+    const cert = M.addCert(certData);
     flush(true); renderLog();
     toast(`أتممت «${it.title}» — صدرت شهادتك.`);
     rateModal(it, cert);
+  }
+
+  /* شهادات الزائر: تُحفظ محليًا وتُصدر تلقائيًا بعد الدخول */
+  function stashPending(cert) {
+    try {
+      const k = 'masarayn.pending';
+      const list = JSON.parse(localStorage.getItem(k) || '[]');
+      if (!list.some(x => x.item === cert.item)) list.push(cert);
+      localStorage.setItem(k, JSON.stringify(list));
+    } catch (e) {}
+  }
+  function flushPending() {
+    if (!Auth.get()) return;
+    try {
+      const k = 'masarayn.pending';
+      const list = JSON.parse(localStorage.getItem(k) || '[]');
+      if (!list.length) return;
+      const have = new Set((M.load().certs || []).map(c => c.item));
+      let n = 0;
+      for (const c of list) if (!have.has(c.item)) { M.addCert(c); n++; }
+      localStorage.removeItem(k);
+      if (n) { flush(true); renderLog(); }
+    } catch (e) {}
+  }
+  function showLoginPrompt(it) {
+    const host = document.querySelector('.pl-state');
+    const back = '/listen.html#i=' + it.id;
+    if (host && !document.getElementById('plLogin')) {
+      host.insertAdjacentHTML('afterend', `<div class="notice blue pl-login" id="plLogin">
+        <span><b>أتممت «${M.esc(it.title)}».</b> تقدّمك محفوظ، وسجّل دخولك عشان تطلع شهادتك وتتحفظ في حسابك.</span>
+        <a class="btn sm gold" href="${Auth.loginUrl(back)}">تسجيل الدخول</a></div>`);
+    } else {
+      toast('أتممت المقطع — سجّل دخولك عشان تطلع شهادتك.');
+    }
   }
 
   function toast(msg) {
@@ -602,6 +643,7 @@
   async function init() {
     try { DATA = await (await fetch('data/samaei.json')).json(); } catch (e) { return; }
     expand();
+    flushPending();
     renderTiles(); renderSuggest(); renderLog(); renderRatings(); bindAdd();
     const m = location.hash.match(/^#i=(.+)$/);
     const sm = location.hash.match(/^#s=([a-z]+)$/);
