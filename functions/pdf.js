@@ -10,6 +10,7 @@ const CORS = {
 };
 
 const OK_TARGET = /^https:\/\/archive\.org\/download\/[A-Za-z0-9._-]+\/[A-Za-z0-9._%\- ]+\.pdf$/;
+const OK_IMG = /^https:\/\/archive\.org\/download\/[A-Za-z0-9._-]+\/(page\/[A-Za-z0-9._-]+\.(?:jpg|jpeg|png|webp)|n[0-9]{4}\.webp|p-[0-9]{4}\.webp)$/;
 
 export async function onRequestOptions() {
   return new Response(null, { status: 204, headers: CORS });

@@ -116,12 +116,13 @@ async function renderPdfPage() {
 function bundleSrc(i) { return `books/${BOOK.id}/b-${String(i).padStart(4, '0')}.webp`; }
 const plainSrc = p => `books/${BOOK.id}/p-${String(p).padStart(4, '0')}.${BOOK.ext || 'webp'}`;
 /* ——— قراءة من أرشيف الإنترنت (بدون روابط تحميل، وداخل المنصة) ——— */
+const imgProxy = u => '/img?u=' + encodeURIComponent(u);
 const archSrc = p => BOOK.pg
-  ? `https://archive.org/download/${BOOK.pg}/pages/n${String(p).padStart(4, '0')}.webp`
-  : `https://archive.org/download/${BOOK.arch.id}/page/n${p - 1}_w1200.jpg`;
+  ? imgProxy(`https://archive.org/download/${BOOK.pg}/n${String(p).padStart(4, '0')}.webp`)
+  : imgProxy(`https://archive.org/download/${BOOK.arch.id}/page/n${p - 1}_w1200.jpg`);
 const archSrcSmall = p => BOOK.pg
   ? archSrc(p)
-  : `https://archive.org/download/${BOOK.arch.id}/page/n${p - 1}_w400.jpg`;
+  : imgProxy(`https://archive.org/download/${BOOK.arch.id}/page/n${p - 1}_w400.jpg`);
 function paintArch() {
   const el = box();
   if (!el) return;
