@@ -375,10 +375,12 @@ document.getElementById('steps').innerHTML = [
   const _feat = [];
   _bs.filter(b => b.cover).forEach(b => { if (_feat.length < 4) _feat.push(b); });
   const _seenArch = new Set();
+  /* عناصر أول صفحتها صفحة داخلية بيضاء (مش غلاف) — منستبعدهاش من القسم */
+  const FEAT_SKIP = new Set(['a3malkamila-ahmed-alsayed']);
   for (const b of _bs) {
     if (_feat.length >= 4) break;
     const aid = b.arch && b.arch.id;
-    if (!aid || _seenArch.has(aid) || _feat.some(x => x.id === b.id)) continue;
+    if (!aid || FEAT_SKIP.has(aid) || _seenArch.has(aid) || _feat.some(x => x.id === b.id)) continue;
     _seenArch.add(aid); _feat.push(b);
   }
   const _featList = _feat.length ? _feat : _bs.slice(0, 4);
