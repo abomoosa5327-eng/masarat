@@ -65,7 +65,7 @@ document.getElementById('backIcon').innerHTML = icon('arrowR');
 const box = () => document.getElementById('pagebox');
 /* ——— وضع PDF داخل الموقع (للكتب التي لا تتوفر لها صور صفحات) ——— */
 let PDFDOC = null, PDFLOADING = null, PDFMODE = false;
-let PGMAP = null;
+let PGMAP_P = null;   /* يُطلب مبكرًا بالتوازي مع بقية البيانات */
 const SHEETS = new Map();
 function loadImg(src) {
   return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
@@ -81,7 +81,7 @@ async function paintSpriteArch() {
   const sheetUrl = (sh) => {
     const nm = sp.sf ? `${sp.sf}/${sp.np || 't'}${String(sh).padStart(sp.pd || 3, '0')}.webp`
                      : `sheets/s${String(sh).padStart(2, '0')}.webp`;
-    return '/img?u=' + encodeURIComponent(`https://archive.org/download/${sp.i}/${nm}`);
+    return '/img?u=' + encodeURIComponent(`https://archive.org/download/${sp.i || sp.s}/${nm}`);
   };
   const cv = document.getElementById('spc');
   try {
@@ -110,9 +110,9 @@ async function paintSpriteArch() {
   } catch (e) {}
   paintProgress();
 }
-async function pgOf(id) {
-  if (!PGMAP) { try { PGMAP = await (await fetch('data/pg.json')).json(); } catch (e) { PGMAP = {}; } }
-  return PGMAP[id] || null;
+function pgOf(id) {
+  if (!PGMAP_P) PGMAP_P = fetch('data/pg.json').then(r => r.json()).catch(() => ({}));
+  return PGMAP_P.then(m => m[id] || null);
 }
 const pdfUrl = () => '/pdf?u=' + encodeURIComponent('https://archive.org/download/' + (BOOK.lin || BOOK.arch.id) + '/book.pdf');
 async function loadPdf() {
