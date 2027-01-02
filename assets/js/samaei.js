@@ -506,15 +506,30 @@
     const url = document.getElementById('url').value.trim();
     const box = document.getElementById('result');
     if (!/^https?:\/\//i.test(url)) { box.innerHTML = '<div class="notice err">ألصق رابطًا صحيحًا يبدأ بـ https://</div>'; return; }
+    /* النموذج يقبل روابط يوتيوب فقط */
+    if (!/^https?:\/\/(?:[\w-]+\.)*(?:youtube\.com|youtu\.be)(?:\/|$)/i.test(url)) {
+      box.innerHTML = '<div class="notice err">هذا الرابط ليس من يوتيوب. يقبل النموذج روابط يوتيوب فقط، مثل https://www.youtube.com/watch?v=… أو https://youtu.be/…</div>';
+      return;
+    }
+    if (!ytIdOf(url)) {
+      box.innerHTML = '<div class="notice err">الرابط من يوتيوب لكنه لا يحتوي على معرّف فيديو صالح. انسخ رابط الفيديو من صفحته.</div>';
+      return;
+    }
     box.innerHTML = '<div class="notice blue">جارٍ استخراج بيانات المحاضرة…</div>';
     let d = null;
     try { const r = await fetch('/api/media?url=' + encodeURIComponent(url)); if (r.ok) d = await r.json(); } catch (e) {}
     if (d && d.ok) {
       MEDIA = d;
       box.innerHTML = mediaCard(d, !d.minutes);
-      if (!d.minutes && /youtu/.test(d.host || '')) {
+      if (!d.minutes) {
         const mins = await ytDuration(url);
         if (mins) { MEDIA.minutes = mins; box.innerHTML = mediaCard(MEDIA, false); }
+        else {
+          box.innerHTML = '<div class="notice err" style="margin-bottom:12px">تعذّر قراءة مدة الفيديو من يوتيوب. أدخل المدة بالدقائق يدويًا لإتمام الإضافة.</div>' + manualCard();
+          const t = document.getElementById('mTitle'), sp = document.getElementById('mSpeaker');
+          if (t) t.value = d.title || '';
+          if (sp) sp.value = d.author || '';
+        }
       }
       bindSave(url);
     } else { MEDIA = null; box.innerHTML = manualCard(); bindSave(url); }
@@ -539,8 +554,9 @@
         <div class="field"><label class="f">المدة بالدقائق</label><input class="i num" id="mMin" inputmode="numeric" placeholder="60"></div>
       </div><div class="medacts"><button class="btn gold block" id="saveBtn" type="button" disabled>أضف إلى إنجازي</button></div></div>`;
   }
+  const ytIdOf = u => (String(u || '').match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/) || [])[1] || '';
   function ytDuration(url) {
-    const id = (url.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{6,})/) || [])[1];
+    const id = ytIdOf(url);
     if (!id) return Promise.resolve(null);
     return loadYT().then(() => new Promise(res => {
       if (!(window.YT && window.YT.Player)) return res(null);
