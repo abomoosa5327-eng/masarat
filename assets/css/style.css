@@ -784,6 +784,7 @@ footer.site .fbadge:focus-visible{outline:2px solid #F0C24B;outline-offset:3px}
 .sr-b.live{background:#FBF2DC;color:#8A6A24;border-color:#EFE0BE}
 .sr-b.done{background:#E8F3EC;color:var(--ok);border-color:#C8E6D5}
 .sr-b.soon{background:var(--blue-5);color:var(--blue);border-color:var(--blue-9)}
+.sama-more{display:block;width:100%;margin:12px 0 0;justify-content:center;text-align:center;font-weight:700}
 .sr-go{color:var(--slate);display:grid;place-items:center}
 .sr-go .ico{width:16px;height:16px;transform:scaleX(-1)}
 .sama-row.sm{grid-template-columns:34px minmax(0,1fr) auto;padding:10px 12px}

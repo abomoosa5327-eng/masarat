@@ -159,6 +159,34 @@
     document.querySelectorAll('#tiles .sama-tile').forEach(b => b.onclick = () => openSection(b.dataset.sec, true));
   }
 
+  /* ——— قائمة مقاطع مُقسَّمة: ٣٠ صفًا ثم زر «المزيد» ——— */
+  const PAGE = 30;
+  function pagedList(items, render, bind) {
+    const id = 'pl' + Math.random().toString(36).slice(2, 8);
+    setTimeout(() => {
+      const box = document.getElementById(id);
+      if (!box) return;
+      const more = document.createElement('button');
+      more.type = 'button'; more.id = 'moreBtn'; more.className = 'btn ghost sama-more'; more.textContent = 'المزيد';
+      let shown = 0;
+      const step = () => {
+        const n = Math.min(PAGE, items.length - shown);
+        box.insertAdjacentHTML('beforeend', items.slice(shown, shown + n).map(render).join(''));
+        shown += n;
+        if (bind) bind(box);
+        if (shown >= items.length) { more.remove(); return; }
+        more.textContent = 'المزيد (' + M.fmt(items.length - shown) + ' متبقٍ)';
+      };
+      if (items.length > PAGE) {
+        more.onclick = step;
+        box.insertAdjacentHTML('afterend', '');
+        box.parentNode.insertBefore(more, box.nextSibling);
+      }
+      step();
+    }, 0);
+    return id;
+  }
+
   function openSection(id, scroll) {
     CURSEC = id; CUR = null; renderTiles();
     const sec = DATA.sections.find(s => s.id === id);
@@ -183,10 +211,11 @@
       <div class="sec-head"><div><span class="kicker">${ch.type === 'list' ? 'قائمة' : 'قناة'}</span><h2>${M.esc(ch.title)}</h2>
         <p>${ch.type === 'list' ? 'مقاطع هذه القائمة' : 'آخر ' + clipsTxt(ch.kids.length) + ' من القناة'}، تُشغَّل كلها داخل المنصة مع حفظ موضع الاستماع والتقييم.</p></div>
         <span class="pill">${clipsTxt(ch.kids.length)}</span></div>
-      <div class="sama-list">${ch.kids.map(rowHtml).join('')}</div>
+      <div class="sama-list" id="${pagedList(ch.kids, rowHtml, box => box.querySelectorAll('.sama-row').forEach(b => {
+        b.onclick = () => { const hit = byId(b.dataset.id); if (!hit) return; if (hit.item.kids) openGroup(hit.item); else if (hit.item.type === 'list') openSoon(hit.item, hit.sec); else openItem(b.dataset.id); };
+      }))}"></div>
       <p class="tiny muted" style="margin:14px 0 0">${g.started ? `${M.fmt(g.done)} مكتمل من ${M.fmt(g.total)} · متوسط التقدّم ${g.pct}%` : 'لم تبدأ أي مقطع بعد.'}</p>
     </div>`;
-    bindRows('#panel');
     $('#panelSec').hidden = false;
     $('#panelSec').scrollIntoView({ behavior: 'smooth', block: 'start' });
     history.replaceState(null, '', '#g=' + ch.id);
@@ -265,18 +294,17 @@
       <div class="pl-rate" id="plRate"></div>
       <div class="pl-rest">
         <h3>${par ? 'بقية مقاطع القناة' : 'بقية ' + M.esc(hit.sec.title)}</h3>
-        <div class="sama-list">${rest.map(x => {
+        <div class="sama-list" id="${pagedList(rest, x => {
           const rr = rec(x.id), st = statusOf(rr);
           return `<button class="sama-row sm" data-id="${x.id}" type="button">
             <span class="sr-ic">${icon(TICON[x.type] || 'head')}</span>
             <span class="sr-t"><b>${M.esc(x.title)}</b><span class="sr-s">${M.esc(TYPES[x.type] || '')}</span></span>
             <span class="sr-b ${st}">${st === 'new' ? '' : statusTxt(st) + ' · ' + rr.pct + '%'}</span></button>`;
-        }).join('')}</div>
+        }, box => box.querySelectorAll('.sama-row').forEach(b => b.onclick = () => { openItem(b.dataset.id); $('#panelSec').scrollIntoView({ behavior: 'smooth', block: 'start' }); }))}"></div>
       </div>
     </div>`;
 
     $('#backSec').onclick = () => par ? openGroup(par) : openSection(hit.sec.id, true);
-    document.querySelectorAll('#panel .pl-rest .sama-row').forEach(b => b.onclick = () => { openItem(b.dataset.id); $('#panelSec').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     $('#panelSec').hidden = false;
     history.replaceState(null, '', '#i=' + it.id);
     const gn = $('#plGoNext'), gb = $('#plNextBtn'), gs = $('#plStay');
