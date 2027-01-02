@@ -155,6 +155,7 @@ async function loadReviews() {
   const box = document.getElementById('reviews'), sum = document.getElementById('rateSummary');
   try {
     const r = await fetch('/api/reviews?book=' + encodeURIComponent(BOOK.id), {
+      cache: 'no-store',
       headers: Auth.get() ? { authorization: 'Bearer ' + Auth.get() } : {}
     });
     const j = await r.json();
@@ -169,10 +170,14 @@ async function loadReviews() {
       paintStars();
     }
     if (!j.count) { sum.innerHTML = ''; box.innerHTML = '<div class="empty">لا توجد تقييمات بعد — كن أول من يقيّم هذا الكتاب.</div>'; return; }
-    sum.innerHTML = `<div class="rate-summary">
+    const ratedCount = (j.items || []).filter(x => x.rating > 0).length;
+    sum.innerHTML = ratedCount
+      ? `<div class="rate-summary">
         <div><div class="big num">${j.average}</div><div class="tiny muted">من 5</div></div>
         <div><div>${starRow(Math.round(j.average))}</div>
-        <div class="tiny muted">${M.fmt(j.count)} تعليقًا</div></div></div>`;
+        <div class="tiny muted">${M.fmt(j.count)} تعليقًا · ${M.fmt(ratedCount)} بتقييم</div></div></div>`
+      : `<div class="rate-summary">
+        <div><div class="big" style="font-size:15pt">بدون تقييم</div><div class="tiny muted">${M.fmt(j.count)} تعليقًا بلا نجوم</div></div></div>`;
     box.innerHTML = j.items.map(x => `<div class="review${x.mine ? ' mine' : ''}">
         <div class="rhead"><span class="rname">${M.esc(x.name)}${x.mine ? ' (أنت)' : ''}</span>${x.rating ? starRow(x.rating) : ''}
           <span class="rdate num">${M.fmtDate(x.at)}</span></div>

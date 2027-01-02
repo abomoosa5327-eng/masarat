@@ -6,7 +6,15 @@ const MAX_ITEMS = 200;
 function json(obj, status = 200) {
   return new Response(JSON.stringify(obj), {
     status,
-    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'access-control-allow-origin': '*' }
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'no-store, no-cache, must-revalidate, max-age=0',
+      'cdn-cache-control': 'no-store',
+      'surrogate-control': 'no-store',
+      'pragma': 'no-cache',
+      'vary': 'authorization',
+      'access-control-allow-origin': '*'
+    }
   });
 }
 const clean = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, n);
