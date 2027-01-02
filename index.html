@@ -248,22 +248,16 @@ document.getElementById('steps').innerHTML = [
 (async () => {
   const s = M.sums();
   const d = M.load();
-  /* سطر الصفحات: العدد بخطّ كبير والكلمة بعده، بجمع عربي صحيح (١ صفحة · ٢ صفحتان · ٣–١٠ صفحات · ١١+ صفحة) */
-  const pgLine = n => {
-    const t = M.arCount(n, 'صفحة', 'صفحتان', 'صفحات', 'صفحة'), i = t.lastIndexOf(' ');
-    return i < 0 ? t : `${t.slice(0, i)}<span class="un">${t.slice(i)}</span>`;
-  };
   const cell = (k, p, m, cls, sub) => `<div class="stat ${cls}"><div class="k">${k}</div>
-      <div class="v num">${pgLine(p)}</div>
-      <div class="u">${M.fmtDur(m)} سماع</div>
+      <div class="v num">${M.fmt(p)}</div><div class="u">صفحة · ${M.fmtDur(m)} سماع</div>
       <div class="tiny muted" style="margin-top:4px">${sub || ''}</div></div>`;
   const now = new Date();
   const wd = M.startOfWeek(now);
   const fd = d2 => `${d2.getDate()}/${d2.getMonth() + 1}`;
   document.getElementById('statsRow').innerHTML =
-    cell('اليوم', s.today.pages, s.today.minutes, 't-today', `اليوم ${fd(now)}`) +
+    cell('اليوم', s.today.pages, s.today.minutes, 't-today', `تاريخ اليوم ${fd(now)}`) +
     cell('هذا الأسبوع', s.week.pages, s.week.minutes, 't-week', `من ${fd(wd)} إلى ${fd(now)}`) +
-    cell('هذا الشهر', s.month.pages, s.month.minutes, 't-month', `شهر ${now.getFullYear()}/${now.getMonth() + 1}`) +
+    cell('هذا الشهر', s.month.pages, s.month.minutes, 't-month', `شهر ${now.getMonth() + 1} / ${now.getFullYear()}`) +
     cell('هذه السنة', s.year.pages, s.year.minutes, 't-year', `سنة ${now.getFullYear()}`);
 
   let data = { books: [], sections: [] };
