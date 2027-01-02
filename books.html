@@ -87,7 +87,7 @@ function render() {
   else if (FILTER === 'kids') list = list.filter(b => b.kids || b.section === 'kids');
   else if (FILTER !== 'all') list = list.filter(b => b.section === FILTER);
 
-  const colls = (FILTER === 'all' && !q) ? COLLS : [];
+  const colls = [];
   document.getElementById('colls').innerHTML = colls.map(c => {
     const books = ALL.filter(b => b.collection === c.id);
     const total = books.reduce((s, b) => s + b.pages, 0);
