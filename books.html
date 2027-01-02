@@ -55,8 +55,11 @@ const st = b => M.load().books[b.id] || null;
 
 function renderChips() {
   const items = M.filterItems(SECTIONS);
-  document.getElementById('chips').innerHTML = M.chipsHtml(items, FILTER);
-  document.querySelectorAll('#chips .chip2').forEach(c => c.onclick = () => { FILTER = c.dataset.f; LIMIT = 6; renderChips(); render(); });
+  const secLinks = `<a class="chip2 go" href="uluma.html">كل كتب العلماء</a>` +
+    `<a class="chip2 go" href="arba3iniyat.html">الأربعينيات</a>` +
+    `<a class="chip2 go" href="kids.html">للصغار والأطفال</a>`;
+  document.getElementById('chips').innerHTML = secLinks + M.chipsHtml(items, FILTER);
+  document.querySelectorAll('#chips .chip2:not(.go)').forEach(c => c.onclick = () => { FILTER = c.dataset.f; LIMIT = 6; renderChips(); render(); });
 }
 
 function render() {
