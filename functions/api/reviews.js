@@ -36,6 +36,16 @@ export async function onRequestGet({ request, env }) {
     seen.add(k);
     items.push({ name: x.name, rating: x.rating || 0, text: x.text || '', at: x.at, mine: !!(u && x.uid === u.id) });
   }
+  // صاحب التعليق يشوف تعليقه فورًا حتى لو قائمة KV لسه ما اتزامنتش
+  if (u && !items.some(x => x.mine)) {
+    try {
+      const idx = JSON.parse((await env.REVIEWS.get(`mine:${u.id}`)) || '{}');
+      const own = idx[book];
+      if (own && (own.text || own.rating)) {
+        items.unshift({ name: u.name || 'قارئ', rating: own.rating || 0, text: own.text || '', at: own.at || Date.now(), mine: true });
+      }
+    } catch (e) {}
+  }
   const count = items.length;
   const rated = items.filter(x => x.rating > 0);
   const average = rated.length ? Math.round((rated.reduce((s, x) => s + x.rating, 0) / rated.length) * 10) / 10 : 0;

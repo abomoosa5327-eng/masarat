@@ -122,8 +122,14 @@ function paintStars() {
       const j = await r.json();
       if (!j.ok) throw new Error(j.error || 'failed');
       const bs = M.bookState(BOOK.id); bs.rating = rating; bs.benefit = text; M.save();
-      document.getElementById('rateNote').textContent = MINE ? 'تم تحديث تعليقك.' : 'شكرًا لك، ظهر تعليقك للجميع.';
-      loadReviews();
+      document.getElementById('rateNote').textContent = 'جارٍ الحفظ…';
+      await loadReviews();
+      const now = document.getElementById('rateNote');
+      if (MINE && (MINE.text || '') === text) {
+        now.textContent = rating ? 'شكرًا لك، ظهر تعليقك للجميع.' : 'شكرًا لك، ظهر تعليقك للجميع بدون نجوم.';
+      } else {
+        now.textContent = 'تم حفظ تعليقك، وسيظهر هنا بعد لحظات.';
+      }
     } catch (e) {
       document.getElementById('rateNote').textContent = 'تعذّر الحفظ الآن، حاول مرة أخرى.';
     }
@@ -168,7 +174,7 @@ async function loadReviews() {
         <div><div>${starRow(Math.round(j.average))}</div>
         <div class="tiny muted">${M.fmt(j.count)} تعليقًا</div></div></div>`;
     box.innerHTML = j.items.map(x => `<div class="review${x.mine ? ' mine' : ''}">
-        <div class="rhead"><span class="rname">${M.esc(x.name)}${x.mine ? ' (أنت)' : ''}</span>${starRow(x.rating)}
+        <div class="rhead"><span class="rname">${M.esc(x.name)}${x.mine ? ' (أنت)' : ''}</span>${x.rating ? starRow(x.rating) : ''}
           <span class="rdate num">${M.fmtDate(x.at)}</span></div>
         ${x.text ? `<p>${M.esc(x.text)}</p>` : ''}
       </div>`).join('');
