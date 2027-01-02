@@ -649,7 +649,7 @@ footer.site .fbadge:focus-visible{outline:2px solid #F0C24B;outline-offset:3px}
 .chip2 .ci{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;color:var(--blue);flex:none}
 .chip2 .ci svg{width:18px;height:18px}
 .chip2.active .ci{color:#fff}
-.chip2 .ct{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25;text-align:center}
+.chip2 .ct{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25;text-align:center;min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
 .chip2 .cn{font-size:11.5px;font-weight:700;color:#7C8798;background:#EEF2F8;border-radius:999px;padding:1px 7px;line-height:1.7;white-space:nowrap;flex:0 0 auto;direction:ltr;unicode-bidi:isolate}
 .chip2.active .cn{background:rgba(255,255,255,.22);color:#fff}
 .chip2:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-1px)}

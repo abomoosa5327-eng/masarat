@@ -76,7 +76,7 @@ function renderChips() {
     return `<button class="chip2${FILTER === k ? ' active' : ''}" data-f="${k}"><span class="ci">${M.chipIcon(k)}</span><span class="ct">${M.esc(t)}</span><span class="cn">${M.fmt(n)}</span></button>`;
   }).join('');
   document.getElementById('chips').innerHTML = lead + chips;
-  document.querySelectorAll('#chips .chip2:not(.go)').forEach(c => c.onclick = () => { FILTER = c.dataset.f; LIMIT = 6; renderChips(); render(); });
+  document.querySelectorAll('#chips .chip2:not(.go)').forEach(c => c.onclick = () => { FILTER = c.dataset.f; LIMIT = 6; renderChips(); render(); const g = document.getElementById('grid'); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 }
 
 function render() {
