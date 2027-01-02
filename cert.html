@@ -113,7 +113,7 @@ if (!cert) {
     <div class="name">${M.esc(nm)}</div>
     <p class="c-line">${isBook ? 'لإتمامه بنجاح قراءة كتاب:' : 'قد أتمّ بنجاح الاستماع إلى محاضرة:'}</p>
     <div class="book">«${M.esc(title)}»</div>
-    ${sub ? `<p class="c-sub">${isBook ? 'للمؤلف' : 'من'}: ${M.esc(sub)}</p>` : ''}
+    ${sub ? `<p class="c-sub">${isBook ? 'للمؤلف' : 'القناة'}: ${M.esc(sub)}</p>` : ''}
     <p class="c-dua">سائلين الله له دوام التوفيق، والانتفاع بما ${isBook ? 'قرأ' : 'سمع'}، ومزيدًا من العطاء المعرفي والنفع المجتمعي.</p>
     <div class="c-foot">
       <div class="cf-right">
@@ -179,7 +179,7 @@ document.getElementById('png').onclick = async () => {
 
   if (sub) {
     x.fillStyle = '#5E6B7B'; x.font = '400 26px "IBM Plex Sans Arabic",sans-serif';
-    x.fillText((isBook ? 'للمؤلف: ' : 'من: ') + sub, W / 2, y + 6); y += 46;
+    x.fillText((isBook ? 'للمؤلف: ' : 'القناة: ') + sub, W / 2, y + 6); y += 46;
   }
   const duaLines = wrap(`سائلين الله له دوام التوفيق، والانتفاع بما ${isBook ? 'قرأ' : 'سمع'}، ومزيدًا من العطاء المعرفي والنفع المجتمعي.`, W - 320, '400 24px "IBM Plex Sans Arabic",sans-serif');
   x.fillStyle = '#5E6B7B'; x.font = '400 24px "IBM Plex Sans Arabic",sans-serif';

@@ -71,7 +71,7 @@ function renderReviews() {
   if (!REVIEWS.length) { box.innerHTML = '<div class="empty" style="grid-column:1/-1">لا تقييمات منشورة بعد — كن أول من يقيّم كتابًا أو محاضرة.</div>'; document.getElementById('revMore').style.display = 'none'; return; }
   box.innerHTML = REVIEWS.slice(0, SHOWN).map(x => {
     const b = BOOKS[x.book];
-    const l = LISTEN[x.book];
+    const l = LISTEN[x.book] || LISTEN[String(x.book).split('~')[0]];
     const link = b ? `<a href="book.html?id=${encodeURIComponent(x.book)}">${esc(b.title)}</a>`
       : l ? `<a href="listen.html#i=${encodeURIComponent(x.book)}">${esc(l.title)}</a> <span class="pill">سماع</span>`
       : esc(x.book);
