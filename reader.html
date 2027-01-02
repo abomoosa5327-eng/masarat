@@ -13,6 +13,8 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://archive.org" crossorigin>
+<link rel="dns-prefetch" href="//ia600804.us.archive.org">
+<link rel="dns-prefetch" href="//ia800000.us.archive.org">
 <link rel="preload" href="assets/fonts/thmanyah/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
@@ -117,6 +119,9 @@ const plainSrc = p => `books/${BOOK.id}/p-${String(p).padStart(4, '0')}.${BOOK.e
 const archSrc = p => BOOK.pg
   ? `https://archive.org/download/${BOOK.pg}/pages/n${String(p).padStart(4, '0')}.webp`
   : `https://archive.org/download/${BOOK.arch.id}/page/n${p - 1}_w1200.jpg`;
+const archSrcSmall = p => BOOK.pg
+  ? archSrc(p)
+  : `https://archive.org/download/${BOOK.arch.id}/page/n${p - 1}_w400.jpg`;
 function paintArch() {
   const el = box();
   if (!el) return;
@@ -130,9 +135,14 @@ function paintArch() {
     // رجوع تلقائي لصور المنصة لو صفحة الأرشيف مش متاحة
     if (BOOK.bundle) { BOOK.arch = null; el.classList.add('sprite'); paintSprite(); } else { PDFMODE = true; renderPdfPage(); }
   };
-  img.src = archSrc(page);
-  if (page < BOOK.pages) { const pre = new Image(); pre.src = archSrc(page + 1); }
-  if (page > 1) { const pre2 = new Image(); pre2.src = archSrc(page - 1); }
+  // صورة مصغّرة أولًا (تظهر أسرع)، ثم النسخة الكبيرة في الخلفية
+  const want = page;
+  img.src = archSrcSmall(page);
+  const hi = new Image();
+  hi.onload = () => { if (page === want) { img.src = archSrc(page); } };
+  hi.src = archSrc(page);
+  if (page < BOOK.pages) { const pre = new Image(); pre.src = archSrcSmall(page + 1); }
+  if (page > 1) { const pre2 = new Image(); pre2.src = archSrcSmall(page - 1); }
   paintProgress();
 }
 
