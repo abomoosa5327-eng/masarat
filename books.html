@@ -52,6 +52,7 @@
 paintChrome('books');
 document.getElementById('sicon').innerHTML = icon('search');
 const S0 = new URLSearchParams(location.search).get('s') || '';
+const F0 = new URLSearchParams(location.search).get('f') || '';
 let UTITLES = null, UAUTHORS = null;
 async function ensureU() {
   if (UTITLES) return;
@@ -62,7 +63,7 @@ async function ensureU() {
   UTITLES = Array.isArray(t) ? t : [];
   UAUTHORS = (ix && ix.authors) || [];
 }
-let ALL = [], SECTIONS = [], COLLS = [], FILTER = S0 || 'all', LIMIT = 6;
+let ALL = [], SECTIONS = [], COLLS = [], FILTER = F0 || S0 || 'all', LIMIT = 6;
 const st = b => M.load().books[b.id] || null;
 
 const GOTO = { manawaat: 'manawaat.html', selections: 'manawaat.html#mokhtarat', kids: 'kids.html', arbaeen: 'arba3iniyat.html' };

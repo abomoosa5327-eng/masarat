@@ -351,35 +351,24 @@ document.getElementById('steps').innerHTML = [
     const c = await (await fetch('data/counts.json')).json();
     ulumaN = c.uluma || 0; kidsN = c.kids || 0; arbN = c.arba3iniyat || 0; mokhN = c.mokhtarat || 0; worksN = c.works || 0; booksN = c.books || 0; manN = c.manawaat || 0;
   } catch (e) {}
+  /* الأقسام الثمانية بترتيب ثابت واحد على كل الصفحات (والباقي جوه «منوعات») */
   const secCards = [
     { href: 'books.html', ic: 'pages', t: 'كل الكتب', d: 'كل ما يُقرأ داخل المنصة صفحة بصفحة', n: booksN, u: 'كتابًا' },
-    { href: 'uluma.html', ic: 'book', t: 'كتب العلماء', d: 'كتب العلماء والفقهاء والمحدّثين، تحت كل مؤلف كتبه', n: ulumaN, u: 'كتابًا' },
-    { href: 'works.html', ic: 'layers', t: 'الأعمال الكاملة', d: 'الكتب التي تجمع مؤلفًا كاملًا أو سلسلة لمؤلف واحد', n: worksN, u: 'كتابًا' },
-    { href: 'arba3iniyat.html', ic: 'book', t: 'الأربعينيات', d: 'أربعون حديثًا في كل كتاب مع شرحها وفوائدها', n: arbN, u: 'كتابًا' },
-    { href: 'kids.html', ic: 'spark', t: 'للصغار والأطفال', d: 'كتب مصوّرة مبسّطة في العقيدة والآداب والسيرة', n: kidsN, u: 'كتابًا' },
-    { href: 'manawaat.html', ic: 'menu', t: 'منوعات', d: 'مقالات وكتب مختارة في فنون متعددة', n: manN, u: 'كتابًا' },
-    { href: 'manawaat.html#mokhtarat', ic: 'star', t: 'مختارات', d: 'كتب منتقاة من المنوعات لفائدة سريعة', n: mokhN, u: 'كتابًا' }
+    { href: 'custom.html', ic: 'book', t: 'مقروءاتي الخاصة', d: 'كتبك التي تضيفها أنت وتقرأها داخل المنصة', n: mine, u: mine ? 'كتابًا' : '' },
+    { href: 'books.html?f=progress', ic: 'book', t: 'قيد القراءة', d: 'الكتب التي بدأتها ولم تُتمّها بعد', n: null, u: '' },
+    { href: 'books.html?f=done', ic: 'check', t: 'مكتملة', d: 'الكتب التي أتممتها كاملة', n: null, u: '' },
+    { href: 'books.html?s=quran', ic: 'book', t: 'القرآن وعلومه', d: 'كتب القرآن وعلومه وتفسيره', n: counts.quran || 0, u: 'كتابًا' },
+    { href: 'books.html?s=hadith', ic: 'book', t: 'الحديث وعلومه', d: 'كتب الحديث وشروحه', n: counts.hadith || 0, u: 'كتابًا' },
+    { href: 'books.html?s=kholasa', ic: 'layers', t: 'الخلاصة العلمية', d: 'مجلدات الخلاصة العلمية', n: counts.kholasa || 0, u: 'كتابًا' },
+    { href: 'manawaat.html', ic: 'menu', t: 'منوعات', d: 'منوعات ومختارات، وداخلها كتب العلماء والأعمال الكاملة والأربعينيات وكتب الصغار', n: manN, u: 'كتابًا' }
   ].map(c => `<div class="card">
       <div class="ic">${icon(c.ic)}</div>
       <h3>${M.esc(c.t)}</h3><p class="small muted">${M.esc(c.d)}</p>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:8px">
-        <span class="pill">${M.fmt(c.n)} ${c.u}</span>
+        <span class="pill">${c.n == null ? 'متابعة' : (M.fmt(c.n) + (c.u ? ' ' + c.u : ''))}</span>
         <a class="btn sm ghost" href="${c.href}">تصفّح</a>
       </div></div>`).join('');
-  document.getElementById('sectionsRow').innerHTML = secCards + (data.sections || []).filter(sec => !sec.hide_card && ['quran','hadith','kholasa','mine'].includes(sec.id)).map(sec => {
-    const n = sec.id === 'mine' ? mine : (sec.id === 'works' ? 0 : (counts[sec.id] || 0));
-    const href = sec.page ? sec.page : (sec.collection ? `collection.html?id=${sec.collection}` : `books.html?s=${encodeURIComponent(sec.id)}`);
-    const label = sec.id === 'mine' ? (n ? `${n} كتابًا أضفتها` : 'أضف أول كتاب') :
-      (sec.id === 'works' ? 'مؤلفون وكتبهم' : `${M.fmt(n)} مجلدًا متاحًا`);
-    const mineStyle = sec.id === 'mine' ? ` style="background-image:linear-gradient(180deg,rgba(6,20,42,.62),rgba(6,20,42,.82)),url('assets/img/library.jpg');background-size:cover;background-position:center;color:#fff;border:0"` : '';
-    return `<div class="card${sec.id === 'mine' ? ' card-mine' : ''}"${mineStyle}>
-      <div class="ic">${icon(sec.icon || 'book')}</div>
-      <h3>${M.esc(sec.title)}</h3><p class="small muted">${M.esc(sec.desc)}</p>
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:8px">
-        <span class="pill ${sec.id === 'mine' ? 'lilac' : ''}">${label}</span>
-        <a class="btn sm ghost" href="${href}">تصفّح</a>
-      </div></div>`;
-  }).join('');
+  document.getElementById('sectionsRow').innerHTML = secCards;
 
   document.getElementById('featured').innerHTML = (data.books || []).slice(0, 4).map(b => `
       <a class="bookcard" href="book.html?id=${encodeURIComponent(b.id)}">
