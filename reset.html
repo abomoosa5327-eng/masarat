@@ -58,7 +58,7 @@ paintChrome('account');
 const token = new URLSearchParams(location.search).get('t') || '';
 const msg = document.getElementById('msg');
 function say(t, kind) { msg.textContent = t; msg.className = 'msg ' + (kind || 'err'); }
-if (!token) say('الرابط غير مكتمل. اطلب رابطًا جديدًا من صفحة الدخول.');
+if (!token) { say('الرابط غير مكتمل. اطلب رابطًا جديدًا من صفحة الدخول.'); document.getElementById('form').style.display = 'none'; }
 
 document.getElementById('form').addEventListener('submit', async e => {
   e.preventDefault();
