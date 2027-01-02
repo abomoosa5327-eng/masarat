@@ -213,9 +213,14 @@ document.getElementById('png').onclick = async () => {
     if (img.width) x.drawImage(img, 110, H - 300, 190, 190);
   } catch (e) {}
 
-  const a = document.createElement('a');
-  a.download = 'masarayn-certificate.png';
-  a.href = c.toDataURL('image/png'); a.click();
+  c.toBlob(function (blob) {
+    if (!blob) { alert('تعذّر إنشاء الصورة، جرّب مرة أخرى.'); return; }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'masarayn-certificate.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }, 'image/png');
 };
 </script>
 </body>
