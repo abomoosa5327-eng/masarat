@@ -248,16 +248,17 @@ document.getElementById('steps').innerHTML = [
 (async () => {
   const s = M.sums();
   const d = M.load();
+  /* سطر واحد: «26 صفحة — 3 ساعات ودقيقة سماع» ثم التاريخ في سطر تحته */
   const cell = (k, p, m, cls, sub) => `<div class="stat ${cls}"><div class="k">${k}</div>
-      <div class="v num">${M.fmt(p)}</div><div class="u">صفحة · ${M.fmtDur(m)} سماع</div>
+      <div class="v num">${M.arCount(p, 'صفحة', 'صفحتان', 'صفحات', 'صفحة')}<span class="sep">—</span><span class="dur">${M.fmtDur(m)} سماع</span></div>
       <div class="tiny muted" style="margin-top:4px">${sub || ''}</div></div>`;
   const now = new Date();
   const wd = M.startOfWeek(now);
   const fd = d2 => `${d2.getDate()}/${d2.getMonth() + 1}`;
   document.getElementById('statsRow').innerHTML =
-    cell('اليوم', s.today.pages, s.today.minutes, 't-today', `تاريخ اليوم ${fd(now)}`) +
+    cell('اليوم', s.today.pages, s.today.minutes, 't-today', `اليوم ${fd(now)}`) +
     cell('هذا الأسبوع', s.week.pages, s.week.minutes, 't-week', `من ${fd(wd)} إلى ${fd(now)}`) +
-    cell('هذا الشهر', s.month.pages, s.month.minutes, 't-month', `شهر ${now.getMonth() + 1} / ${now.getFullYear()}`) +
+    cell('هذا الشهر', s.month.pages, s.month.minutes, 't-month', `شهر ${now.getFullYear()}/${now.getMonth() + 1}`) +
     cell('هذه السنة', s.year.pages, s.year.minutes, 't-year', `سنة ${now.getFullYear()}`);
 
   let data = { books: [], sections: [] };
