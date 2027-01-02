@@ -349,7 +349,7 @@ function paintChrome(active, opts) {
     <div class="fcol">
       <h4>ملفي</h4>
       <a href="account.html">حسابي</a>
-      <a href="#" onclick="exportData();return false;">نسخة من بياناتي</a>
+      <a href="account.html">نسخة من بياناتي</a>
       <span class="tiny">بياناتك محفوظة في حسابك.</span>
     </div>
     <div class="fbadges">
