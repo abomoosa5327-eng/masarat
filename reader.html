@@ -188,19 +188,23 @@ const go = p => {
 };
 
 function paintUluma(BOOK) {
+  // لا مشغّل أرشيف مدمج: إما قراءة بالصور، أو رسالة واضحة مع رابط الأرشيف
   document.title = BOOK.title + ' — مسارين';
   const t = document.getElementById('bTitle'); if (t) t.textContent = BOOK.title;
   const bl = document.getElementById('backLink'); if (bl) bl.href = BOOK.back || 'uluma.html';
   const pg = document.getElementById('pager'); if (pg) pg.style.display = 'none';
   const pr = document.querySelector('.progressbar, #bar'); if (pr && pr.parentElement) pr.parentElement.style.display = 'none';
-  const st = document.getElementById('stageInner');
-  st.innerHTML = `<div style="width:100%;max-width:900px;margin:0 auto">
-    <div style="background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between">
-      <div><b>${M.esc(BOOK.title)}</b><div class="small muted">${M.esc(BOOK.author || 'غير محدد')}</div></div>
-      <a class="btn sm ghost" href="https://archive.org/details/${M.esc(BOOK.arch.id)}" target="_blank" rel="noopener">فتح في الأرشيف</a>
-    </div>
-    <iframe src="https://archive.org/embed/${M.esc(BOOK.arch.id)}" style="width:100%;height:78vh;border:0;border-radius:14px;background:#fff" allowfullscreen></iframe>
-  </div>`;
+  const id = (BOOK.arch && BOOK.arch.id) || '';
+  document.getElementById('stageInner').innerHTML = `
+    <div style="width:100%;max-width:720px;margin:6vh auto 0;background:#fff;border-radius:16px;padding:26px 22px;text-align:center;color:#1d2733">
+      <div style="font-size:19px;font-weight:700;margin-bottom:10px">${M.esc(BOOK.title)}</div>
+      <p style="margin:0 0 18px;color:#55637a;line-height:1.9">
+        هذا الكتاب غير متاح للقراءة صفحةً بصفحة داخل المنصة بعد؛ صور صفحاته لم تُستخرج في الأرشيف.
+        يمكنك تحميله أو قراءته من صفحة الكتاب في الأرشيف.
+      </p>
+      <a class="btn gold" href="https://archive.org/details/${M.esc(id)}" target="_blank" rel="noopener">فتح الكتاب في الأرشيف</a>
+      <div style="margin-top:14px"><a class="btn sm ghost" href="uluma.html">رجوع إلى كتب العلماء</a></div>
+    </div>`;
 }
 
 (async () => {
