@@ -85,6 +85,21 @@
       }
     }
   }
+  /* العدد والمعدود: ١ مفرد، ٢ مثنى، ٣–١٠ جمع، ١١+ مفرد منصوب */
+  const clipsTxt = n => {
+    n = Number(n) || 0;
+    if (n === 1) return 'مقطع واحد';
+    if (n === 2) return 'مقطعان';
+    if (n >= 3 && n <= 10) return `${M.fmt(n)} مقاطع`;
+    return `${M.fmt(n)} مقطعًا`;
+  };
+  const listsTxt = n => {
+    n = Number(n) || 0;
+    if (n === 1) return 'قائمة واحدة';
+    if (n === 2) return 'قائمتان';
+    if (n >= 3 && n <= 10) return `${M.fmt(n)} قوائم`;
+    return `${M.fmt(n)} قائمة`;
+  };
   function grpStat(ch) {
     let sum = 0, n = 0, done = 0;
     for (const k of ch.kids) {
@@ -99,11 +114,11 @@
     const isGrp = !!it.kids, g = isGrp ? grpStat(it) : null;
     const ext = it.type === 'telegram' || (it.type === 'channel' && !isGrp);
     const sub = isGrp
-      ? `${M.fmt(it.kids.length)} مقطعًا تعمل داخل المنصة`
+      ? `${clipsTxt(it.kids.length)} تعمل داخل المنصة`
       : `${TYPES[it.type] || ''}${it.ytitle && it.ytitle !== it.title ? ' · ' + M.esc(it.ytitle) : ''}`;
     const barPct = isGrp ? g.pct : pct;
     const badge = isGrp
-      ? (g.started ? `${M.fmt(g.done)} من ${M.fmt(g.total)} مكتمل` : `${M.fmt(g.total)} مقطعًا`)
+      ? (g.started ? `${M.fmt(g.done)} من ${M.fmt(g.total)} مكتمل` : clipsTxt(g.total))
       : (st === 'new' ? (ext ? 'خارجي' : 'لم تبدأ') : statusTxt(st) + ' · ' + pct + '%');
     return `<button class="sama-row" data-id="${it.id}" type="button">
         <span class="sr-ic">${icon(isGrp ? 'play' : (TICON[it.type] || 'head'))}</span>
@@ -127,7 +142,7 @@
       return `<button class="sama-tile${CURSEC === s.id ? ' active' : ''}" data-sec="${s.id}" type="button">
         <span class="ic">${icon(s.icon || 'head')}</span>
         <span class="st-t">${M.esc(s.title)}</span>
-        <span class="st-n">${M.fmt(n)} قائمة</span>
+        <span class="st-n">${listsTxt(n)}</span>
       </button>`;
     }).join('');
     document.querySelectorAll('#tiles .sama-tile').forEach(b => b.onclick = () => openSection(b.dataset.sec, true));
@@ -140,7 +155,7 @@
     const rows = sec.items.map(rowHtml).join('');
     $('#panel').innerHTML = `<div class="sama-sec">
       <div class="sec-head"><div><span class="kicker">قسم</span><h2>${M.esc(sec.title)}</h2><p>${M.esc(sec.desc)}</p></div>
-        <span class="pill">${M.fmt(sec.items.length)} قائمة</span></div>
+        <span class="pill">${listsTxt(sec.items.length)}</span></div>
       <div class="sama-list">${rows}</div>
       <p class="tiny muted" style="margin:14px 0 0">كل مقطع يُشغَّل داخل المنصة ويُحفظ موضعه، وقنوات القائمة تُفتح بمقاطعها الحديثة.</p>
     </div>`;
@@ -155,8 +170,8 @@
     const g = grpStat(ch);
     $('#panel').innerHTML = `<div class="sama-sec">
       <div class="sec-head"><div><span class="kicker">قناة</span><h2>${M.esc(ch.title)}</h2>
-        <p>آخر ${M.fmt(ch.kids.length)} مقطعًا من القناة، تُشغَّل كلها داخل المنصة مع حفظ موضع الاستماع والتقييم.</p></div>
-        <span class="pill">${M.fmt(ch.kids.length)} مقطعًا</span></div>
+        <p>آخر ${clipsTxt(ch.kids.length)} من القناة، تُشغَّل كلها داخل المنصة مع حفظ موضع الاستماع والتقييم.</p></div>
+        <span class="pill">${clipsTxt(ch.kids.length)}</span></div>
       <div class="sama-list">${ch.kids.map(rowHtml).join('')}</div>
       <p class="tiny muted" style="margin:14px 0 0">${g.started ? `${M.fmt(g.done)} مكتمل من ${M.fmt(g.total)} · متوسط التقدّم ${g.pct}%` : 'لم تبدأ أي مقطع بعد.'}</p>
     </div>`;
