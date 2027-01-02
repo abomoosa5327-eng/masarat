@@ -153,11 +153,11 @@ p{margin:0 0 1em}
 .stat .u{font-size:12.5px;color:var(--slate)}
 .vol .n .done-ic{display:inline-flex;color:var(--ok)}
 .vol .n .done-ic svg{width:20px;height:20px}
-.stats .stat .v{font-size:24px}
+.stats .stat .v{font-size:23px}
 .stat .v{white-space:nowrap}
 .stat .v .sep{margin:0 8px;opacity:.55;font-weight:400}
-.stat .v .dur{font-family:var(--font);font-size:.62em;font-weight:600;white-space:nowrap}
-@media (max-width:640px){.stats{grid-template-columns:1fr!important}.stat{padding:16px}.stat .v{font-size:24px}.stat .v .dur{font-size:.62em}}
+.stat .v .dur{font-family:var(--font);font-size:.58em;font-weight:600;white-space:nowrap}
+@media (max-width:640px){.stats{grid-template-columns:1fr!important}.stat{padding:16px}.stat .v{font-size:22px}.stat .v .dur{font-size:.6em}}
 .stat.gold{background:linear-gradient(180deg,#FFFDF7,#FBF4E4);border-color:#EFE0BE}
 
 /* مكتبة */

@@ -325,7 +325,7 @@ document.getElementById('steps').innerHTML = [
   const d = M.load();
   /* سطر واحد: «26 صفحة — 3 ساعات ودقيقة سماع» ثم التاريخ في سطر تحته */
   const cell = (k, p, m, cls, sub) => `<div class="stat ${cls}"><div class="k">${k}</div>
-      <div class="v num">${M.arCount(p, 'صفحة', 'صفحتان', 'صفحات', 'صفحة')}<span class="sep">—</span><span class="dur">${M.fmtDur(m)}</span></div>
+      <div class="v num">${M.arCount(p, 'صفحة', 'صفحتان', 'صفحات', 'صفحة')}<span class="sep">—</span><span class="dur">${M.fmtDur(m)} سماع</span></div>
       <div class="tiny muted" style="margin-top:4px">${sub || ''}</div></div>`;
   const now = new Date();
   const wd = M.startOfWeek(now);
