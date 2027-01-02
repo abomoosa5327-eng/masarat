@@ -81,13 +81,15 @@ async function paintSpriteArch() {
   const cv = document.getElementById('spc');
   try {
     let img;
-    if (page === 1 && sp.first) {
-      img = await loadImg('/img?u=' + encodeURIComponent(`https://archive.org/download/${sp.first}/pages/n0001.webp`));
+    const local = sp.pg ? `/pg/${BOOK.id}/` : null;
+    if (page === 1 && (local || sp.first)) {
+      img = await loadImg(local ? local + 'n0001.webp' : '/img?u=' + encodeURIComponent(`https://archive.org/download/${sp.first}/pages/n0001.webp`));
       cv.width = img.naturalWidth; cv.height = img.naturalHeight;
       cv.getContext('2d').drawImage(img, 0, 0);
     } else {
       const sheet = Math.floor((page - 1) / per) + 1;
-      const url = '/img?u=' + encodeURIComponent(`https://archive.org/download/${sp.i}/sheets/s${String(sheet).padStart(2, '0')}.webp`);
+      const url = local ? local + 't' + String(sheet).padStart(3, '0') + '.webp'
+        : '/img?u=' + encodeURIComponent(`https://archive.org/download/${sp.i}/sheets/s${String(sheet).padStart(2, '0')}.webp`);
       if (!SHEETS.has(url)) SHEETS.set(url, loadImg(url));
       img = await SHEETS.get(url);
       const idx = (page - 1) % per, r = Math.floor(idx / cols), c = idx % cols;
@@ -96,7 +98,8 @@ async function paintSpriteArch() {
       cv.getContext('2d').drawImage(img, c * cw, r * ch, cw, ch, 0, 0, cw, ch);
       if (page + 1 <= BOOK.pages) {
         const ns = Math.floor(page / per) + 1;
-        const nurl = '/img?u=' + encodeURIComponent(`https://archive.org/download/${sp.i}/sheets/s${String(ns).padStart(2, '0')}.webp`);
+        const nurl = local ? local + 't' + String(ns).padStart(3, '0') + '.webp'
+          : '/img?u=' + encodeURIComponent(`https://archive.org/download/${sp.i}/sheets/s${String(ns).padStart(2, '0')}.webp`);
         if (!SHEETS.has(nurl)) SHEETS.set(nurl, loadImg(nurl));
       }
     }
