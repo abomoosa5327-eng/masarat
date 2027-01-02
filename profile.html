@@ -97,9 +97,15 @@ const u = new URLSearchParams(location.search).get('u');
       <span class="pct">${x.finished ? 'مكتمل' : 'قيد القراءة'}</span></a>`;
   }).join('') : '<div class="empty">لم يبدأ كتابًا بعد.</div>';
 
+  let SAMA = {};
+  try {
+    const sd = await (await fetch('data/samaei.json')).json();
+    (sd.sections || []).forEach(s => (s.items || []).forEach(it => { SAMA[it.id] = it.title; }));
+  } catch (e) {}
+  const samaTitle = k => SAMA[String(k).split('~')[0]] || null;
   document.getElementById('revs').innerHTML = j.reviews.length ? j.reviews.map(r => {
     const b = byId[r.book];
-    return `<div class="review"><div class="rhead"><span class="rname">${M.esc(b ? b.title : r.book)}</span>${starRow(r.rating)}
+    return `<div class="review"><div class="rhead"><span class="rname">${M.esc(b ? b.title : (samaTitle(r.book) || r.book))}</span>${starRow(r.rating)}
       <span class="rdate num">${M.fmtDate(r.at)}</span></div>${r.text ? `<p>${M.esc(r.text)}</p>` : ''}</div>`;
   }).join('') : '<div class="empty">لا تعليقات بعد.</div>';
 
