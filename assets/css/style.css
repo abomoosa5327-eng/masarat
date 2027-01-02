@@ -563,7 +563,10 @@ footer.site .copy{border-top:1px solid rgba(255,255,255,.16);color:rgba(255,255,
 /* منع أي تمرير أفقي أو عنصر مقطوع */
 html,body{max-width:100%;overflow-x:hidden}
 .wrap{max-width:100%}
-.card,.vol,.bookcard,.stat,.t,.review,.empty,.chip,p,h1,h2,h3,h4,a,span,td,th,div{overflow-wrap:anywhere;word-break:break-word}
+.card,.vol,.bookcard,.stat,.t,.review,.empty,.chip,p,h1,h2,h3,h4,a,span,td,th,div{overflow-wrap:break-word;word-break:normal}
+/* نصوص القراءة: تُكسر بالكلمات فقط ولا تُقطع حرفًا حرفًا */
+.rd-text,.pg-text,.text-page,.reader-text,#stageInner p,#stageInner div{word-break:normal!important;overflow-wrap:break-word!important;white-space:normal!important}
+.rd-text,.pg-text,.text-page,.reader-text{width:100%;max-width:100%;min-width:0;display:block}
 .vol{min-width:0}
 .vol .tt{min-width:0}
 .t{width:100%;table-layout:auto}
