@@ -76,6 +76,8 @@ const u = new URLSearchParams(location.search).get('u');
     document.getElementById('usub').textContent = j.error === 'not_found' ? 'لا يوجد قارئ بهذا الاسم.' : 'تعذّر تحميل السجل.';
     return;
   }
+  // نحوّل الرابط إلى المعرّف العام الرمزي بدل البريد أو اسم الدخول
+  if (j.canonical && j.canonical !== u) history.replaceState(null, '', 'profile.html?u=' + encodeURIComponent(j.canonical));
   document.title = j.user.name + ' — مسارين';
   document.getElementById('uname').textContent = j.user.name;
   const uname = j.user.username.includes('@') ? j.user.username : '@' + j.user.username;
