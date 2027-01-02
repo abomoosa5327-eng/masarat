@@ -387,7 +387,7 @@ document.getElementById('steps').innerHTML = [
     : (b.arch && b.arch.id ? '/img?u=' + encodeURIComponent('https://archive.org/download/' + b.arch.id + '/page/n0_w600.jpg') : M.coverSvg(b));
   document.getElementById('featured').innerHTML = _featList.map(b => `
       <a class="bookcard" href="book.html?id=${encodeURIComponent(b.id)}">
-        <div class="thumb"><img loading="lazy" src="${featSrc(b)}" alt="${M.esc(b.title)}" onerror="this.onerror=function(){this.style.display='none'};this.src=M.coverSvg(b)"></div>
+        <div class="thumb"><img loading="eager" src="${featSrc(b)}" alt="${M.esc(b.title)}" onerror="this.onerror=function(){this.style.display='none'};this.src=M.coverSvg(b)"></div>
         <div class="body"><div class="t">${M.esc(b.title)}</div>
           ${b.author ? `<div class="a">${M.esc(b.author)}</div>` : ``}
           <div class="meta"><span>${M.fmt(b.pages)} صفحة</span><span class="pill">اقرأ</span></div></div>
