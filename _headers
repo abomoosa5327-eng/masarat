@@ -1,3 +1,6 @@
+/*.html
+  cache-control: no-store, must-revalidate
+
 /data/uluma/*
   Cache-Control: public, max-age=86400
 
