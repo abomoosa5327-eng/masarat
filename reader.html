@@ -12,6 +12,7 @@
 <link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="data/books.json" as="fetch" crossorigin="anonymous">
 <link rel="preconnect" href="https://archive.org" crossorigin>
 <link rel="dns-prefetch" href="//ia600804.us.archive.org">
 <link rel="dns-prefetch" href="//ia800000.us.archive.org">
@@ -27,6 +28,8 @@
   .counter .lbl{color:var(--slate);font-size:14px;margin-bottom:14px}
   .counter .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
   .counter input{width:90px;text-align:center;direction:ltr}
+  .sk{background:linear-gradient(90deg,rgba(255,255,255,.10) 25%,rgba(255,255,255,.20) 37%,rgba(255,255,255,.10) 63%);background-size:400% 100%;animation:sk 1.2s ease-in-out infinite;border-radius:8px}
+  @keyframes sk{0%{background-position:100% 50%}100%{background-position:0 50%}}
 </style>
 </head>
 <body class="reader">
@@ -260,6 +263,15 @@ function paintUluma(BOOK) {
   const bl = document.getElementById('backLink'); if (bl) bl.href = BOOK.back || 'uluma.html';
   renderPdfPage();
 }
+
+(function () {
+  const st = document.getElementById('stageInner');
+  if (!st) return;
+  st.innerHTML = '<div style="width:100%;max-width:760px;margin:0 auto;padding:8px 4px">' +
+    '<div class="sk" style="height:24px;width:55%;margin-bottom:12px"></div>' +
+    '<div class="sk" style="height:calc(100vh - 320px);min-height:300px;border-radius:12px"></div>' +
+    '<div class="sk" style="height:14px;width:38%;margin-top:12px"></div></div>';
+})();
 
 (async () => {
   const data = await (await fetch('data/books.json')).json();
