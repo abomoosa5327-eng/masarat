@@ -70,7 +70,7 @@ async function pgOf(id) {
   if (!PGMAP) { try { PGMAP = await (await fetch('data/pg.json')).json(); } catch (e) { PGMAP = {}; } }
   return PGMAP[id] || null;
 }
-const pdfUrl = () => '/pdf?u=' + encodeURIComponent('https://archive.org/download/' + BOOK.arch.id + '/book.pdf');
+const pdfUrl = () => '/pdf?u=' + encodeURIComponent('https://archive.org/download/' + (BOOK.lin || BOOK.arch.id) + '/book.pdf');
 async function loadPdf() {
   if (PDFDOC) return PDFDOC;
   if (PDFLOADING) return PDFLOADING;
@@ -308,6 +308,7 @@ function paintUluma(BOOK) {
   if (BOOK.arch && BOOK.arch.id) {
     const rec = await pgOf(BOOK.id);
     if (rec && rec.i) { BOOK.pg = rec.i; if (rec.n) BOOK.pages = rec.n; }
+    if (rec && rec.l) { BOOK.lin = rec.l; }
   }
   if (BOOK.uluma && !BOOK.pages && !BOOK.pg) { paintUluma(BOOK); return; }
   if (!BOOK.custom) BOOK = Object.assign({}, BOOK, { bundle: BOOK.bundle || 0 });
