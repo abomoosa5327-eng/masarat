@@ -24,7 +24,7 @@
   <div class="wrap" style="grid-template-columns:1fr">
     <div>
       <span class="kicker">المكتبة</span>
-      <h1>المسار القرائي</h1>
+      <h1>المكتبة</h1>
       <p style="color:var(--slate);max-width:62ch;margin:0">اختر كتابًا واقرأه داخل المنصة. تُحسب لك كل صفحة تمرّ عليها، وتُفتح لك الشهادة بعد إتمام الكتاب والقسم.</p>
     </div>
   </div>
@@ -96,6 +96,9 @@ async function render() {
   if (q) {
     await ensureU();
     uHits = UTITLES.filter(t => (t[1] || '').includes(q) || (((UAUTHORS[t[2]] || {}).n) || '').includes(q)).slice(0, 60);
+  } else if (FILTER === 'all') {
+    await ensureU();
+    uHits = UTITLES.slice(0, Math.max(12, LIMIT * 3));   /* «كل الكتب» = المكتبة + كتب العلماء */
   }
   if (FILTER === 'progress') list = list.filter(b => { const s = st(b); return s && s.read.length > 0 && s.read.length < b.pages; });
   else if (FILTER === 'done') list = list.filter(b => { const s = st(b); return s && s.read.length >= b.pages; });
@@ -166,11 +169,13 @@ async function render() {
     return;
   }
   document.getElementById('count').textContent = FILTER === 'all'
-    ? `${M.fmt(Number(COUNTS.lib) || ALL.length)} كتابًا في المكتبة + ${M.fmt(COUNTS.uluma || 0)} في كتب العلماء — يُعرض ${M.fmt(list.length)} هنا، وابحث لتشمل القسمين.`
+    ? `${M.fmt(Number(COUNTS.books) || (list.length + (Number(COUNTS.uluma) || 0)))} كتابًا في المنصة: ${M.fmt(Number(COUNTS.lib) || list.length)} في المكتبة + ${M.fmt(COUNTS.uluma || 0)} في كتب العلماء — يُعرض ${M.fmt(shown.length + uHits.length)} الآن، و«المزيد» يكمل.`
     : `${M.fmt(list.length)} كتابًا` + (list.length > shown.length ? ` — يُعرض ${M.fmt(shown.length)}` : '');
   const mw = document.getElementById('more');
-  mw.style.display = list.length > shown.length ? '' : 'none';
-  document.getElementById('moreBtn').textContent = `المزيد (${M.fmt(Math.max(0, list.length - shown.length))} كتابًا)`;
+  const remainLib = Math.max(0, list.length - shown.length);
+  const remainU = FILTER === 'all' ? Math.max(0, UTITLES.length - uHits.length) : 0;
+  mw.style.display = (remainLib + remainU) > 0 ? '' : 'none';
+  document.getElementById('moreBtn').textContent = `المزيد (${M.fmt(remainLib + remainU)} كتابًا)`;
 }
 
 (async () => {
