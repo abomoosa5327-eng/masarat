@@ -58,6 +58,53 @@ let PEEK = params.get('peek') === '1';   // فتح من البحث: لا يُح�
 let BOOK = null, page = 1, readSet = new Set(), B = 8, curBundle = -1, loadedBundle = -1;
 document.getElementById('backIcon').innerHTML = icon('arrowR');
 const box = () => document.getElementById('pagebox');
+/* ——— وضع PDF داخل الموقع (للكتب التي لا تتوفر لها صور صفحات) ——— */
+let PDFDOC = null, PDFLOADING = null, PDFMODE = false;
+const pdfUrl = () => '/pdf?u=' + encodeURIComponent('https://archive.org/download/' + BOOK.arch.id + '/book.pdf');
+async function loadPdf() {
+  if (PDFDOC) return PDFDOC;
+  if (PDFLOADING) return PDFLOADING;
+  PDFLOADING = (async () => {
+    const mod = await import('./assets/vendor/pdfjs/pdf.min.mjs');
+    const pdfjs = mod.default || mod;
+    pdfjs.GlobalWorkerOptions.workerSrc = './assets/vendor/pdfjs/pdf.worker.min.mjs';
+    const doc = await pdfjs.getDocument({ url: pdfUrl(), rangeChunkSize: 131072, disableAutoFetch: true, disableStream: false }).promise;
+    PDFDOC = doc;
+    if (doc.numPages && doc.numPages !== BOOK.pages) {
+      BOOK.pages = doc.numPages;
+      const t = document.getElementById('total'); if (t) t.textContent = M.fmt(doc.numPages);
+      const jp = document.getElementById('jump'); if (jp) jp.max = doc.numPages;
+    }
+    return doc;
+  })();
+  return PDFLOADING;
+}
+async function renderPdfPage() {
+  const st = document.getElementById('stageInner');
+  let wrap = document.getElementById('pagebox');
+  if (!wrap || !document.getElementById('pdfc')) {
+    st.innerHTML = '<div class="pagebox loading" id="pagebox"><canvas id="pdfc" style="width:100%;height:auto;display:block"></canvas></div>';
+    wrap = document.getElementById('pagebox');
+    wrap.style.aspectRatio = '640 / 900';
+    wrap.addEventListener('click', () => wrap.classList.toggle('zoom'));
+  }
+  try {
+    const doc = await loadPdf();
+    const pg = await doc.getPage(page);
+    const vp0 = pg.getViewport({ scale: 1 });
+    const target = Math.min(1400, Math.max(700, (wrap.clientWidth || 640) * 2));
+    const vp = pg.getViewport({ scale: target / vp0.width });
+    const c = document.getElementById('pdfc');
+    c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+    await pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+    wrap.classList.remove('loading');
+    wrap.style.aspectRatio = c.width + ' / ' + c.height;
+  } catch (e) {
+    wrap.classList.remove('loading');
+    wrap.innerHTML = '<div style="background:#fff;color:#1d2733;border-radius:12px;padding:26px;text-align:center;max-width:520px">تعذّر فتح الكتاب الآن. جرّب تحديث الصفحة.</div>';
+  }
+  paintProgress();
+}
 
 function bundleSrc(i) { return `books/${BOOK.id}/b-${String(i).padStart(4, '0')}.webp`; }
 const plainSrc = p => `books/${BOOK.id}/p-${String(p).padStart(4, '0')}.${BOOK.ext || 'webp'}`;
@@ -74,7 +121,7 @@ function paintArch() {
     if (BOOK._archTried) { el.classList.add('err'); return; }
     BOOK._archTried = 1;
     // رجوع تلقائي لصور المنصة لو صفحة الأرشيف مش متاحة
-    if (BOOK.bundle) { BOOK.arch = null; el.classList.add('sprite'); paintSprite(); } else { img.src = plainSrc(page); }
+    if (BOOK.bundle) { BOOK.arch = null; el.classList.add('sprite'); paintSprite(); } else { PDFMODE = true; renderPdfPage(); }
   };
   img.src = archSrc(page);
   if (page < BOOK.pages) { const pre = new Image(); pre.src = archSrc(page + 1); }
@@ -183,28 +230,17 @@ const go = p => {
   page = Math.min(Math.max(1, p), BOOK.pages);
   if (BOOK.custom && !(BOOK.arch && BOOK.arch.id)) return;
   markRead();
-  if (BOOK.arch) paintArch(); else if (BOOK.bundle) paintSprite(); else paintPlain();
+  if (PDFMODE) renderPdfPage(); else if (BOOK.arch) paintArch(); else if (BOOK.bundle) paintSprite(); else paintPlain();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
 function paintUluma(BOOK) {
-  // لا مشغّل أرشيف مدمج: إما قراءة بالصور، أو رسالة واضحة مع رابط الأرشيف
+  // كتب بلا عدد صفحات محسوب: تُقرأ من ملف PDF داخل الموقع
+  PDFMODE = true;
   document.title = BOOK.title + ' — مسارين';
   const t = document.getElementById('bTitle'); if (t) t.textContent = BOOK.title;
   const bl = document.getElementById('backLink'); if (bl) bl.href = BOOK.back || 'uluma.html';
-  const pg = document.getElementById('pager'); if (pg) pg.style.display = 'none';
-  const pr = document.querySelector('.progressbar, #bar'); if (pr && pr.parentElement) pr.parentElement.style.display = 'none';
-  const id = (BOOK.arch && BOOK.arch.id) || '';
-  document.getElementById('stageInner').innerHTML = `
-    <div style="width:100%;max-width:720px;margin:6vh auto 0;background:#fff;border-radius:16px;padding:26px 22px;text-align:center;color:#1d2733">
-      <div style="font-size:19px;font-weight:700;margin-bottom:10px">${M.esc(BOOK.title)}</div>
-      <p style="margin:0 0 18px;color:#55637a;line-height:1.9">
-        هذا الكتاب غير متاح للقراءة صفحةً بصفحة داخل المنصة بعد؛ صور صفحاته لم تُستخرج في الأرشيف.
-        يمكنك تحميله أو قراءته من صفحة الكتاب في الأرشيف.
-      </p>
-      <a class="btn gold" href="https://archive.org/details/${M.esc(id)}" target="_blank" rel="noopener">فتح الكتاب في الأرشيف</a>
-      <div style="margin-top:14px"><a class="btn sm ghost" href="uluma.html">رجوع إلى كتب العلماء</a></div>
-    </div>`;
+  renderPdfPage();
 }
 
 (async () => {
