@@ -1,14 +1,17 @@
 // موجز عام: إنجازات المشاركين وأحدث التقييمات (بلا بيانات حساسة)
-import { json } from './_utils.js';
+import { json, pubToken } from './_utils.js';
 
 export async function onRequestGet({ env }) {
   let readers = [];
   try {
     const rs = await env.DB.prepare(
-      'SELECT u.name AS name, u.username AS username, s.pages AS pages, s.minutes AS minutes, s.certs_count AS certs_count ' +
+      'SELECT u.id AS id, u.name AS name, s.pages AS pages, s.minutes AS minutes, s.certs_count AS certs_count ' +
       'FROM state s JOIN users u ON u.id = s.user_id ORDER BY s.pages DESC, s.minutes DESC LIMIT 30'
     ).all();
-    readers = (rs.results || []).map((x, i) => ({ rank: i + 1, ...x }));
+    readers = await Promise.all((rs.results || []).map(async (x, i) => ({
+      rank: i + 1, name: x.name, user: await pubToken(env, x.id),
+      pages: x.pages, minutes: x.minutes, certs_count: x.certs_count
+    })));
   } catch (e) {}
 
   let reviews = [];

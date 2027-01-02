@@ -104,7 +104,7 @@ document.getElementById('revBtn').onclick = () => { SHOWN += 6; renderReviews();
   } else {
     board.innerHTML = '<thead><tr><th>الترتيب</th><th>المشارك</th><th>الصفحات</th><th>الدقائق</th><th>الشهادات</th></tr></thead><tbody>' +
       rows.map(x => `<tr><td class="num">${M.fmt(x.rank)}</td>
-        <td>${x.username ? `<a href="profile.html?u=${encodeURIComponent(x.username)}">${esc(x.name)}</a>` : esc(x.name)}</td>
+        <td>${x.user ? `<a href="profile.html?u=${encodeURIComponent(x.user)}">${esc(x.name)}</a>` : esc(x.name)}</td>
         <td class="num">${M.fmt(x.pages || 0)}</td><td class="num">${M.fmt(x.minutes || 0)}</td><td class="num">${M.fmt(x.certs_count || 0)}</td></tr>`).join('') +
       '</tbody>';
   }

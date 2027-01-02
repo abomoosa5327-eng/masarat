@@ -133,6 +133,15 @@ export async function sendMail(env, to, subject, html) {
   } catch (e) { return { ok: false, reason: 'mail_failed' }; }
 }
 
+/* معرّف عام غير قابل للتخمين لكل قارئ (HMAC على معرّف المستخدم) — لا يُعيد البريد أبدًا */
+export async function pubToken(env, id) {
+  const secret = String(env.RESET_SECRET || 'masareen-public-profile');
+  const key = await crypto.subtle.importKey('raw', te.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', key, te.encode(String(id)));
+  const hex = [...new Uint8Array(sig)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
+  return hex + '-' + id;
+}
+
 export const isEmail = s => /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(String(s || ''));
 
 /* ——— كود الاستعادة (مشتق من الباسورد + سر الخادم، بدون تخزين) ——— */

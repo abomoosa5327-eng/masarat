@@ -1,13 +1,5 @@
 // السجل العام للقارئ: كتبه وتعليقاته ورصيده
-import { json, totals } from './_utils.js';
-
-async function pubToken(env, id) {
-  const secret = String(env.RESET_SECRET || 'masareen-public-profile');
-  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(String(id)));
-  const hex = [...new Uint8Array(sig)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 16);
-  return hex + '-' + id;
-}
+import { json, totals, pubToken } from './_utils.js';
 async function idFromToken(env, tok) {
   const m = /^([0-9a-f]{16})-(.+)$/.exec(tok);
   if (!m) return null;

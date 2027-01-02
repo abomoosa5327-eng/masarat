@@ -165,7 +165,7 @@ paintChrome('ach');
     if (!rows.length) { box.innerHTML = '<tbody><tr><td>لا مشاركين بعد.</td></tr></tbody>'; return; }
     box.innerHTML = '<thead><tr><th>الترتيب</th><th>المشارك</th><th>الصفحات</th><th>الدقائق</th><th>الشهادات</th></tr></thead><tbody>' +
       rows.map(function (x) {
-        const me = r.user === x.username ? ' style="font-weight:700;color:var(--blue-82)"' : '';
+        const me = r.user === x.user ? ' style="font-weight:700;color:var(--blue-82)"' : '';
         return '<tr' + me + '><td class="num">' + x.rank + '</td><td>' + M.esc(x.name) + '</td><td class="num">' + M.fmt(x.pages) +
           '</td><td class="num">' + M.fmt(x.minutes) + '</td><td class="num">' + M.fmt(x.certs_count) + '</td></tr>';
       }).join('') + '</tbody>';
