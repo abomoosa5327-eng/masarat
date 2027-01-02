@@ -1839,6 +1839,238 @@
      "ytitle": "نونية ابن القيم صوتي بصوت الشيخ يوسف بن نوح احمد"
     }
    ]
+  },
+  {
+   "id": "qasira",
+   "title": "مقاطع قصيرة",
+   "desc": "مقاطع مختصرة في طلب العلم وآدابه، تُشغَّل داخل المنصة مع حفظ موضع الاستماع والتقييم.",
+   "icon": "spark",
+   "items": [
+    {
+     "id": "sm-qsr-0",
+     "type": "video",
+     "ref": "KaU5cYs0MNI",
+     "title": "هل ينتفع من طلب العلم من الأشرطة؟",
+     "url": "https://www.youtube.com/watch?v=KaU5cYs0MNI",
+     "vid": "KaU5cYs0MNI",
+     "thumb": "https://i.ytimg.com/vi/KaU5cYs0MNI/mqdefault.jpg",
+     "author": "قناة كلمة التوحيد",
+     "ytitle": "الشيخ د. عبدالرزاق البدر : قصة في طلب العلم عن طريق الاستماع للأشرطة",
+     "secs": 178
+    },
+    {
+     "id": "sm-qsr-1",
+     "type": "video",
+     "ref": "wNFjq02acDg",
+     "title": "هل أستطيع طلب العلم من غير شيخ؟",
+     "url": "https://www.youtube.com/watch?v=wNFjq02acDg",
+     "vid": "wNFjq02acDg",
+     "thumb": "https://i.ytimg.com/vi/wNFjq02acDg/mqdefault.jpg",
+     "author": "عمر الخميِّس📘",
+     "ytitle": "هل أستطيع طلب العلم دون شيخ؟ | تعليق على جواب ابن عثيمين",
+     "secs": 208
+    },
+    {
+     "id": "sm-qsr-2",
+     "type": "video",
+     "ref": "6X6sJYagFQk",
+     "title": "لا تيأس عن طلب العلم",
+     "url": "https://www.youtube.com/watch?v=6X6sJYagFQk",
+     "vid": "6X6sJYagFQk",
+     "thumb": "https://i.ytimg.com/vi/6X6sJYagFQk/mqdefault.jpg",
+     "author": "سنن - قناة أ.د.عمر المقبل",
+     "ytitle": "144- لا تيأس في طلب العلم مهما تقدم بك العمر",
+     "secs": 320
+    },
+    {
+     "id": "sm-qsr-3",
+     "type": "video",
+     "ref": "EN1Uc_2HCyE",
+     "title": "كيف أبدأ طلب العلم",
+     "url": "https://www.youtube.com/watch?v=EN1Uc_2HCyE",
+     "vid": "EN1Uc_2HCyE",
+     "thumb": "https://i.ytimg.com/vi/EN1Uc_2HCyE/mqdefault.jpg",
+     "author": "تراث الشيخ عبد السلام الشويعر",
+     "ytitle": "محاضرة بعنوان (كيفية البدء في طلب العلم) للشِّيخ د. عبدالسلام الشويعر",
+     "secs": 5153
+    },
+    {
+     "id": "sm-qsr-4",
+     "type": "video",
+     "ref": "k3mhWxUwF8Y",
+     "title": "طلب العلم ليس صعبا",
+     "url": "https://www.youtube.com/watch?v=k3mhWxUwF8Y",
+     "vid": "k3mhWxUwF8Y",
+     "thumb": "https://i.ytimg.com/vi/k3mhWxUwF8Y/mqdefault.jpg",
+     "author": "قطوف العصيمي",
+     "ytitle": "ترى طلب العلم صعبا؟؟ اسمع هذا المقطع للشيخ صالح العصيمي",
+     "secs": 224
+    },
+    {
+     "id": "sm-qsr-5",
+     "type": "video",
+     "ref": "_N0Jcj5W2Jk",
+     "title": "كيف تطلب العلم من المنزل",
+     "url": "https://www.youtube.com/watch?v=_N0Jcj5W2Jk",
+     "vid": "_N0Jcj5W2Jk",
+     "thumb": "https://i.ytimg.com/vi/_N0Jcj5W2Jk/mqdefault.jpg",
+     "author": "سامح الجنداوي ( القناة الرسمية )",
+     "ytitle": "كيف اطلب العلم الشرعى من المنزل .. ( تطبيق عملى ) ..||.. #من_مكتبتى",
+     "secs": 606
+    },
+    {
+     "id": "sm-qsr-6",
+     "type": "video",
+     "ref": "66i_uN6gwb4",
+     "title": "استفق يا طالب العلم (مؤثر)",
+     "url": "https://www.youtube.com/watch?v=66i_uN6gwb4",
+     "vid": "66i_uN6gwb4",
+     "thumb": "https://i.ytimg.com/vi/66i_uN6gwb4/mqdefault.jpg",
+     "author": "درر الفوائد",
+     "ytitle": "ياطالب العلم استفق من المنام-مقطع مؤثر للشيخ العلامة محمد المختار الشنقيطي",
+     "secs": 431
+    },
+    {
+     "id": "sm-qsr-7",
+     "type": "video",
+     "ref": "RFgWtMGCgVM",
+     "title": "لا يثبطك عن العلم شيء",
+     "url": "https://www.youtube.com/watch?v=RFgWtMGCgVM",
+     "vid": "RFgWtMGCgVM",
+     "thumb": "https://i.ytimg.com/vi/RFgWtMGCgVM/mqdefault.jpg",
+     "author": "روائع الربانيين",
+     "ytitle": "٢٦ - يا طَالب العِلْم لا يُثَبِّطكـ عَن العِلْم شَيْء (مقطع نفيس) | الشيخ محمد الشنقيطي",
+     "secs": 389
+    },
+    {
+     "id": "sm-qsr-8",
+     "type": "video",
+     "ref": "FbX8Lnv6Yys",
+     "title": "الصبر على طلب العلم والبركة",
+     "url": "https://www.youtube.com/watch?v=FbX8Lnv6Yys",
+     "vid": "FbX8Lnv6Yys",
+     "thumb": "https://i.ytimg.com/vi/FbX8Lnv6Yys/mqdefault.jpg",
+     "author": "روائع الربانيين",
+     "ytitle": "موعظة بليغة لطلاب العلم بالصبر على طلب العلم الشيخ محمد بن محمد المختار الشنقيطي",
+     "secs": 847
+    },
+    {
+     "id": "sm-qsr-9",
+     "type": "video",
+     "ref": "r0o6ZmMfjes",
+     "title": "علاج الكسل والخمول",
+     "url": "https://www.youtube.com/watch?v=r0o6ZmMfjes",
+     "vid": "r0o6ZmMfjes",
+     "thumb": "https://i.ytimg.com/vi/r0o6ZmMfjes/mqdefault.jpg",
+     "author": "روائع الربانيين",
+     "ytitle": "علاج الخمول والكسل | الشيخ محمد المختار الشنقيطي",
+     "secs": 900
+    },
+    {
+     "id": "sm-qsr-10",
+     "type": "video",
+     "ref": "cYDu2RTk5q4",
+     "title": "قصيدة في فضل العلم والأدب",
+     "url": "https://www.youtube.com/watch?v=cYDu2RTk5q4",
+     "vid": "cYDu2RTk5q4",
+     "thumb": "https://i.ytimg.com/vi/cYDu2RTk5q4/mqdefault.jpg",
+     "author": "Dr. Othman Alkamees - الشيخ الدكتور عثمان الخميس",
+     "ytitle": "36 - تأثر الشيخ عثمان الخميس والحضور لقراءة تائية الإمام الإلبيري - عثمان الخميس",
+     "secs": 902
+    },
+    {
+     "id": "sm-qsr-11",
+     "type": "video",
+     "ref": "hq5Wai_aD_0",
+     "title": "بوابة العلم الكبرى",
+     "url": "https://www.youtube.com/watch?v=hq5Wai_aD_0",
+     "vid": "hq5Wai_aD_0",
+     "thumb": "https://i.ytimg.com/vi/hq5Wai_aD_0/mqdefault.jpg",
+     "author": "محبي الشيخ وليد السعيدان",
+     "ytitle": "بوابة العلم الكبرى للشيخ وليد السعيدان",
+     "secs": 1072
+    },
+    {
+     "id": "sm-qsr-tg",
+     "type": "telegram",
+     "ref": "qwaedalelom/180",
+     "title": "فائدة تكرار الكتب قبل التوسع",
+     "url": "https://t.me/qwaedalelom/180"
+    },
+    {
+     "id": "sm-qsr-13",
+     "type": "video",
+     "ref": "tXaVhKoXhEQ",
+     "title": "تأثير وسائل التواصل على طالب العلم 1",
+     "url": "https://www.youtube.com/watch?v=tXaVhKoXhEQ",
+     "vid": "tXaVhKoXhEQ",
+     "thumb": "https://i.ytimg.com/vi/tXaVhKoXhEQ/mqdefault.jpg",
+     "author": "تراث الشيخ عبد السلام الشويعر",
+     "ytitle": "طالب العلم وعلاقته مع وسائل التواصل | الشيخ أ.د عبدالسلام الشويعر",
+     "secs": 661
+    },
+    {
+     "id": "sm-qsr-14",
+     "type": "video",
+     "ref": "fM6v0jmfzP0",
+     "title": "تأثير وسائل التواصل على طالب العلم 2",
+     "url": "https://www.youtube.com/watch?v=fM6v0jmfzP0",
+     "vid": "fM6v0jmfzP0",
+     "thumb": "https://i.ytimg.com/vi/fM6v0jmfzP0/mqdefault.jpg",
+     "author": "الشيخ عبد السلام بن محمد الشويعر",
+     "ytitle": "تأثير برامج التواصل الإجتماعي على طالب العلم",
+     "secs": 707
+    },
+    {
+     "id": "sm-qsr-15",
+     "type": "video",
+     "ref": "16VFa_i7g9A",
+     "title": "لا تحزن",
+     "url": "https://www.youtube.com/watch?v=16VFa_i7g9A",
+     "vid": "16VFa_i7g9A",
+     "thumb": "https://i.ytimg.com/vi/16VFa_i7g9A/mqdefault.jpg",
+     "author": "الدكتور إياد قنيبي - القناة الرسمية",
+     "ytitle": "طالب جامعي محبط من أحداث غزة..ماذا أفعل؟",
+     "secs": 518
+    },
+    {
+     "id": "sm-qsr-16",
+     "type": "video",
+     "ref": "vHcn8Lzh6TM",
+     "title": "الشباب والتصحيح",
+     "url": "https://www.youtube.com/watch?v=vHcn8Lzh6TM",
+     "vid": "vHcn8Lzh6TM",
+     "thumb": "https://i.ytimg.com/vi/vHcn8Lzh6TM/mqdefault.jpg",
+     "author": "النتاج العلمي للشيخ د.يوسف الغفيص",
+     "ytitle": "الشباب والتصحيح | الشيخ يوسف الغفيص",
+     "secs": 5251
+    },
+    {
+     "id": "sm-qsr-17",
+     "type": "video",
+     "ref": "_90R-gftW_w",
+     "title": "الأهداف والإنجاز والمقارنات والضمير",
+     "url": "https://www.youtube.com/watch?v=_90R-gftW_w",
+     "vid": "_90R-gftW_w",
+     "thumb": "https://i.ytimg.com/vi/_90R-gftW_w/mqdefault.jpg",
+     "author": "قناة آيتين وكلمتين وقلمين",
+     "ytitle": "الأهداف والإنجاز والمقارنات والضمير",
+     "secs": 333
+    },
+    {
+     "id": "sm-qsr-18",
+     "type": "video",
+     "ref": "rMe__2iBQSI",
+     "title": "مسك الختام طالب العلم والقرآن",
+     "url": "https://www.youtube.com/watch?v=rMe__2iBQSI",
+     "vid": "rMe__2iBQSI",
+     "thumb": "https://i.ytimg.com/vi/rMe__2iBQSI/mqdefault.jpg",
+     "author": "قناة الشَّيخ سَعيد الكَمَلي",
+     "ytitle": "يا طالب العلم .. أين القرآن في حياتك ؟ محاضرة جميلة جدّا للشيخ سعيد الكملي",
+     "secs": 1468
+    }
+   ],
+   "count": "clips"
   }
  ],
  "updated": "2027-01-02"

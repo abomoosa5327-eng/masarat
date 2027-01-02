@@ -1,4 +1,4 @@
-/* مسارين — المسار السماعي: الأقسام السبعة، المشغّل المدمج، تتبّع الاستماع، التقييمات */
+/* مسارين — المسار السماعي: الأقسام الثمانية، المشغّل المدمج، تتبّع الاستماع، التقييمات */
 (() => {
   const TYPES = { video: 'مقطع واحد', playlist: 'قائمة تشغيل', channel: 'قناة على يوتيوب', telegram: 'قناة على تليجرام' };
   const TICON = { video: 'head', playlist: 'pages', channel: 'link', telegram: 'link' };
@@ -100,6 +100,7 @@
     if (n >= 3 && n <= 10) return `${M.fmt(n)} قوائم`;
     return `${M.fmt(n)} قائمة`;
   };
+  const secCount = sec => (sec.count === 'clips' || sec.items.every(x => x.type === 'video') ? clipsTxt(sec.items.length) : listsTxt(sec.items.length));
   function grpStat(ch) {
     let sum = 0, n = 0, done = 0;
     for (const k of ch.kids) {
@@ -142,7 +143,7 @@
       return `<button class="sama-tile${CURSEC === s.id ? ' active' : ''}" data-sec="${s.id}" type="button">
         <span class="ic">${icon(s.icon || 'head')}</span>
         <span class="st-t">${M.esc(s.title)}</span>
-        <span class="st-n">${listsTxt(n)}</span>
+        <span class="st-n">${secCount(s)}</span>
       </button>`;
     }).join('');
     document.querySelectorAll('#tiles .sama-tile').forEach(b => b.onclick = () => openSection(b.dataset.sec, true));
@@ -155,7 +156,7 @@
     const rows = sec.items.map(rowHtml).join('');
     $('#panel').innerHTML = `<div class="sama-sec">
       <div class="sec-head"><div><span class="kicker">قسم</span><h2>${M.esc(sec.title)}</h2><p>${M.esc(sec.desc)}</p></div>
-        <span class="pill">${listsTxt(sec.items.length)}</span></div>
+        <span class="pill">${secCount(sec)}</span></div>
       <div class="sama-list">${rows}</div>
       <p class="tiny muted" style="margin:14px 0 0">كل مقطع يُشغَّل داخل المنصة ويُحفظ موضعه، وقنوات القائمة تُفتح بمقاطعها الحديثة.</p>
     </div>`;
@@ -487,7 +488,7 @@
     const box = $('#log');
     if (!rows.length) {
       box.innerHTML = `<div class="sama-empty">${icon('head')}<b>لم تسجّل استماعًا بعد</b>
-        <span>اختر قسمًا من الأقسام السبعة، وابدأ أول محاضرة، وسيُحفظ موضعك تلقائيًا.</span></div>`;
+        <span>اختر قسمًا من الأقسام الثمانية، وابدأ أول محاضرة، وسيُحفظ موضعك تلقائيًا.</span></div>`;
       return;
     }
     box.innerHTML = `<div class="log-list">${rows.map(({ id, r, hit }) => {
