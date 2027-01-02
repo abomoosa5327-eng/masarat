@@ -114,7 +114,7 @@ function render() {
     const m = await (await fetch('data/more.json')).json();
     ALL = ALL.concat((m.books || []).filter(b => b.sec === 'manawaat').map(b => ({
       id: b.id, title: b.t, author: b.a || '', pages: b.p || 0,
-      section: b.sec, arch: { id: b.arch }
+      section: b.sec, arch: { id: b.arch }, nc: b.nc
     })));
   } catch (e) {}
   const MOKH = ["masareen-1_n5lhpgyo", "masareen-1sv6qxoepe", "masareen-1gqvhpfrcl", "masareen-1x_fh7aqe-", "masareen-1asswx6oeu", "masareen-1ggjrzux2c", "masareen-1w2qlq0zwo", "masareen-13-bogi1qg", "masareen-178sbdlnox", "masareen-1r_itft-n3", "masareen-1xvpt2rugq", "masareen-1xznzlyp70", "masareen-1uoqwy77ja", "masareen-1wco85eze8", "masareen-1vyxuocumc", "masareen-11t5p6ge1z", "masareen-18zh773kq2", "masareen-1ykigwqcht", "masareen-1fxhzwau4j", "masareen-1mewlyn_pe", "masareen-1wlwyunjmm", "masareen-1di5muvglr", "masareen-1aorznuxum", "masareen-1qvabqvvbz", "masareen-1kjgvewcjr", "masareen-1-qkrc6n1a", "masareen-1b3edg3ezg", "masareen-1xaq1puxed"];

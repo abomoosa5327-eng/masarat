@@ -61,7 +61,7 @@ function render() {
   try {
     const d = await (await fetch('data/more.json')).json();
     ALL = (d.books || []).filter(b => b.sec === SEC)
-      .map(b => ({ id: b.id, title: b.t, author: b.a, pages: b.p || 0, arch: { id: b.arch } }));
+      .map(b => ({ id: b.id, title: b.t, author: b.a, pages: b.p || 0, arch: { id: b.arch }, nc: b.nc }));
   } catch (e) {}
   document.getElementById('q').addEventListener('input', () => { LIMIT = 6; render(); });
   document.getElementById('moreBtn').onclick = () => { LIMIT += 6; render(); };
