@@ -1,12 +1,6 @@
-/* خطوط الهوية — Thmanyah (نسخة محلية) */
-@font-face{font-family:'Thmanyah Sans';font-style:normal;font-weight:300;font-display:swap;src:url('../fonts/thmanyah/thmanyahsans-Light.woff2') format('woff2')}
-@font-face{font-family:'Thmanyah Sans';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/thmanyah/thmanyahsans-Regular.woff2') format('woff2')}
-@font-face{font-family:'Thmanyah Sans';font-style:normal;font-weight:500;font-display:swap;src:url('../fonts/thmanyah/thmanyahsans-Regular.woff2') format('woff2')}
-@font-face{font-family:'Thmanyah Sans';font-style:normal;font-weight:600 700;font-display:swap;src:url('../fonts/thmanyah/thmanyahsans-Bold.woff2') format('woff2')}
-@font-face{font-family:'Thmanyah Sans';font-style:normal;font-weight:800 900;font-display:swap;src:url('../fonts/thmanyah/thmanyahsans-Bold.woff2') format('woff2')}
-@font-face{font-family:'Thmanyah Serif Display';font-style:normal;font-weight:300 400;font-display:swap;src:url('../fonts/thmanyah/thmanyahserifdisplay-Regular.woff2') format('woff2')}
-@font-face{font-family:'Thmanyah Serif Display';font-style:normal;font-weight:500;font-display:swap;src:url('../fonts/thmanyah/thmanyahserifdisplay-Regular.woff2') format('woff2')}
-@font-face{font-family:'Thmanyah Serif Display';font-style:normal;font-weight:600 900;font-display:swap;src:url('../fonts/thmanyah/thmanyahserifdisplay-Bold.woff2') format('woff2')}
-@font-face{font-family:'Thmanyah Serif Text';font-style:normal;font-weight:300 400;font-display:swap;src:url('../fonts/thmanyah/thmanyahseriftext-Regular.woff2') format('woff2')}
-@font-face{font-family:'Thmanyah Serif Text';font-style:normal;font-weight:500;font-display:swap;src:url('../fonts/thmanyah/thmanyahseriftext-Regular.woff2') format('woff2')}
+/* خطوط الهوية — Thmanyah (نسخة محلية، مقتصرة على الأوزان المستخدمة) */
+@font-face{font-family:'Thmanyah Sans';font-style:normal;font-weight:300 400;font-display:swap;src:url('../fonts/thmanyah/thmanyahsans-Regular.woff2') format('woff2')}
+@font-face{font-family:'Thmanyah Sans';font-style:normal;font-weight:500 900;font-display:swap;src:url('../fonts/thmanyah/thmanyahsans-Bold.woff2') format('woff2')}
+@font-face{font-family:'Thmanyah Serif Display';font-style:normal;font-weight:300 900;font-display:swap;src:url('../fonts/thmanyah/thmanyahserifdisplay-Bold.woff2') format('woff2')}
+@font-face{font-family:'Thmanyah Serif Text';font-style:normal;font-weight:300 500;font-display:swap;src:url('../fonts/thmanyah/thmanyahseriftext-Regular.woff2') format('woff2')}
 @font-face{font-family:'Thmanyah Serif Text';font-style:normal;font-weight:600 900;font-display:swap;src:url('../fonts/thmanyah/thmanyahseriftext-Bold.woff2') format('woff2')}
