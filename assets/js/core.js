@@ -181,8 +181,19 @@ ${authorLine}
     if (!b) return coverSvg({});
     if (b.cover) return b.cover;
     if (b.nc) return coverSvg(b);
-    return (b.arch && b.arch.id) ? `https://archive.org/download/${b.arch.id}/page/n0_w200.jpg` : coverSvg(b);
+    return (b.arch && b.arch.id) ? `https://archive.org/services/img/${b.arch.id}` : coverSvg(b);
   };
+  // أي صورة تغلاف مكسورة تُستبدل بغلاف مُولَّد (حرف/عنوان على خلفية) بدل أيقونة الصورة المفقودة
+  if (typeof document !== 'undefined') {
+    document.addEventListener('error', function (e) {
+      const t = e.target;
+      if (!t || t.tagName !== 'IMG' || t.dataset.fb) return;
+      t.dataset.fb = '1';
+      const title = (t.getAttribute('alt') || '').trim() || 'كتاب';
+      const sec = t.dataset.sec || '';
+      t.src = coverSvg({ title: title, section: sec });
+    }, true);
+  }
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = n => new Intl.NumberFormat('en-US').format(n || 0);
   const fmtDate = iso => { const d = new Date(iso); return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`; };
