@@ -54,7 +54,20 @@ const u = new URLSearchParams(location.search).get('u');
   const byId = {};
   data.books.forEach(b => byId[b.id] = b);
   let j;
-  try { j = await (await fetch('/api/profile?u=' + encodeURIComponent(u || ''))).json(); }
+  let uu = u;
+  if (!uu && Auth.get()) {
+    try {
+      const st = await Auth.api('/api/state');
+      uu = (st && st.user && st.user.username) || '';
+    } catch (e) {}
+    if (uu) history.replaceState(null, '', 'profile.html?u=' + encodeURIComponent(uu));
+  }
+  if (!uu) {
+    document.getElementById('uname').textContent = 'لم يُحدَّد قارئ';
+    document.getElementById('usub').textContent = 'افتح السجل من صفحة المشاركين، أو من «سجلي العام» في صفحة إنجازاتي.';
+    return;
+  }
+  try { j = await (await fetch('/api/profile?u=' + encodeURIComponent(uu))).json(); }
   catch (e) { j = { ok: false }; }
   if (!j.ok) {
     document.getElementById('uname').textContent = 'السجل غير متاح';
