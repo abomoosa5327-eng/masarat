@@ -1,4 +1,4 @@
-/* مسارين — المسار السماعي: الأقسام الستة، المشغّل المدمج، تتبّع الاستماع، التقييمات */
+/* مسارين — المسار السماعي: الأقسام السبعة، المشغّل المدمج، تتبّع الاستماع، التقييمات */
 (() => {
   const TYPES = { video: 'مقطع واحد', playlist: 'قائمة تشغيل', channel: 'قناة على يوتيوب', telegram: 'قناة على تليجرام' };
   const TICON = { video: 'head', playlist: 'pages', channel: 'link', telegram: 'link' };
@@ -7,7 +7,15 @@
   const $ = s => document.querySelector(s);
   const byId = id => {
     if (!DATA) return null;
-    for (const s of DATA.sections) { const it = s.items.find(x => x.id === id); if (it) return { sec: s, item: it }; }
+    for (const s of DATA.sections) {
+      const it = s.items.find(x => x.id === id);
+      if (it) return { sec: s, item: it };
+      for (const p of s.items) {
+        if (!p.kids) continue;
+        const k = p.kids.find(x => x.id === id);
+        if (k) return { sec: s, item: k, parent: p };
+      }
+    }
     return null;
   };
 
@@ -54,6 +62,57 @@
     return window.__ytP;
   }
 
+  /* ——— توسيع القنوات إلى مقاطع تعمل داخل المنصة ——— */
+  function expand() {
+    for (const s of DATA.sections) {
+      for (const it of s.items) {
+        it.sec = s.id;
+        if (it.type === 'telegram' && it.ref && !it.tg) it.tg = String(it.ref);
+        if (it.type !== 'channel' || !Array.isArray(it.videos) || !it.videos.length) continue;
+        it.kids = it.videos.map(v => ({
+          id: it.id + '~' + v.vid, type: 'video', vid: v.vid, title: v.title,
+          url: 'https://www.youtube.com/watch?v=' + v.vid,
+          thumb: 'https://i.ytimg.com/vi/' + v.vid + '/mqdefault.jpg',
+          author: it.title, grp: it.id, sec: s.id
+        }));
+      }
+    }
+  }
+  function grpStat(ch) {
+    let sum = 0, n = 0, done = 0;
+    for (const k of ch.kids) {
+      const r = rec(k.id);
+      if (!r || !r.pct) continue;
+      n++; sum += r.pct; if (r.pct >= 95) done++;
+    }
+    return { pct: n ? Math.round(sum / n) : 0, started: n, done, total: ch.kids.length };
+  }
+  function rowHtml(it) {
+    const r = rec(it.id), st = statusOf(r), pct = r ? r.pct : 0;
+    const isGrp = !!it.kids, g = isGrp ? grpStat(it) : null;
+    const ext = it.type === 'telegram' || (it.type === 'channel' && !isGrp);
+    const sub = isGrp
+      ? `${M.fmt(it.kids.length)} مقطعًا تعمل داخل المنصة`
+      : `${TYPES[it.type] || ''}${it.ytitle && it.ytitle !== it.title ? ' · ' + M.esc(it.ytitle) : ''}`;
+    const barPct = isGrp ? g.pct : pct;
+    const badge = isGrp
+      ? (g.started ? `${M.fmt(g.done)} من ${M.fmt(g.total)} مكتمل` : `${M.fmt(g.total)} مقطعًا`)
+      : (st === 'new' ? (ext ? 'خارجي' : 'لم تبدأ') : statusTxt(st) + ' · ' + pct + '%');
+    return `<button class="sama-row" data-id="${it.id}" type="button">
+        <span class="sr-ic">${icon(isGrp ? 'play' : (TICON[it.type] || 'head'))}</span>
+        <span class="sr-t"><b>${M.esc(it.title)}</b>
+          <span class="sr-s">${sub}</span>
+          ${barPct ? `<span class="sr-p"><i style="width:${barPct}%"></i></span>` : ''}</span>
+        <span class="sr-b ${isGrp ? (g.done === g.total ? 'done' : g.started ? 'live' : 'new') : st}">${badge}</span>
+        <span class="sr-go">${icon('back')}</span>
+      </button>`;
+  }
+  function bindRows(scope) {
+    document.querySelectorAll(scope + ' .sama-row').forEach(b => {
+      b.onclick = () => { const hit = byId(b.dataset.id); if (hit && hit.item.kids) openGroup(hit.item); else openItem(b.dataset.id); };
+    });
+  }
+
   /* ——— الأقسام ——— */
   function renderTiles() {
     $('#tiles').innerHTML = DATA.sections.map(s => {
@@ -71,28 +130,34 @@
     CURSEC = id; CUR = null; renderTiles();
     const sec = DATA.sections.find(s => s.id === id);
     if (!sec) return;
-    const rows = sec.items.map(it => {
-      const r = rec(it.id), st = statusOf(r);
-      const pct = r ? r.pct : 0;
-      const ext = it.type === 'channel' || it.type === 'telegram';
-      return `<button class="sama-row" data-id="${it.id}" type="button">
-        <span class="sr-ic">${icon(TICON[it.type] || 'head')}</span>
-        <span class="sr-t"><b>${M.esc(it.title)}</b>
-          <span class="sr-s">${TYPES[it.type]}${it.ytitle && it.ytitle !== it.title ? ' · ' + M.esc(it.ytitle) : ''}</span>
-          ${st === 'new' ? '' : `<span class="sr-p"><i style="width:${pct}%"></i></span>`}</span>
-        <span class="sr-b ${st}">${st === 'new' ? (ext ? 'خارجي' : 'لم تبدأ') : statusTxt(st) + ' · ' + pct + '%'}</span>
-        <span class="sr-go">${icon('back')}</span>
-      </button>`;
-    }).join('');
+    const rows = sec.items.map(rowHtml).join('');
     $('#panel').innerHTML = `<div class="sama-sec">
       <div class="sec-head"><div><span class="kicker">قسم</span><h2>${M.esc(sec.title)}</h2><p>${M.esc(sec.desc)}</p></div>
         <span class="pill">${M.fmt(sec.items.length)} قائمة</span></div>
       <div class="sama-list">${rows}</div>
-      <p class="tiny muted" style="margin:14px 0 0">القنوات لا تُشغَّل مدمجة، فتُفتح على يوتيوب أو تليجرام في نافذة جديدة.</p>
+      <p class="tiny muted" style="margin:14px 0 0">كل مقطع يُشغَّل داخل المنصة ويُحفظ موضعه، وقنوات القائمة تُفتح بمقاطعها الحديثة.</p>
     </div>`;
-    document.querySelectorAll('#panel .sama-row').forEach(b => b.onclick = () => openItem(b.dataset.id));
+    bindRows('#panel');
     $('#panelSec').hidden = false;
     if (scroll) $('#panelSec').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ——— صفحة القناة: مقاطعها داخل المنصة ——— */
+  function openGroup(ch) {
+    CUR = null; CURSEC = ch.sec || CURSEC; renderTiles();
+    const g = grpStat(ch);
+    $('#panel').innerHTML = `<div class="sama-sec">
+      <div class="sec-head"><div><span class="kicker">قناة</span><h2>${M.esc(ch.title)}</h2>
+        <p>آخر ${M.fmt(ch.kids.length)} مقطعًا من القناة، تُشغَّل كلها داخل المنصة مع حفظ موضع الاستماع والتقييم.</p></div>
+        <span class="pill">${M.fmt(ch.kids.length)} مقطعًا</span></div>
+      <div class="sama-list">${ch.kids.map(rowHtml).join('')}</div>
+      <p class="tiny muted" style="margin:14px 0 0">${g.started ? `${M.fmt(g.done)} مكتمل من ${M.fmt(g.total)} · متوسط التقدّم ${g.pct}%` : 'لم تبدأ أي مقطع بعد.'}
+        · <a href="${M.esc(ch.url)}" target="_blank" rel="noopener">افتح القناة على يوتيوب</a></p>
+    </div>`;
+    bindRows('#panel');
+    $('#panelSec').hidden = false;
+    $('#panelSec').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    history.replaceState(null, '', '#g=' + ch.id);
   }
 
   /* ——— العنصر ——— */
@@ -101,43 +166,54 @@
     if (!hit) return;
     CUR = hit.item; CURSEC = hit.sec.id; renderTiles();
     const it = CUR, r = rec(it.id) || { pct: 0, pos: 0, status: 'new' };
-    const ext = it.type === 'channel' || it.type === 'telegram';
-    const openTxt = it.type === 'telegram' ? 'افتح على تليجرام' : 'افتح على يوتيوب';
-    const rest = hit.sec.items.filter(x => x.id !== it.id);
+    const isTg = it.type === 'telegram';
+    const isChFallback = it.type === 'channel' && !it.kids;
+    const ext = isTg || isChFallback;
+    const par = hit.parent;
+    const rest = par ? par.kids.filter(x => x.id !== it.id) : hit.sec.items.filter(x => x.id !== it.id);
+    const backTo = par ? par.title : hit.sec.title;
+    const altHref = M.esc(it.url);
+    const altTxt = isTg ? 'افتح على تليجرام' : 'افتح على يوتيوب';
+    const subLine = isTg
+      ? 'قناة على تليجرام'
+      : (par ? M.esc(par.title) : (TYPES[it.type] || '')) + (it.ytitle && it.ytitle !== it.title ? ' · ' + M.esc(it.ytitle) : '');
 
     $('#panel').innerHTML = `<div class="sama-player">
       <div class="pl-top">
-        <button class="btn sm ghost" id="backSec" type="button">${icon('arrowR')} ${M.esc(hit.sec.title)}</button>
+        <button class="btn sm ghost" id="backSec" type="button">${icon('arrowR')} ${M.esc(backTo)}</button>
         <div class="pl-h"><h2>${M.esc(it.title)}</h2>
-          <p class="tiny muted">${TYPES[it.type]}${it.ytitle && it.ytitle !== it.title ? ' · ' + M.esc(it.ytitle) : ''}</p></div>
-        <a class="btn sm gold" href="${M.esc(it.url)}" target="_blank" rel="noopener">${openTxt}</a>
+          <p class="tiny muted">${subLine}</p></div>
       </div>
-      ${ext
-        ? `<div class="pl-ext"><span class="pe-ic">${icon(it.type === 'telegram' ? 'link' : 'user')}</span>
-             <p>${it.type === 'telegram'
-                ? 'هذه قناة على تليجرام، وتُفتح خارج المنصة لمتابعة سلاسلها الصوتية.'
-                : 'هذه قناة على يوتيوب، وتُفتح خارج المنصة لأن قنوات اليوتيوب لا تُشغَّل مدمجة.'}</p>
-             <a class="btn" href="${M.esc(it.url)}" target="_blank" rel="noopener">${openTxt}</a></div>`
-        : `<div class="pl-frame"><div id="ytHost"></div></div>
+      ${isTg
+        ? `<div class="pl-frame tg"><iframe src="https://t.me/${M.esc(it.tg || '')}?embed=1" title="${M.esc(it.title)}" frameborder="0" scrolling="no" allowfullscreen></iframe></div>
+           <p class="tiny muted" style="margin:10px 0 0">تُعرض منشورات القناة داخل الصفحة. ودجت تليجرام لا يبلّغ عن حالة التشغيل، فلا تُحتسب له نسبة استماع ولا شهادة.
+             · <a href="${altHref}" target="_blank" rel="noopener">افتح على تليجرام</a></p>`
+        : isChFallback
+          ? `<div class="pl-ext"><span class="pe-ic">${icon('user')}</span>
+             <p>هذه قناة على يوتيوب ولم تُجهَّز مقاطعها بعد، فتُفتح خارج المنصة.</p>
+             <a class="btn" href="${altHref}" target="_blank" rel="noopener">${altTxt}</a></div>`
+          : `<div class="pl-frame"><div id="ytHost"></div></div>
            <div class="pl-state">
              <div class="pl-bar"><i id="plBar" style="width:${r.pct}%"></i></div>
              <div class="pl-meta"><span id="plPct">${r.pct}%</span><span id="plStat">${statusTxt(statusOf(r))}</span>
-               <button class="btn sm ghost" id="rateBtn" type="button">${icon('star')} قيّم</button></div>
+               <button class="btn sm ghost" id="rateBtn" type="button">${icon('star')} قيّم</button>
+               <a class="yt-alt" href="${altHref}" target="_blank" rel="noopener">${altTxt}</a>
+             </div>
            </div>`}
       <div class="pl-rate" id="plRate"></div>
       <div class="pl-rest">
-        <h3>بقية ${M.esc(hit.sec.title)}</h3>
+        <h3>${par ? 'بقية مقاطع القناة' : 'بقية ' + M.esc(hit.sec.title)}</h3>
         <div class="sama-list">${rest.map(x => {
           const rr = rec(x.id), st = statusOf(rr);
           return `<button class="sama-row sm" data-id="${x.id}" type="button">
             <span class="sr-ic">${icon(TICON[x.type] || 'head')}</span>
-            <span class="sr-t"><b>${M.esc(x.title)}</b><span class="sr-s">${TYPES[x.type]}</span></span>
+            <span class="sr-t"><b>${M.esc(x.title)}</b><span class="sr-s">${M.esc(TYPES[x.type] || '')}</span></span>
             <span class="sr-b ${st}">${st === 'new' ? '' : statusTxt(st) + ' · ' + rr.pct + '%'}</span></button>`;
         }).join('')}</div>
       </div>
     </div>`;
 
-    $('#backSec').onclick = () => openSection(hit.sec.id, true);
+    $('#backSec').onclick = () => par ? openGroup(par) : openSection(hit.sec.id, true);
     document.querySelectorAll('#panel .pl-rest .sama-row').forEach(b => b.onclick = () => { openItem(b.dataset.id); $('#panelSec').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     $('#panelSec').hidden = false;
     if (!location.hash.startsWith('#i=')) history.replaceState(null, '', '#i=' + it.id);
@@ -319,7 +395,7 @@
     const box = $('#log');
     if (!rows.length) {
       box.innerHTML = `<div class="sama-empty">${icon('head')}<b>لم تسجّل استماعًا بعد</b>
-        <span>اختر قسمًا من الأقسام الستة، وابدأ أول محاضرة، وسيُحفظ موضعك تلقائيًا.</span></div>`;
+        <span>اختر قسمًا من الأقسام السبعة، وابدأ أول محاضرة، وسيُحفظ موضعك تلقائيًا.</span></div>`;
       return;
     }
     box.innerHTML = `<div class="log-list">${rows.map(({ id, r, hit }) => {
@@ -473,10 +549,13 @@
   /* ——— التشغيل ——— */
   async function init() {
     try { DATA = await (await fetch('data/samaei.json')).json(); } catch (e) { return; }
+    expand();
     renderTiles(); renderSuggest(); renderLog(); renderRatings(); bindAdd();
     const m = location.hash.match(/^#i=(.+)$/);
     const sm = location.hash.match(/^#s=([a-z]+)$/);
+    const gm = location.hash.match(/^#g=(.+)$/);
     if (m) { openItem(decodeURIComponent(m[1])); setTimeout(() => $('#panelSec').scrollIntoView({ block: 'start' }), 120); }
+    else if (gm) { const g = byId(decodeURIComponent(gm[1])); if (g && g.item.kids) openGroup(g.item); }
     else if (sm) { openSection(sm[1], true); }
     else if (location.hash === '#sections') document.getElementById('tilesSec').scrollIntoView({ behavior: 'smooth' });
     window.addEventListener('hashchange', () => {

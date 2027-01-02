@@ -211,7 +211,8 @@ const ICONS = {
   quran: '<path d="M4 4h7a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H4z"/><path d="M20 4h-3a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H20z"/><path d="M12 3v2"/>',
   podcast: '<circle cx="12" cy="10.5" r="2.8"/><path d="M6.8 16.8a7 7 0 1 1 10.4 0"/><path d="M4.2 19.6a10.6 10.6 0 1 1 15.6 0"/>',
   play: '<path d="M8.5 5.6v12.8L19 12z"/>',
-  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/>'
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/>',
+  pen: '<path d="M16.6 3.4a2.2 2.2 0 0 1 3.1 3.1L8 18.2 3.4 19.6 4.8 15z"/><path d="M14.4 5.6l4 4"/>'
 };
 function icon(name, cls = 'ico') {
   return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
