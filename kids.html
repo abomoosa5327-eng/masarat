@@ -47,7 +47,7 @@ let ALL = [], LIMIT = 6;
 function render() {
   const q = document.getElementById('q').value.trim();
   const list = ALL.filter(b => !q || b.title.includes(q));
-  const shown = list.slice(0, LIMIT * 6);
+  const shown = list.slice(0, LIMIT * 2);
   document.getElementById('grid').innerHTML = shown.map(b => `
       <a class="bookcard" href="reader.html?book=${encodeURIComponent(b.id)}">
         <div class="thumb"><img loading="lazy" src="${M.coverOf(b)}" alt="${M.esc(b.title)}" onerror="this.onerror=function(){this.style.display='none'};this.src=M.coverSvg(b)"></div>

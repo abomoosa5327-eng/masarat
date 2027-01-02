@@ -90,7 +90,7 @@ function render() {
   else if (FILTER === 'progress') list = list.filter(b => { const s = st(b); return s && s.read.length > 0 && s.read.length < b.pages; });
   else if (FILTER === 'done') list = list.filter(b => { const s = st(b); return s && s.read.length >= b.pages; });
   else if (FILTER !== 'all') list = list.filter(b => b.section === FILTER);
-  const shown = list.slice(0, LIMIT * 6);
+  const shown = list.slice(0, LIMIT * 2);
   document.getElementById('grid').innerHTML = shown.map(b => {
     const s = st(b); const read = s ? s.read.length : 0;
     const pct = b.pages ? Math.round(read / b.pages * 100) : 0;
