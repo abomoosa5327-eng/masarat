@@ -49,7 +49,7 @@ const CHUNK = i => `data/uluma/b-${i}.json`;
 
 function bookRow(b) {
   const badge = b.txt ? '<span class="pill" style="background:#e8f5ec;color:#1d6b35">نص مسحوب</span>'
-                      : '<span class="pill" style="background:#f2f2f2;color:#666">جارٍ سحب النص</span>';
+                      : (b.tq ? '<span class="pill" style="background:#f2f2f2;color:#666">جارٍ سحب النص</span>' : '');
   return `<a class="vol" href="reader.html?book=${encodeURIComponent(b.id)}" style="background:#fff">
     <span class="n">${icon('book')}</span>
     <span class="tt"><b>${M.esc(b.t || 'بدون عنوان')}</b>
