@@ -5,7 +5,7 @@ const BRAND_EN = 'Masarayn';
 const M = (() => {
   const KEY = 'masarayn.v2';
   const OLD = 'masarat.v1';
-  const DEF = { profile: { name: '', avatar: '' }, books: {}, listens: [], daily: {}, certs: [], custom: [] };
+  const DEF = { profile: { name: '', avatar: '' }, books: {}, listens: [], listening: {}, daily: {}, certs: [], custom: [] };
   let data = null;
 
   function load() {
@@ -17,6 +17,7 @@ const M = (() => {
     } catch (e) { data = Object.assign({}, DEF); }
     data.books = data.books || {}; data.listens = data.listens || [];
     data.daily = data.daily || {}; data.certs = data.certs || []; data.custom = data.custom || [];
+    data.listening = data.listening || {};
     data.profile = data.profile || { name: '', avatar: '' };
     return data;
   }
@@ -196,7 +197,11 @@ const ICONS = {
   spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
-  back: '<path d="M9 6l6 6-6 6"/>'
+  back: '<path d="M9 6l6 6-6 6"/>',
+  quran: '<path d="M4 4h7a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H4z"/><path d="M20 4h-3a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H20z"/><path d="M12 3v2"/>',
+  podcast: '<circle cx="12" cy="10.5" r="2.8"/><path d="M6.8 16.8a7 7 0 1 1 10.4 0"/><path d="M4.2 19.6a10.6 10.6 0 1 1 15.6 0"/>',
+  play: '<path d="M8.5 5.6v12.8L19 12z"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/>'
 };
 function icon(name, cls = 'ico') {
   return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
@@ -238,13 +243,13 @@ function paintChrome(active) {
     </nav>
   </div></header>`;
   const foot = `
-  <section class="band-blue" style="padding:26px 0">
-    <div class="wrap" style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap">
-      <div>
-        <h3 style="margin:0;color:#fff">قنوات للحصول على مزيد من كتب</h3>
-        <p class="small" style="margin:6px 0 0;color:#CFE0F5">كتب جديدة ومختارات تُنشر أولًا على قناة تليجرام.</p>
+  <section class="band-gold" style="padding:26px 0">
+    <div class="wrap">
+      <div class="bg-txt">
+        <h3>قناة الكتب والصوتيات على التليجرام</h3>
+        <p>كتب جديدة ومختارات صوتية تُنشر أولًا على القناة، فتابعها ليصلك الجديد.</p>
       </div>
-      <a class="btn gold" href="https://t.me/dgegtyn/15" target="_blank" rel="noopener">قناة الكتب على تليجرام</a>
+      <a class="btn" href="https://t.me/dgegtyn/15" target="_blank" rel="noopener">افتح القناة</a>
     </div>
   </section>
   <footer class="site"><div class="wrap">

@@ -41,6 +41,14 @@
 
 <section class="section tight">
   <div class="wrap">
+    <div class="sec-head"><div><h2>المسار السماعي</h2><p>كل مادة سمعتها ونسبة إتمامها، ويكمل المشغّل من الموضع الذي توقفت عنده.</p></div>
+      <a class="btn sm ghost" href="listen.html">الأقسام الستة</a></div>
+    <div id="listenBox"></div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
     <div class="grid c2" style="align-items:start">
       <div>
         <div class="sec-head"><div><h2>كتب قيد القراءة</h2></div></div>
@@ -89,15 +97,15 @@ paintChrome('ach');
   paintCerts();
   function paintCerts() {
   const certs = window.CERT_ALL, lim = window.CERT_LIMIT;
-  document.getElementById('certs').innerHTML = certs.length ? `<div class="card deep" style="overflow-x:auto"><table class="t certs">
-    <thead><tr><th>الشهادة</th><th>النوع</th><th>التاريخ</th><th>رقم التوثيق</th><th></th></tr></thead><tbody>
-    ${certs.slice(0, lim).map(c => `<tr>
-      <td>${M.esc(c.title)}<div class="tiny muted">${M.esc(c.subtitle || '')}</div></td>
-      <td class="small">${c.kind === 'book' ? 'كتاب مقروء' : 'محاضرة مسموعة'}</td>
-      <td class="num small">${M.fmtDate(c.date)}</td>
-      <td class="num tiny">${M.esc(c.code)}</td>
-      <td><a class="btn sm ghost" href="cert.html?id=${c.id}">عرض</a></td></tr>`).join('')}
-    </tbody></table></div>` + (certs.length > lim ? `<div class="moreWrap"><button class="btn ghost" id="certMore">المزيد (${M.fmt(certs.length - lim)} متبقٍ)</button></div>` : '')
+  document.getElementById('certs').innerHTML = certs.length ? `<div class="log-list">
+    ${certs.slice(0, lim).map(c => `<div class="log-row">
+      <span class="lg-ic">${icon('cert')}</span>
+      <span class="lg-t"><b>${M.esc(c.title)}</b>
+        ${c.subtitle ? `<span class="lg-s">${M.esc(c.subtitle)}</span>` : ''}
+        <span class="lg-s">${c.kind === 'book' ? 'كتاب مقروء' : 'محاضرة مسموعة'} · ${M.fmtDate(c.date)}</span></span>
+      <span class="lg-meta"><span class="lg-dur">${M.esc(c.code)}</span></span>
+      <a class="btn sm ghost lg-go" href="cert.html?id=${c.id}">عرض</a>
+    </div>`).join('')}</div>` + (certs.length > lim ? `<div class="moreWrap"><button class="btn ghost" id="certMore">المزيد (${M.fmt(certs.length - lim)} متبقٍ)</button></div>` : '')
     : '<div class="empty">لم تصدر شهادة بعد — أتمّ كتابًا أو وثّق محاضرة.</div>';
   const cb = document.getElementById('certMore');
   if (cb) cb.onclick = () => { window.CERT_LIMIT += 5; paintCerts(); };
@@ -119,6 +127,32 @@ paintChrome('ach');
   const rb = document.getElementById('readMore');
   if (rb) rb.onclick = () => { window.READ_LIMIT += 6; paintReading(); };
   }
+
+  /* المسار السماعي: لم تبدأ / قيد الاستماع / مكتملة مع النسبة */
+  (function paintListening() {
+    const box = document.getElementById('listenBox');
+    const rows = Object.entries(d.listening || {}).map(([id, r]) => ({ id, r }))
+      .sort((a, b) => (b.r.updated || 0) - (a.r.updated || 0));
+    if (!rows.length) {
+      box.innerHTML = '<div class="empty">لم تسجّل استماعًا بعد — افتح المسار السماعي واختر محاضرة.</div>';
+      return;
+    }
+    const stat = r => r.pct >= 95 ? 'done' : (r.pct > 0 ? 'live' : 'new');
+    const txt = st => st === 'done' ? 'مكتملة' : st === 'live' ? 'قيد الاستماع' : 'لم تبدأ';
+    box.innerHTML = `<div class="log-list">${rows.map(({ id, r }) => {
+      const st = stat(r);
+      const dur = r.minutes ? M.fmtDur(r.minutes) : (r.dur ? M.fmtDur(Math.round(r.dur / 60)) : '—');
+      return `<div class="log-row">
+        <span class="lg-ic">${icon('head')}</span>
+        <span class="lg-t"><b>${M.esc(r.title || 'محاضرة')}</b>
+          <span class="lg-s">${st === 'done' ? 'أتممتها' : 'الدقيقة ' + Math.round((r.pos || 0) / 60)}</span>
+          <span class="lg-bar"><i style="width:${r.pct}%"></i></span></span>
+        <span class="lg-meta"><span class="lg-dur">${dur}</span>
+          <span class="lg-st ${st}">${txt(st)} · ${r.pct}%</span></span>
+        <a class="btn sm ghost lg-go" href="listen.html#i=${encodeURIComponent(id)}">${st === 'done' ? 'أعد السماع' : 'أكمل'}</a>
+      </div>`;
+    }).join('')}</div>`;
+  })();
 
   const done = data.books.filter(b => { const st = d.books[b.id]; return st && st.read.length >= b.pages; }).length;
   const box = document.getElementById('board');

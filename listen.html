@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>المسار السماعي — مسارين</title>
-<meta name="description" content="الصق رابط محاضرة من يوتيوب أو بودكاست، فيُحسب عنوانها ومُلقيها ومدتها، وتُضاف دقائقها إلى رصيدك وتصدر لك شهادتها.">
+<meta name="description" content="المسار السماعي في مسارين: ستة أقسام صوتية — تلاوات قديمة، دروس العلماء، محاضرات دعوية، محاضرات مختارة، بثوث (بودكاست)، كتب صوتية — تُشغَّل داخل المنصة، ويُحفظ موضع استماعك، وتُصدر لك شهادتك.">
 <meta property="og:image" content="https://masareen-2.pages.dev/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,222 +18,59 @@
 <body>
 <script src="assets/js/core.js"></script>
 
-<section class="bookhero" style="padding:40px 0 46px">
+<section class="bookhero" style="padding:40px 0 44px">
   <div class="wrap" style="grid-template-columns:1fr">
     <div>
       <span class="kicker">المسار السماعي</span>
-      <h1>وثّق ما سمعت</h1>
-      <p style="color:var(--slate);max-width:62ch;margin:0">الصق رابط المحاضرة من منصة (اليوتيوب)، وسيظهر عنوانها ومُلقيها ومدتها، وتُضاف دقائقها إلى رصيدك وتصدر لك شهادتها فورًا.</p>
+      <h1>استمع، وتابع، وأتمّ</h1>
+      <p style="color:var(--slate);max-width:66ch;margin:0">ستة أقسام صوتية: تلاوات قديمة، ودروس العلماء، ومحاضرات دعوية، ومحاضرات مختارة، وبثوث (بودكاست)، وكتب صوتية. تُفتح القوائم وتُشغَّل داخل المنصة، ويُحفظ موضع استماعك في كل مادة، وتصدر لك شهادتك بعد إتمامها.</p>
+      <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+        <a class="btn gold" href="#tilesSec">استكشف الأقسام الستة</a>
+        <button class="btn ghost" id="addBtn" type="button">أضف محاضرة سمعتها خارج المنصة</button>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section">
+<section class="section tight" id="tilesSec">
   <div class="wrap">
-    <div class="grid c2" style="align-items:start">
-      <div class="card">
-        <h3>أضف محاضرة</h3>
-        <div class="field"><label class="f">رابط المحاضرة</label>
-          <input class="i" id="url" dir="ltr" placeholder="https://www.youtube.com/watch?v=…">
-        </div>
-        <button class="btn block" id="fetchBtn">استخراج بيانات المحاضرة</button>
-        <div id="result" style="margin-top:16px"></div>
-      </div>
-      <div>
-        <div class="card" style="margin-bottom:16px">
-          <h3>محاضرات مقترحة</h3>
-          <p class="small muted">قسم المحاضرات المقترحة قيد الإعداد من فريق المنصة، وستُضاف المواد المعتمدة هنا مع روابط مصادرها.</p>
-          <div class="empty">لا توجد محاضرات مقترحة بعد</div>
-        </div>
-        <div class="card">
-          <h3>سجل السماع</h3>
-          <div id="log"></div>
-        </div>
-      </div>
-    </div>
+    <div class="sec-head"><div><span class="kicker">الأقسام</span><h2>ستة أقسام صوتية</h2>
+      <p>اختر قسمًا لتظهر عناوين قوائمه، ثم اختر قائمة ليُفتح محتواها داخل المنصة، مع زر «افتح على يوتيوب» لكل مادة.</p></div></div>
+    <div class="sama-tiles" id="tiles"></div>
   </div>
 </section>
 
-<script>
-paintChrome('listen');
-let MEDIA = null;
+<section class="section tight" id="panelSec" hidden>
+  <div class="wrap"><div id="panel"></div></div>
+</section>
 
-function log() {
-  const items = M.load().listens;
-  const el = document.getElementById('log');
-  if (!items.length) { el.innerHTML = '<div class="empty">لم تسجّل محاضرة بعد.</div>'; return; }
-  el.innerHTML = `<table class="t"><thead><tr><th>المحاضرة</th><th>المُلقي</th><th>المدة</th><th></th></tr></thead><tbody>
-    ${items.slice(0, 12).map(x => `<tr><td>${M.esc(x.title)}</td><td class="small muted">${M.esc(x.speaker || '—')}</td>
-      <td class="num">${M.fmtDur(x.minutes)}</td><td><a class="small" href="${M.esc(x.url)}" target="_blank" rel="noopener">المصدر</a></td></tr>`).join('')}
-  </tbody></table>`;
-}
-
-
-function ytVideoId(url) {
-  try {
-    const u = new URL(url);
-    if (/youtu\.be$/.test(u.hostname)) return u.pathname.slice(1).split('/')[0];
-    if (u.searchParams.get('v')) return u.searchParams.get('v');
-    const m = u.pathname.match(/\/(shorts|embed|live)\/([\w-]{6,})/);
-    return m ? m[2] : null;
-  } catch (e) { return null; }
-}
-function loadYT() {
-  if (window.YT && window.YT.Player) return Promise.resolve();
-  if (window.__ytP) return window.__ytP;
-  window.__ytP = new Promise(res => {
-    const prev = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = () => { if (prev) prev(); res(); };
-    const s = document.createElement('script');
-    s.src = 'https://www.youtube.com/iframe_api';
-    s.onerror = () => res();
-    document.head.appendChild(s);
-    setTimeout(res, 8000);
-  });
-  return window.__ytP;
-}
-async function ytDuration(url) {
-  const id = ytVideoId(url);
-  if (!id) return null;
-  await loadYT();
-  if (!window.YT || !window.YT.Player) return null;
-  return new Promise(resolve => {
-    const host = document.createElement('div');
-    host.style.cssText = 'position:fixed;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;inset-inline-start:-9999px';
-    document.body.appendChild(host);
-    let done = false;
-    const finish = v => { if (done) return; done = true; try { player && player.destroy(); } catch (e) {} host.remove(); resolve(v); };
-    let player = null;
-    try {
-      player = new window.YT.Player(host, {
-        videoId: id,
-        playerVars: { autoplay: 0, controls: 0, rel: 0 },
-        events: {
-          onReady: () => {
-            let tries = 0;
-            const tick = () => {
-              tries++;
-              let d = 0;
-              try { d = player.getDuration() || 0; } catch (e) {}
-              if (d > 0) { finish(d > 43200 ? null : Math.max(1, Math.round(d / 60))); return; }
-              if (tries > 16) { finish(null); return; }
-              setTimeout(tick, 500);
-            };
-            setTimeout(tick, 600);
-          },
-          onError: () => finish(null)
-        }
-      });
-    } catch (e) { finish(null); }
-    setTimeout(() => finish(null), 14000);
-  });
-}
-
-document.getElementById('fetchBtn').onclick = async () => {
-  if (!Auth.get()) { Auth.go('/listen'); return; }
-  const url = document.getElementById('url').value.trim();
-  const box = document.getElementById('result');
-  if (!/^https?:\/\//i.test(url)) { box.innerHTML = '<div class="notice err">ألصق رابطًا صحيحًا يبدأ بـ https://</div>'; return; }
-  box.innerHTML = '<div class="notice blue">جارٍ استخراج بيانات المحاضرة…</div>';
-  let d = null;
-  try {
-    const r = await fetch('/api/media?url=' + encodeURIComponent(url));
-    if (r.ok) d = await r.json();
-  } catch (e) {}
-  if (d && d.ok) {
-    MEDIA = d;
-    if (!d.minutes && /youtu/.test(d.host || '')) {
-      box.innerHTML = card(d, true);
-      const mins = await ytDuration(url);
-      if (mins) { MEDIA.minutes = mins; box.innerHTML = card(MEDIA); }
-      else { box.innerHTML = card(MEDIA); }
-    } else {
-      box.innerHTML = card(d);
-    }
-  } else { MEDIA = null; box.innerHTML = manual(); }
-  bindSave(url);
-};
-
-function card(d, probing) {
-  const hasDur = d.minutes && d.minutes > 0;
-  const channel = d.author || 'قناة غير محددة';
-  const durTxt = hasDur ? M.fmtDur(d.minutes) : (probing ? 'جارٍ تحديد المدة…' : 'المدة غير متاحة');
-  return `<div class="medcard">
-    <div class="medhead">
-      <span class="medbadge">${icon('head', 'ico')}</span>
-      <div class="medbody"><h3 class="medtitle">${M.esc(d.title || 'محاضرة')}</h3></div>
-    </div>
-    <div class="medrows">
-      <div class="medrow">${icon('user', 'ico')}<span class="k">القناة</span><b>${M.esc(channel)}</b></div>
-      <div class="medrow dur">${icon('clock', 'ico')}<span class="k">التوقيت</span><b>${M.esc(durTxt)}</b></div>
-    </div>
-    ${hasDur ? '' : (probing ? '' : `<div class="medacts"><div class="field" style="margin:0"><label class="f">أدخل مدة المحاضرة بالدقائق لتُحسب في رصيدك</label>
-      <input class="i num" id="mMin" inputmode="numeric" placeholder="60"></div></div>`)}
-    <div class="medacts"><button class="btn gold block" id="saveBtn" ${hasDur ? '' : 'disabled'}>أضف إلى إنجازي</button></div>
-  </div>`;
-}
-function manual() {
-  return `<div class="medcard"><div class="medhead"><span class="medbadge">${icon('head', 'ico')}</span><div class="medbody"><h3 class="medtitle">إدخال يدوي</h3><p class="small" style="margin:6px 0 0;color:var(--slate)">تعذّر الاستخراج التلقائي — أدخل البيانات يدويًا.</p></div></div><div class="medrows">
-    <div class="field"><label class="f">عنوان المحاضرة</label><input class="i" id="mTitle"></div>
-    <div class="field"><label class="f">المُلقي</label><input class="i" id="mSpeaker"></div>
-    <div class="field"><label class="f">المدة بالدقائق</label><input class="i num" id="mMin" inputmode="numeric" placeholder="60"></div>
+<section class="section tight">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="kicker">مقترحة</span><h2>محاضرات مقترحة للبدء</h2>
+      <p>مختارات من الأقسام الستة، تُشغَّل مباشرة داخل المنصة.</p></div>
+      <a class="btn sm ghost" href="#tilesSec">كل الأقسام</a></div>
+    <div class="grid c3" id="suggest"></div>
   </div>
-    <div class="medacts"><button class="btn gold block" id="saveBtn" disabled>أضف إلى إنجازي</button></div>
-  </div>`;
-}
-function bindSave(url) {
-  const btn = document.getElementById('saveBtn'); if (!btn) return;
-  const minInput = document.getElementById('mMin');
-  const titleInput = document.getElementById('mTitle');
-  const refresh = () => {
-    const okTitle = MEDIA ? true : !!(titleInput && titleInput.value.trim());
-    const okMin = (MEDIA && MEDIA.minutes > 0) || Number(minInput && minInput.value) > 0;
-    btn.disabled = !(okTitle && okMin);
-  };
-  if (minInput) minInput.addEventListener('input', refresh);
-  if (titleInput) titleInput.addEventListener('input', refresh);
-  refresh();
-  btn.onclick = () => {
-    if (!Auth.get()) { Auth.go('/listen'); return; }
-    const minutes = (MEDIA && MEDIA.minutes > 0) ? MEDIA.minutes : (Number(minInput && minInput.value) || 0);
-    if (!minutes) return;
-    let title, speaker;
-    if (MEDIA) { title = MEDIA.title; speaker = MEDIA.author; }
-    else { title = titleInput.value.trim(); speaker = document.getElementById('mSpeaker').value.trim(); }
-    if (!title) return;
-    const item = { id: 'l' + Date.now().toString(36), url, title, speaker, minutes, addedAt: new Date().toISOString(), provider: (MEDIA && MEDIA.provider) || '' };
-    const data = M.load(); data.listens.unshift(item); M.save();
-    M.bump('minutes', minutes);
-    const cert = M.addCert({ kind: 'lecture', title, subtitle: speaker || '', minutes });
-    MEDIA = null;
-    rateModal(item, cert);
-  };
-}
+</section>
 
-function rateModal(item, cert) {
-  document.body.insertAdjacentHTML('beforeend', `
-  <div class="modal open" id="rate"><div class="box">
-    <h3>ماذا استفدت من هذه المحاضرة؟</h3>
-    <div class="field"><label class="f">تقييمك</label>
-      <div class="stars" id="stars">${[1, 2, 3, 4, 5].map(i => `<button data-v="${i}">${icon('star')}</button>`).join('')}</div></div>
-    <div class="field"><label class="f">الفائدة</label>
-      <textarea class="i" id="benefit" placeholder="اكتب ما استفدته…"></textarea></div>
-    <div class="actions">
-      <button class="btn gold" id="saveRate">حفظ وإظهار الشهادة</button>
-      <button class="btn ghost" onclick="location.href='cert.html?id=${cert.id}'">تخطّي</button>
-    </div></div></div>`);
-  let rating = 0;
-  const stars = document.getElementById('stars');
-  stars.querySelectorAll('button').forEach(b => b.onclick = () => {
-    rating = Number(b.dataset.v);
-    stars.querySelectorAll('button').forEach(x => x.classList.toggle('on', Number(x.dataset.v) <= rating));
-  });
-  document.getElementById('saveRate').onclick = () => {
-    item.rating = rating; item.benefit = document.getElementById('benefit').value.trim();
-    M.save(); location.href = 'cert.html?id=' + cert.id;
-  };
-}
-log();
-</script>
+<section class="section tight">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="kicker">سجلك</span><h2>سجل السماع</h2>
+      <p>ما سمعته ونسبة ما أتممته في كل مادة، ويكمل المشغّل من الموضع الذي توقفت عنده.</p></div>
+      <a class="btn sm ghost" href="achievements.html">إنجازاتي</a></div>
+    <div id="log"></div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="kicker">تقييمات</span><h2>تقييمات المسموعات</h2>
+      <p>ما قاله المستمعون في المحاضرات والبودكاست، ولكل تقييم رابط يوصّل إلى مادته.</p></div></div>
+    <div class="grid c2" id="ratings"></div>
+  </div>
+</section>
+
+<script src="assets/js/samaei.js"></script>
+<script>paintChrome('listen');</script>
 </body>
 </html>

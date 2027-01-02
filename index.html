@@ -46,14 +46,14 @@
     <div>
       <span class="badge">مسار قرائي · مسار سماعي</span>
       <h1>أثبت <em>مقروءاتك</em> ومسموعاتك، وحقّق أهدافك وإنجازاتك</h1>
-      <p class="lead">كل كتاب تقرأه داخل المنصة يُحسب لك صفحةً بصفحة، وكل محاضرة تلصق رابطها تُحسب لك دقيقةً بدقيقة، وتصدر لك شهادة إنجاز باسمك بعد كل كتاب ومحاضرة.</p>
+      <p class="lead">كل كتاب تقرأه داخل المنصة يُحسب لك صفحةً بصفحة، وكل محاضرة تستمع إليها في المسار السماعي يُحفظ لك موضعها ونسبة إتمامها، وتصدر لك شهادة إنجاز باسمك بعد كل كتاب ومحاضرة.</p>
       <div class="cta">
         <a class="btn gold" href="books.html" id="ctaRead">ابدأ القراءة</a>
-        <a class="btn ghost" href="listen.html">أضف محاضرة سمعتها</a>
+        <a class="btn ghost" href="listen.html">افتح المسار السماعي</a>
       </div>
       <div class="tracks">
         <div class="track t-read"><span class="ti" id="t1"></span><span><b>المسار القرائي</b><span>كتب تُقرأ داخل المنصة صفحةً بعد صفحة، وقسم وتعهّد قبل الشهادة.</span></span></div>
-        <div class="track t-listen"><span class="ti" id="t2"></span><span><b>المسار السماعي</b><span>الصق رابط المحاضرة من منصة (اليوتيوب)، فيظهر عنوانها ومُلقيها ومدتها، وتُضاف دقائقها إلى رصيدك.</span></span></div>
+        <div class="track t-listen"><span class="ti" id="t2"></span><span><b>المسار السماعي</b><span>ستة أقسام صوتية تُفتح وتُشغَّل داخل المنصة، ويُحفظ موضع استماعك ونسبته في كل مادة.</span></span></div>
       </div>
     </div>
     <div class="hero-art"><img src="assets/img/logo.png" alt="شعار مسارين"></div>
@@ -113,10 +113,10 @@
     <div class="cta-band">
       <div class="grid c2" style="align-items:center">
         <div>
-          <h2>سمعت محاضرة اليوم؟ وثّقها في دقيقة</h2>
-          <p>الصق رابط المحاضرة من منصة (اليوتيوب)، وسيظهر عنوانها ومُلقيها ومدتها، وتُضاف دقائقها إلى رصيدك وتصدر لك شهادتها فورًا.</p>
+          <h2>سمعت محاضرة اليوم؟ تابعها في المسار السماعي</h2>
+          <p>ستة أقسام صوتية تُشغَّل داخل المنصة، ويُحفظ موضع استماعك ونسبة إتمامك في كل مادة، وتصدر لك شهادتها بعد إتمامها.</p>
         </div>
-        <div style="text-align:left"><a class="btn gold" href="listen.html">أضف محاضرة الآن</a></div>
+        <div style="text-align:left"><a class="btn gold" href="listen.html">استمع الآن</a></div>
       </div>
     </div>
   </div>
@@ -220,7 +220,7 @@ paintChrome('home');
     sEl.textContent = it.src || '';
     sEl.hidden = !it.src;
     if (it.waqfa) { wEl.textContent = it.waqfa; wBox.hidden = false; } else { wBox.hidden = true; }
-    const v = (i % 3) + 1;
+    const v = (i % 2) + 1; // أزرق وبيج فقط بالتبادل
     box.classList.remove('v1', 'v2', 'v3', 'fade');
     box.classList.add('v' + v);
     void box.offsetWidth; box.classList.add('fade');
@@ -238,7 +238,7 @@ document.getElementById('t1').innerHTML = icon('pages');
 document.getElementById('t2').innerHTML = icon('head');
 document.getElementById('steps').innerHTML = [
   ['pages', 'اقرأ داخل المنصة', 'افتح الكتاب واقرأ صفحةً بعد صفحة؛ تُحسب لك الصفحات التي مررت عليها تلقائيًا.'],
-  ['check', 'إثبات القراءة', 'أُقرّ بأنني أتممت قراءة هذا الكتاب كاملًا، واطّلعت على محتواه وأدركت فوائده، وذلك تمهيداً لإصدار شهادة الإتمام.'],
+  ['check', 'إثبات القراءة', 'نعم، أقرّ بذلك، وأسأل الله أن يرزقني العمل بالعلم وتعليم ما قرأت وسمعت.'],
   ['cert', 'استلم شهادتك', 'تُصدر الشهادة باسمك المسجَّل، برقم توثيق، ويمكنك حفظها صورةً أو طباعتها.'],
   ['quote', 'قيّم الأثر', 'عبّر عمّا استفدت، وقيّم الكتاب أو المحاضرة ليستفيد غيرك من القراء.']
 ].map(([ic, t, d]) => `<div class="card"><div class="ic">${icon(ic)}</div><h3>${t}</h3><p class="small muted">${d}</p></div>`).join('');

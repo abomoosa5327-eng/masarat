@@ -36,8 +36,8 @@
 
 <section class="section tight">
   <div class="wrap">
-    <div class="sec-head"><div><span class="kicker">تقييمات</span><h2>أحدث ما قاله القراء</h2>
-      <p class="small muted" style="margin:0">تعليق واحد لكل قارئ على كل كتاب، يمكنه تعديله أو حذفه.</p></div></div>
+    <div class="sec-head"><div><span class="kicker">تقييمات</span><h2>أحدث ما قاله القراء والمستمعون</h2>
+      <p class="small muted" style="margin:0">تعليق واحد لكل مشارك على كل كتاب أو محاضرة، يمكنه تعديله أو حذفه.</p></div></div>
     <div class="grid c2" id="revs"></div>
     <div class="moreWrap" id="revMore" style="display:none"><button class="btn ghost" id="revBtn">المزيد</button></div>
   </div>
@@ -63,12 +63,16 @@ function stars(n) {
   return `<span class="stars static">${[1,2,3,4,5].map(i => `<span class="${i <= n ? 'on' : ''}">${icon('star')}</span>`).join('')}</span>`;
 }
 
+let LISTEN = {};
 function renderReviews() {
   const box = document.getElementById('revs');
-  if (!REVIEWS.length) { box.innerHTML = '<div class="empty" style="grid-column:1/-1">لا تقييمات منشورة بعد — كن أول من يقيّم كتابًا.</div>'; document.getElementById('revMore').style.display = 'none'; return; }
+  if (!REVIEWS.length) { box.innerHTML = '<div class="empty" style="grid-column:1/-1">لا تقييمات منشورة بعد — كن أول من يقيّم كتابًا أو محاضرة.</div>'; document.getElementById('revMore').style.display = 'none'; return; }
   box.innerHTML = REVIEWS.slice(0, SHOWN).map(x => {
     const b = BOOKS[x.book];
-    const link = b ? `<a href="book.html?id=${encodeURIComponent(x.book)}">${esc(b.title)}</a>` : esc(x.book);
+    const l = LISTEN[x.book];
+    const link = b ? `<a href="book.html?id=${encodeURIComponent(x.book)}">${esc(b.title)}</a>`
+      : l ? `<a href="listen.html#i=${encodeURIComponent(x.book)}">${esc(l.title)}</a> <span class="pill">سماع</span>`
+      : esc(x.book);
     return `<div class="card deep">
       <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap">
         <div style="min-width:0"><b>${esc(x.name || 'قارئ')}</b>
@@ -87,6 +91,7 @@ document.getElementById('revBtn').onclick = () => { SHOWN += 6; renderReviews();
 
 (async () => {
   try { const b = await (await fetch('data/books.json')).json(); (b.books || []).forEach(x => BOOKS[x.id] = x); } catch (e) {}
+  try { const sm = await (await fetch('data/samaei.json')).json(); (sm.sections || []).forEach(s => (s.items || []).forEach(i => LISTEN[i.id] = i)); } catch (e) {}
   let d = { readers: [], reviews: [] };
   try { d = await (await fetch('/api/feed')).json(); } catch (e) {}
   REVIEWS = d.reviews || [];

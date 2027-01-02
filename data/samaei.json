@@ -1,0 +1,793 @@
+{
+ "sections": [
+  {
+   "id": "tilawat",
+   "title": "تلاوات قديمة",
+   "desc": "تلاوات خاشعة لقُرّاء الحرمين والشام، لمحاضراتٍ وأجزاءٍ مسجّلة.",
+   "icon": "quran",
+   "items": [
+    {
+     "id": "sm-til-1",
+     "type": "video",
+     "ref": "7kmgKpqpZMc",
+     "title": "تلاوة المنشاوي",
+     "url": "https://www.youtube.com/watch?v=7kmgKpqpZMc",
+     "vid": "7kmgKpqpZMc",
+     "thumb": "https://i.ytimg.com/vi/7kmgKpqpZMc/mqdefault.jpg",
+     "author": "اذكار الصباح والمساء",
+     "ytitle": "تلاوه خياليه للمنشاوي"
+    },
+    {
+     "id": "sm-til-2",
+     "type": "video",
+     "ref": "uOEkj_mpCAc",
+     "title": "محمد أيوب، سورة الحج",
+     "url": "https://www.youtube.com/watch?v=uOEkj_mpCAc",
+     "vid": "uOEkj_mpCAc",
+     "thumb": "https://i.ytimg.com/vi/uOEkj_mpCAc/mqdefault.jpg",
+     "author": "قناة الشيخ محمد أيوب",
+     "ytitle": "سورة الحج - مصحف الحرم النبوي 1410 الشيخ محمد أيوب"
+    },
+    {
+     "id": "sm-til-3",
+     "type": "video",
+     "ref": "CH2GdB4oo8w",
+     "title": "محمد المحيسني",
+     "url": "https://www.youtube.com/watch?v=CH2GdB4oo8w",
+     "vid": "CH2GdB4oo8w",
+     "thumb": "https://i.ytimg.com/vi/CH2GdB4oo8w/mqdefault.jpg",
+     "author": "قناة صوتيات نادرة",
+     "ytitle": "الزمر وغافر  وفصلت والشورى | الشيخ محمد المحيسني ١٤٠٧"
+    },
+    {
+     "id": "sm-til-4",
+     "type": "video",
+     "ref": "UKfzM5KioSA",
+     "title": "خالد الجليل",
+     "url": "https://www.youtube.com/watch?v=UKfzM5KioSA",
+     "vid": "UKfzM5KioSA",
+     "thumb": "https://i.ytimg.com/vi/UKfzM5KioSA/mqdefault.jpg",
+     "author": "القناة الرسمية للشيخ خالد الجليل",
+     "ytitle": "المقطع الذي بحث عنه الجميع وابكى الملايين! سورة غافر كاملة للشيخ خالد الجليل"
+    },
+    {
+     "id": "sm-til-5",
+     "type": "video",
+     "ref": "Po-326wKWDE",
+     "title": "سعود الشريم",
+     "url": "https://www.youtube.com/watch?v=Po-326wKWDE",
+     "vid": "Po-326wKWDE",
+     "thumb": "https://i.ytimg.com/vi/Po-326wKWDE/mqdefault.jpg",
+     "author": "ناشر للخير",
+     "ytitle": "تجميع افضل تلاوات قديمة بجودة عالية من  الحرم المكي للشيخ د.سعود الشريم ما بين عام 1414هـ إلى 1418هـ"
+    },
+    {
+     "id": "sm-til-6",
+     "type": "video",
+     "ref": "pf71xPiPXBs",
+     "title": "ياسر الدوسري",
+     "url": "https://www.youtube.com/watch?v=pf71xPiPXBs",
+     "vid": "pf71xPiPXBs",
+     "thumb": "https://i.ytimg.com/vi/pf71xPiPXBs/mqdefault.jpg",
+     "author": "Arab TEC",
+     "ytitle": "اية الكرسي بصوت  الشيخ ياسر الدوسري مؤثر"
+    }
+   ]
+  },
+  {
+   "id": "uluma",
+   "title": "دروس العلماء",
+   "desc": "دروس علمية منظّمة في العقيدة والفقه والتفسير، بقوائم مستقلة لكل عالم.",
+   "icon": "book",
+   "items": [
+    {
+     "id": "sm-ulm-1",
+     "type": "channel",
+     "ref": "@aluthaymeen",
+     "title": "دروس الشيخ ابن عثيمين",
+     "url": "https://www.youtube.com/@aluthaymeen",
+     "ytitle": "فضيلة الشيخ محمد بن صالح العثيمين"
+    },
+    {
+     "id": "sm-ulm-2",
+     "type": "channel",
+     "ref": "channel/UCrqP9iu0SgqEjQZyuCt8QMA",
+     "title": "تسجيلات الراية لدروس العلماء",
+     "url": "https://www.youtube.com/channel/UCrqP9iu0SgqEjQZyuCt8QMA",
+     "ytitle": "القناة الرسمية لتسجيلات الراية"
+    },
+    {
+     "id": "sm-ulm-3",
+     "type": "channel",
+     "ref": "@sheikhalbadr",
+     "title": "دروس الشيخ عبدالرزاق البدر",
+     "url": "https://www.youtube.com/@sheikhalbadr",
+     "ytitle": "الشيخ عبد الرزاق البدر - sheikhalbadr"
+    },
+    {
+     "id": "sm-ulm-4",
+     "type": "channel",
+     "ref": "@alosyme",
+     "title": "دروس الشيخ صالح العصيمي",
+     "url": "https://www.youtube.com/@alosyme",
+     "ytitle": "صالح العصيمي Saleh alOsaimi"
+    },
+    {
+     "id": "sm-ulm-5",
+     "type": "channel",
+     "ref": "@alsaeedantv",
+     "title": "دروس الشيخ وليد السعيدان",
+     "url": "https://www.youtube.com/@alsaeedantv",
+     "ytitle": "محبي الشيخ وليد السعيدان"
+    }
+   ]
+  },
+  {
+   "id": "dawaa",
+   "title": "محاضرات دعوية",
+   "desc": "قوائم محاضرات في التفسير والرقائق والسلوك، وقنوات تُنشر فيها.",
+   "icon": "mic",
+   "items": [
+    {
+     "id": "sm-daw-1",
+     "type": "playlist",
+     "ref": "PLWhHQSNTRu-bnnwjmKHINofEe37IN0A_G",
+     "title": "تفسير القرآن كاملًا (الأترجة)",
+     "url": "https://www.youtube.com/playlist?list=PLWhHQSNTRu-bnnwjmKHINofEe37IN0A_G",
+     "list": "PLWhHQSNTRu-bnnwjmKHINofEe37IN0A_G",
+     "ytitle": "تفسير القرآن كاملاً-دورة الأترجة (مقسم بحسب السور)"
+    },
+    {
+     "id": "sm-daw-2",
+     "type": "channel",
+     "ref": "@swtyatnadrah",
+     "title": "قناة صوتيات نادرة",
+     "url": "https://www.youtube.com/@swtyatnadrah",
+     "ytitle": "قناة صوتيات نادرة"
+    },
+    {
+     "id": "sm-daw-3",
+     "type": "playlist",
+     "ref": "PLWDb2xCXdK1Qr2nfDo0fADfef7chio9g7",
+     "title": "محاضرات شبابية",
+     "url": "https://www.youtube.com/playlist?list=PLWDb2xCXdK1Qr2nfDo0fADfef7chio9g7",
+     "list": "PLWDb2xCXdK1Qr2nfDo0fADfef7chio9g7",
+     "ytitle": "محاضرات شبابية"
+    },
+    {
+     "id": "sm-daw-4",
+     "type": "playlist",
+     "ref": "PLZKpAVHSl3pMgxLIe35FRl7aEz_GJWdaa",
+     "title": "تسجيلات الآثار الإسلامية",
+     "url": "https://www.youtube.com/playlist?list=PLZKpAVHSl3pMgxLIe35FRl7aEz_GJWdaa",
+     "list": "PLZKpAVHSl3pMgxLIe35FRl7aEz_GJWdaa",
+     "ytitle": "‏قائمة تشغيل محاضرات عامة"
+    },
+    {
+     "id": "sm-daw-5",
+     "type": "playlist",
+     "ref": "PLFb-XGDb-x-t2JwVcsP4kBRKUdR_VoT0H",
+     "title": "محاضرات إيمانية مؤثرة",
+     "url": "https://www.youtube.com/playlist?list=PLFb-XGDb-x-t2JwVcsP4kBRKUdR_VoT0H",
+     "list": "PLFb-XGDb-x-t2JwVcsP4kBRKUdR_VoT0H",
+     "ytitle": "محاضرات ايمانية مؤثرة | خطب مؤثره ومبكيه"
+    },
+    {
+     "id": "sm-daw-6",
+     "type": "playlist",
+     "ref": "PLe96DWW7zLyYXWgea7OwQYnm3TGezVSIc",
+     "title": "نوادر الصوتيات",
+     "url": "https://www.youtube.com/playlist?list=PLe96DWW7zLyYXWgea7OwQYnm3TGezVSIc",
+     "list": "PLe96DWW7zLyYXWgea7OwQYnm3TGezVSIc",
+     "ytitle": "دروس و محاضرات"
+    },
+    {
+     "id": "sm-daw-7",
+     "type": "playlist",
+     "ref": "PL9xSEQp7gP-kjuSsrr3DR7ndFfPb5ogpv",
+     "title": "محاضرات دينية",
+     "url": "https://www.youtube.com/playlist?list=PL9xSEQp7gP-kjuSsrr3DR7ndFfPb5ogpv",
+     "list": "PL9xSEQp7gP-kjuSsrr3DR7ndFfPb5ogpv",
+     "ytitle": "اشرطة قديمة نادرة شريط كاسيت قديم نادر الشريط الاسلامي محاضرة محاضرات المحاضره القران القرآن قران مسجل التسجيل راديو كاست كاسييت شرائط منوعة مقاطع صوت"
+    },
+    {
+     "id": "sm-daw-8",
+     "type": "playlist",
+     "ref": "PLa13pg2_v0pE1nF1S3HpSPh_mmdrRelqV",
+     "title": "محاضرات إذاعة القرآن",
+     "url": "https://www.youtube.com/playlist?list=PLa13pg2_v0pE1nF1S3HpSPh_mmdrRelqV",
+     "list": "PLa13pg2_v0pE1nF1S3HpSPh_mmdrRelqV",
+     "ytitle": "محاضرة الأسبوع"
+    },
+    {
+     "id": "sm-daw-9",
+     "type": "playlist",
+     "ref": "PLWzzF688g_nhNqvbn9w4x9lfYiFKroALX",
+     "title": "الشيخ علي القرني",
+     "url": "https://www.youtube.com/playlist?list=PLWzzF688g_nhNqvbn9w4x9lfYiFKroALX",
+     "list": "PLWzzF688g_nhNqvbn9w4x9lfYiFKroALX",
+     "ytitle": "محاضرات وخطب الشيخ علي بن عبد الخالق القرني"
+    },
+    {
+     "id": "sm-daw-10",
+     "type": "playlist",
+     "ref": "PLWDb2xCXdK1Rn2OQKohBwlBdEnSIiry6L",
+     "title": "الشيخ سعد البريك",
+     "url": "https://www.youtube.com/playlist?list=PLWDb2xCXdK1Rn2OQKohBwlBdEnSIiry6L",
+     "list": "PLWDb2xCXdK1Rn2OQKohBwlBdEnSIiry6L",
+     "ytitle": "الشيخ سعد البريك"
+    },
+    {
+     "id": "sm-daw-11",
+     "type": "playlist",
+     "ref": "PLlV_7qKS5Y96B9oma7R701TOajNEA4ZzH",
+     "title": "الشيخ عبدالمحسن الأحمد",
+     "url": "https://www.youtube.com/playlist?list=PLlV_7qKS5Y96B9oma7R701TOajNEA4ZzH",
+     "list": "PLlV_7qKS5Y96B9oma7R701TOajNEA4ZzH",
+     "ytitle": "محاضرات الشيخ عبد المحسن الاحمد"
+    },
+    {
+     "id": "sm-daw-12",
+     "type": "playlist",
+     "ref": "PLA0V-ueK4xL1Fs21EV0SUeWHtiyAGHBc2",
+     "title": "الشيخ بدر المشاري",
+     "url": "https://www.youtube.com/playlist?list=PLA0V-ueK4xL1Fs21EV0SUeWHtiyAGHBc2",
+     "list": "PLA0V-ueK4xL1Fs21EV0SUeWHtiyAGHBc2",
+     "ytitle": "الشيخ بدر المشاري"
+    },
+    {
+     "id": "sm-daw-13",
+     "type": "playlist",
+     "ref": "PLHSewyC2VJQEm3wzKodG8sKXppEhxPhpa",
+     "title": "الشيخ محمد الشنقيطي",
+     "url": "https://www.youtube.com/playlist?list=PLHSewyC2VJQEm3wzKodG8sKXppEhxPhpa",
+     "list": "PLHSewyC2VJQEm3wzKodG8sKXppEhxPhpa",
+     "ytitle": "محاضرات كاملة للشيخ محمد مختار الشنقيطي"
+    },
+    {
+     "id": "sm-daw-14",
+     "type": "playlist",
+     "ref": "PLgokUD8eVwyg3F2neBiiHGhlNccd5eHPZ",
+     "title": "الشيخ حسن بخاري",
+     "url": "https://www.youtube.com/playlist?list=PLgokUD8eVwyg3F2neBiiHGhlNccd5eHPZ",
+     "list": "PLgokUD8eVwyg3F2neBiiHGhlNccd5eHPZ",
+     "ytitle": "محاضرات { حسن بخاري }"
+    },
+    {
+     "id": "sm-daw-15",
+     "type": "playlist",
+     "ref": "PLB0veemSJzr2hOhB-HjHIy-ljokZCU2zE",
+     "title": "الشيخ خالد السبت",
+     "url": "https://www.youtube.com/playlist?list=PLB0veemSJzr2hOhB-HjHIy-ljokZCU2zE",
+     "list": "PLB0veemSJzr2hOhB-HjHIy-ljokZCU2zE",
+     "ytitle": "روائع محاضرات الشيخ خالد السبت"
+    },
+    {
+     "id": "sm-daw-16",
+     "type": "playlist",
+     "ref": "PLX0NIpvrfTcFP8HbtJQ3N0rAnpArNaPJj",
+     "title": "الشيخ خالد الراشد",
+     "url": "https://www.youtube.com/playlist?list=PLX0NIpvrfTcFP8HbtJQ3N0rAnpArNaPJj",
+     "list": "PLX0NIpvrfTcFP8HbtJQ3N0rAnpArNaPJj",
+     "ytitle": "جميع محاضرات الشيخ خالد الراشد"
+    },
+    {
+     "id": "sm-daw-17",
+     "type": "playlist",
+     "ref": "PL501E49E8196886D7",
+     "title": "الشيخ محمد العريفي",
+     "url": "https://www.youtube.com/playlist?list=PL501E49E8196886D7",
+     "list": "PL501E49E8196886D7",
+     "ytitle": "محاضرات محمد العريفي"
+    },
+    {
+     "id": "sm-daw-18",
+     "type": "playlist",
+     "ref": "PLr_nu-s2aHvg0UaZC2eacRenQs3eZGo__",
+     "title": "الشيخ خالد الجبير",
+     "url": "https://www.youtube.com/playlist?list=PLr_nu-s2aHvg0UaZC2eacRenQs3eZGo__",
+     "list": "PLr_nu-s2aHvg0UaZC2eacRenQs3eZGo__",
+     "ytitle": "أرشيف الدكتور خالد الجبير ( محاضرات وكلمات قديمة )"
+    },
+    {
+     "id": "sm-daw-19",
+     "type": "playlist",
+     "ref": "PL9cy8xEDKGrSwvXXYcZiwu9hVnA01GMX-",
+     "title": "الشيخ صالح الحمودي",
+     "url": "https://www.youtube.com/playlist?list=PL9cy8xEDKGrSwvXXYcZiwu9hVnA01GMX-",
+     "list": "PL9cy8xEDKGrSwvXXYcZiwu9hVnA01GMX-",
+     "ytitle": "محاضرات الشيخين ( صالح الحمودي - سليمان الجبيلان )"
+    },
+    {
+     "id": "sm-daw-20",
+     "type": "playlist",
+     "ref": "PL6vjZc4UH-1yY-7YC0FUhOwXTJiWjJqJB",
+     "title": "الشيخ سعيد بن مسفر",
+     "url": "https://www.youtube.com/playlist?list=PL6vjZc4UH-1yY-7YC0FUhOwXTJiWjJqJB",
+     "list": "PL6vjZc4UH-1yY-7YC0FUhOwXTJiWjJqJB",
+     "ytitle": "محاضرات الشيخ الدكتور سعيد بن مسفر بن مفلح القحطاني"
+    },
+    {
+     "id": "sm-daw-21",
+     "type": "playlist",
+     "ref": "PLsOId4wkbTj1_PK2Hd0xqhmSW8MvTGGkO",
+     "title": "الشيخ سليمان الجبيلان",
+     "url": "https://www.youtube.com/playlist?list=PLsOId4wkbTj1_PK2Hd0xqhmSW8MvTGGkO",
+     "list": "PLsOId4wkbTj1_PK2Hd0xqhmSW8MvTGGkO",
+     "ytitle": "محاضرات الشيخ سليمان الجبيلان"
+    },
+    {
+     "id": "sm-daw-22",
+     "type": "playlist",
+     "ref": "PLrkJxzYkSeLHU3XVRznB6oZY4IgyUB3WR",
+     "title": "إبراهيم الدويش",
+     "url": "https://www.youtube.com/playlist?list=PLrkJxzYkSeLHU3XVRznB6oZY4IgyUB3WR",
+     "list": "PLrkJxzYkSeLHU3XVRznB6oZY4IgyUB3WR",
+     "ytitle": "خطب ودروس دينيه الشيخ إبراهيم الدويش"
+    },
+    {
+     "id": "sm-daw-23",
+     "type": "playlist",
+     "ref": "PL2EAF6E9057570C3D",
+     "title": "محمد حسان",
+     "url": "https://www.youtube.com/playlist?list=PL2EAF6E9057570C3D",
+     "list": "PL2EAF6E9057570C3D",
+     "ytitle": "خطب ومحاضرات الشيخ محمد حسان"
+    },
+    {
+     "id": "sm-daw-24",
+     "type": "playlist",
+     "ref": "PL9xSEQp7gP-mKLo_PrxGLDgCAhmsha5ax",
+     "title": "محمود المصري",
+     "url": "https://www.youtube.com/playlist?list=PL9xSEQp7gP-mKLo_PrxGLDgCAhmsha5ax",
+     "list": "PL9xSEQp7gP-mKLo_PrxGLDgCAhmsha5ax",
+     "ytitle": "محاضرات محاضرة الشيخ الداعية الدكتور المصري محمود المصري ابو عمار الدعوة نصيحة نصائح وعض وعظ وعائظ النصيحة خلق الزاهد قاء لقاءات برنامج برامج مصر"
+    },
+    {
+     "id": "sm-daw-25",
+     "type": "playlist",
+     "ref": "PLVPp4tYPys9NL-n6LTh_ThTFlNb0T4YAw",
+     "title": "حازم شومان",
+     "url": "https://www.youtube.com/playlist?list=PLVPp4tYPys9NL-n6LTh_ThTFlNb0T4YAw",
+     "list": "PLVPp4tYPys9NL-n6LTh_ThTFlNb0T4YAw",
+     "ytitle": "دروس &quot; أسماء الله الحسنى &quot; | د. حازم شومان"
+    },
+    {
+     "id": "sm-daw-26",
+     "type": "playlist",
+     "ref": "PLKY12IefJOmocRxHzM7mnpdWwcAki0dj1",
+     "title": "سعد العتيق",
+     "url": "https://www.youtube.com/playlist?list=PLKY12IefJOmocRxHzM7mnpdWwcAki0dj1",
+     "list": "PLKY12IefJOmocRxHzM7mnpdWwcAki0dj1",
+     "ytitle": "محاضرات سعد العتيق"
+    },
+    {
+     "id": "sm-daw-27",
+     "type": "playlist",
+     "ref": "PL72n3xN1OQQjWdwORt4MmaaEg2_kkSD9e",
+     "title": "ناصر الحميد",
+     "url": "https://www.youtube.com/playlist?list=PL72n3xN1OQQjWdwORt4MmaaEg2_kkSD9e",
+     "list": "PL72n3xN1OQQjWdwORt4MmaaEg2_kkSD9e",
+     "ytitle": "دروس الشيخ ناصر الحميد"
+    },
+    {
+     "id": "sm-daw-28",
+     "type": "playlist",
+     "ref": "PLfwfvsTkskdZwDEfINsdbj7GR8yc4RraF",
+     "title": "عبدالرزاق البدر",
+     "url": "https://www.youtube.com/playlist?list=PLfwfvsTkskdZwDEfINsdbj7GR8yc4RraF",
+     "list": "PLfwfvsTkskdZwDEfINsdbj7GR8yc4RraF",
+     "ytitle": "محاضرات منوعة للشيخ عبد الرزاق البدر"
+    },
+    {
+     "id": "sm-daw-29",
+     "type": "playlist",
+     "ref": "PL0010443BF044AF27",
+     "title": "صالح المغامسي",
+     "url": "https://www.youtube.com/playlist?list=PL0010443BF044AF27",
+     "list": "PL0010443BF044AF27",
+     "ytitle": "محاضرات وخطب الشيخ صالح المغامسي"
+    },
+    {
+     "id": "sm-daw-30",
+     "type": "playlist",
+     "ref": "PLZKpAVHSl3pMqAVbudPrHm2d2g96NSq1G",
+     "title": "عائض القرني",
+     "url": "https://www.youtube.com/playlist?list=PLZKpAVHSl3pMqAVbudPrHm2d2g96NSq1G",
+     "list": "PLZKpAVHSl3pMqAVbudPrHm2d2g96NSq1G",
+     "ytitle": "‏قائمة تشغيل محاضرات وخطب ودروس عائض القرني القديمة"
+    },
+    {
+     "id": "sm-daw-31",
+     "type": "telegram",
+     "ref": "goldenplaylists/70",
+     "title": "قناة سلاسل ذهبية",
+     "url": "https://t.me/goldenplaylists/70"
+    },
+    {
+     "id": "sm-daw-32",
+     "type": "telegram",
+     "ref": "al3elmyat/724",
+     "title": "قناة أهم المحاضرات",
+     "url": "https://t.me/al3elmyat/724"
+    }
+   ]
+  },
+  {
+   "id": "mokhtara",
+   "title": "محاضرات مختارة",
+   "desc": "محاضرات مؤثرة مختارة، كل محاضرة في مقطع مستقل.",
+   "icon": "star",
+   "items": [
+    {
+     "id": "sm-mok-1",
+     "type": "video",
+     "ref": "f1XBhzQCznM",
+     "title": "قصة التائب أحمد",
+     "url": "https://www.youtube.com/watch?v=f1XBhzQCznM",
+     "vid": "f1XBhzQCznM",
+     "thumb": "https://i.ytimg.com/vi/f1XBhzQCznM/mqdefault.jpg",
+     "author": "صهيل العزّة ",
+     "ytitle": "قصة حقيقية مؤثرة قصة التائب أحمد بصوت الشيخ سعد البريك"
+    },
+    {
+     "id": "sm-mok-2",
+     "type": "video",
+     "ref": "FFAyIaIu7-A",
+     "title": "الميت دماغيًا",
+     "url": "https://www.youtube.com/watch?v=FFAyIaIu7-A",
+     "vid": "FFAyIaIu7-A",
+     "thumb": "https://i.ytimg.com/vi/FFAyIaIu7-A/mqdefault.jpg",
+     "author": "الرجل الخفي",
+     "ytitle": "فلوه ( الميته دماغياً ) كيف أحياها القرآن الكريم ؟"
+    },
+    {
+     "id": "sm-mok-3",
+     "type": "video",
+     "ref": "_cEHEZs3XAk",
+     "title": "قرع لأبواب السماء",
+     "url": "https://www.youtube.com/watch?v=_cEHEZs3XAk",
+     "vid": "_cEHEZs3XAk",
+     "thumb": "https://i.ytimg.com/vi/_cEHEZs3XAk/mqdefault.jpg",
+     "author": "جمال حسان مطهر",
+     "ytitle": "سلسلة اروع المحاضرات ، قرع لابواب السماء ، الشيخ بدر بن نادر المشاري  HD"
+    },
+    {
+     "id": "sm-mok-4",
+     "type": "video",
+     "ref": "Jo3UQ8xi9Cw",
+     "title": "دمعة تائب",
+     "url": "https://www.youtube.com/watch?v=Jo3UQ8xi9Cw",
+     "vid": "Jo3UQ8xi9Cw",
+     "thumb": "https://i.ytimg.com/vi/Jo3UQ8xi9Cw/mqdefault.jpg",
+     "author": "أهل الخير",
+     "ytitle": "محاضرة للتائبين بعنوان \"دمعة تائب\" للشيخ ابراهيم الدويش"
+    },
+    {
+     "id": "sm-mok-5",
+     "type": "video",
+     "ref": "MbQFF0MpyR4",
+     "title": "توبة صادقة",
+     "url": "https://www.youtube.com/watch?v=MbQFF0MpyR4",
+     "vid": "MbQFF0MpyR4",
+     "thumb": "https://i.ytimg.com/vi/MbQFF0MpyR4/mqdefault.jpg",
+     "author": "قناة صوتيات نادرة",
+     "ytitle": "توبة صادقة | الشيخ سعد البريك"
+    },
+    {
+     "id": "sm-mok-6",
+     "type": "video",
+     "ref": "sh-ggYF2AG0",
+     "title": "كفى بالموت واعظًا",
+     "url": "https://www.youtube.com/watch?v=sh-ggYF2AG0",
+     "vid": "sh-ggYF2AG0",
+     "thumb": "https://i.ytimg.com/vi/sh-ggYF2AG0/mqdefault.jpg",
+     "author": "قناة صوتيات نادرة",
+     "ytitle": "كفى بالموت واعظاً  |  طوبى للغرباء  |  الشيخ سعد البريك"
+    },
+    {
+     "id": "sm-mok-7",
+     "type": "video",
+     "ref": "Q-iuRXzD3zg",
+     "title": "دمعة سجين",
+     "url": "https://www.youtube.com/watch?v=Q-iuRXzD3zg",
+     "vid": "Q-iuRXzD3zg",
+     "thumb": "https://i.ytimg.com/vi/Q-iuRXzD3zg/mqdefault.jpg",
+     "author": "داعية / da3yeh",
+     "ytitle": "سلطان الدغيلبي (ابو زقم) | دمعة سجين"
+    },
+    {
+     "id": "sm-mok-8",
+     "type": "video",
+     "ref": "CTb53doWtzk",
+     "title": "مفرق الجماعات",
+     "url": "https://www.youtube.com/watch?v=CTb53doWtzk",
+     "vid": "CTb53doWtzk",
+     "thumb": "https://i.ytimg.com/vi/CTb53doWtzk/mqdefault.jpg",
+     "author": "داعية / da3yeh",
+     "ytitle": "خالد الراشد (فك الله أسره) | مفرق الجماعات"
+    },
+    {
+     "id": "sm-mok-9",
+     "type": "video",
+     "ref": "V9NoPyTgl0o",
+     "title": "ألم وأمل للشباب",
+     "url": "https://www.youtube.com/watch?v=V9NoPyTgl0o",
+     "vid": "V9NoPyTgl0o",
+     "thumb": "https://i.ytimg.com/vi/V9NoPyTgl0o/mqdefault.jpg",
+     "author": "المرتقى الدعوي",
+     "ytitle": "الشيخ إبراهيم الدويش || محاضرة بعنوان : الشباب ألم وأمل .."
+    },
+    {
+     "id": "sm-mok-10",
+     "type": "video",
+     "ref": "-_D6hJ5h17w",
+     "title": "ألم وأمل للفتيات",
+     "url": "https://www.youtube.com/watch?v=-_D6hJ5h17w",
+     "vid": "-_D6hJ5h17w",
+     "thumb": "https://i.ytimg.com/vi/-_D6hJ5h17w/mqdefault.jpg",
+     "author": "الكلم الطيب",
+     "ytitle": "الفتاة ألم وأمل ... محاضرة الشيخ د. إبراهيم بن عبدالله الدويش  سلسلة عفيفات"
+    },
+    {
+     "id": "sm-mok-11",
+     "type": "video",
+     "ref": "7ownb7piiko",
+     "title": "وكانوا لنا عابدين",
+     "url": "https://www.youtube.com/watch?v=7ownb7piiko",
+     "vid": "7ownb7piiko",
+     "thumb": "https://i.ytimg.com/vi/7ownb7piiko/mqdefault.jpg",
+     "author": "نوادر الصوتيات",
+     "ytitle": "وكانوا لنا عابدين     ناصر العمر"
+    },
+    {
+     "id": "sm-mok-12",
+     "type": "video",
+     "ref": "4LvIasUHjzA",
+     "title": "اصرف بصرك",
+     "url": "https://www.youtube.com/watch?v=4LvIasUHjzA",
+     "vid": "4LvIasUHjzA",
+     "thumb": "https://i.ytimg.com/vi/4LvIasUHjzA/mqdefault.jpg",
+     "author": "تَذكِره ",
+     "ytitle": "غض البصر // الشيخ خالد السبت"
+    }
+   ]
+  },
+  {
+   "id": "podcast",
+   "title": "بثوث (بودكاست)",
+   "desc": "برامج صوتية وحوارات، وقنوات تُبَثّ فيها الحلقات.",
+   "icon": "podcast",
+   "items": [
+    {
+     "id": "sm-pod-1",
+     "type": "channel",
+     "ref": "@samawah_media",
+     "title": "بودكاست سماوة",
+     "url": "https://www.youtube.com/@samawah_media",
+     "ytitle": "سماوة | samawah"
+    },
+    {
+     "id": "sm-pod-2",
+     "type": "channel",
+     "ref": "@fahem.podcast",
+     "title": "بودكاست فاهم",
+     "url": "https://www.youtube.com/@fahem.podcast",
+     "ytitle": "فاهم بودكاست"
+    },
+    {
+     "id": "sm-pod-3",
+     "type": "channel",
+     "ref": "@waraaqsa",
+     "title": "بودكاست وراق",
+     "url": "https://www.youtube.com/@waraaqsa",
+     "ytitle": "Waraaq | وراق "
+    },
+    {
+     "id": "sm-pod-4",
+     "type": "channel",
+     "ref": "@asafseef10",
+     "title": "بودكاست أخلاد",
+     "url": "https://www.youtube.com/@asafseef10",
+     "ytitle": "سعيد بن عائض"
+    },
+    {
+     "id": "sm-pod-5",
+     "type": "channel",
+     "ref": "@itsthequranofficial",
+     "title": "إنه قرآن",
+     "url": "https://www.youtube.com/@itsthequranofficial",
+     "ytitle": "إنه القرآن"
+    },
+    {
+     "id": "sm-pod-6",
+     "type": "channel",
+     "ref": "@ybh_1000",
+     "title": "ياسر الحزيمي",
+     "url": "https://www.youtube.com/@ybh_1000",
+     "ytitle": "ياسر الحزيمي | القناة الرسمية"
+    },
+    {
+     "id": "sm-pod-7",
+     "type": "playlist",
+     "ref": "PLDN8vU_ZehsW7bFxs0yG5yNImjueqo3UY",
+     "title": "علي وكتاب",
+     "url": "https://www.youtube.com/playlist?list=PLDN8vU_ZehsW7bFxs0yG5yNImjueqo3UY",
+     "list": "PLDN8vU_ZehsW7bFxs0yG5yNImjueqo3UY",
+     "ytitle": "علي وكتاب"
+    },
+    {
+     "id": "sm-pod-8",
+     "type": "playlist",
+     "ref": "PLDN8vU_ZehsV-cGsx5_473aVbq7k9VOvj",
+     "title": "حتة حكمة",
+     "url": "https://www.youtube.com/playlist?list=PLDN8vU_ZehsV-cGsx5_473aVbq7k9VOvj",
+     "list": "PLDN8vU_ZehsV-cGsx5_473aVbq7k9VOvj",
+     "ytitle": "حتة حكمة"
+    },
+    {
+     "id": "sm-pod-9",
+     "type": "playlist",
+     "ref": "PLDN8vU_ZehsUmz9UNkUyAy3QhC0q0yX15",
+     "title": "مسكرات",
+     "url": "https://www.youtube.com/playlist?list=PLDN8vU_ZehsUmz9UNkUyAy3QhC0q0yX15",
+     "list": "PLDN8vU_ZehsUmz9UNkUyAy3QhC0q0yX15",
+     "ytitle": "مكسرات"
+    },
+    {
+     "id": "sm-pod-10",
+     "type": "channel",
+     "ref": "@a5drcom",
+     "title": "أخضر",
+     "url": "https://www.youtube.com/@a5drcom",
+     "ytitle": "أخضر"
+    },
+    {
+     "id": "sm-pod-11",
+     "type": "channel",
+     "ref": "@abdullah_yw",
+     "title": "عبدالله علاوي",
+     "url": "https://www.youtube.com/@abdullah_yw",
+     "ytitle": "عبدالله العلاوي"
+    },
+    {
+     "id": "sm-pod-12",
+     "type": "channel",
+     "ref": "channel/UCTRGcT1KQVoQA1vdNLlbjhw",
+     "title": "فهد الكندري",
+     "url": "https://www.youtube.com/channel/UCTRGcT1KQVoQA1vdNLlbjhw",
+     "ytitle": "Fahad Alkandari l فهد الكندري"
+    },
+    {
+     "id": "sm-pod-13",
+     "type": "video",
+     "ref": "Pfj4niPP0DY",
+     "title": "بودكاست نايف بن نهار",
+     "url": "https://www.youtube.com/watch?v=Pfj4niPP0DY",
+     "vid": "Pfj4niPP0DY",
+     "thumb": "https://i.ytimg.com/vi/Pfj4niPP0DY/mqdefault.jpg",
+     "author": "بودكاست بدون ورق",
+     "ytitle": "كيف يمكن فهمك للقرآن أن يغيّر حياتك بالكامل؟ | د. نايف بن نهار | بودكاست بدون ورق"
+    },
+    {
+     "id": "sm-pod-14",
+     "type": "playlist",
+     "ref": "PLrj-gsIzU4SlGaBhfcVAU3TUlprbHeNo9",
+     "title": "أعمال القلوب وأسماء الله الحسنى — خالد السبت",
+     "url": "https://www.youtube.com/playlist?list=PLrj-gsIzU4SlGaBhfcVAU3TUlprbHeNo9",
+     "list": "PLrj-gsIzU4SlGaBhfcVAU3TUlprbHeNo9",
+     "ytitle": "سلسلة أعمال القلوب - الشيخ خالد السبت (مكتملة)"
+    },
+    {
+     "id": "sm-pod-15",
+     "type": "channel",
+     "ref": "@salsal_ksa",
+     "title": "صلصال للصغار والأطفال",
+     "url": "https://www.youtube.com/@salsal_ksa",
+     "ytitle": "عالم صلصال"
+    }
+   ]
+  },
+  {
+   "id": "kotob",
+   "title": "كتب صوتية",
+   "desc": "سردٌ صوتي للكتب، وقنوات متخصصة في الكتب المسموعة.",
+   "icon": "pages",
+   "items": [
+    {
+     "id": "sm-kot-1",
+     "type": "playlist",
+     "ref": "PLtf3AxgTit7Pl_cw3CXQS2sORTvsmEnLo",
+     "title": "سلسلة سماع الكتب التسعة",
+     "url": "https://www.youtube.com/playlist?list=PLtf3AxgTit7Pl_cw3CXQS2sORTvsmEnLo",
+     "list": "PLtf3AxgTit7Pl_cw3CXQS2sORTvsmEnLo",
+     "ytitle": "سلسلة الكتب التسعة قراءة صحيح البخاري كاملا"
+    },
+    {
+     "id": "sm-kot-2",
+     "type": "playlist",
+     "ref": "PLm1kR2yTdpCCLAzCjWtMSLuZEH8H5qBki",
+     "title": "كتب الزهد المسندة",
+     "url": "https://www.youtube.com/playlist?list=PLm1kR2yTdpCCLAzCjWtMSLuZEH8H5qBki",
+     "list": "PLm1kR2yTdpCCLAzCjWtMSLuZEH8H5qBki",
+     "ytitle": "قراءة كتب الزهد المسندة"
+    },
+    {
+     "id": "sm-kot-3",
+     "type": "playlist",
+     "ref": "PLRIISZJJ1irnOhbtIIXskagw-Jki4TzZz",
+     "title": "صوتيات الشيخ راشد الحليبة",
+     "url": "https://www.youtube.com/playlist?list=PLRIISZJJ1irnOhbtIIXskagw-Jki4TzZz",
+     "list": "PLRIISZJJ1irnOhbtIIXskagw-Jki4TzZz",
+     "ytitle": "بودكاست الكتب الصوتية | د. راشد الحليبة"
+    },
+    {
+     "id": "sm-kot-4",
+     "type": "playlist",
+     "ref": "PLu10TAGZ0rg56JjZAOF-BbqouXYa1ZYxM",
+     "title": "ركب",
+     "url": "https://www.youtube.com/playlist?list=PLu10TAGZ0rg56JjZAOF-BbqouXYa1ZYxM",
+     "list": "PLu10TAGZ0rg56JjZAOF-BbqouXYa1ZYxM",
+     "ytitle": "رسائل ووصايا .."
+    },
+    {
+     "id": "sm-kot-5",
+     "type": "channel",
+     "ref": "@jrdalkotob",
+     "title": "سرد الكتب السلفية",
+     "url": "https://www.youtube.com/@jrdalkotob",
+     "ytitle": "مشروع جرد الكتب السلفية"
+    },
+    {
+     "id": "sm-kot-6",
+     "type": "channel",
+     "ref": "@amro-elbosaty",
+     "title": "الكتاب الصوتي — عمرو البساطي",
+     "url": "https://www.youtube.com/@amro-elbosaty",
+     "ytitle": "الكتاب الصوتي - عمرو البساطي"
+    },
+    {
+     "id": "sm-kot-7",
+     "type": "channel",
+     "ref": "channel/UCmjL1YsCptxzjTNQLGdJhqw",
+     "title": "مختصرات مكتبة المسلم",
+     "url": "https://www.youtube.com/channel/UCmjL1YsCptxzjTNQLGdJhqw",
+     "ytitle": "مكتبة المسلم"
+    },
+    {
+     "id": "sm-kot-8",
+     "type": "channel",
+     "ref": "@rashftqiraa",
+     "title": "رشفة قراءة",
+     "url": "https://www.youtube.com/@rashftqiraa",
+     "ytitle": "رشفة قراءة "
+    },
+    {
+     "id": "sm-kot-9",
+     "type": "channel",
+     "ref": "channel/UCG18RiD0F88FCUWHXW9-cRg",
+     "title": "مجلة الكتب الصوتية",
+     "url": "https://www.youtube.com/channel/UCG18RiD0F88FCUWHXW9-cRg",
+     "ytitle": "مجلة الكتب الصوتية"
+    },
+    {
+     "id": "sm-kot-10",
+     "type": "channel",
+     "ref": "@kenzkotob",
+     "title": "كنز الكتب",
+     "url": "https://www.youtube.com/@kenzkotob",
+     "ytitle": "كنز الكتب"
+    },
+    {
+     "id": "sm-kot-11",
+     "type": "channel",
+     "ref": "@book-c4v",
+     "title": "مكتبة الكتب الصوتية",
+     "url": "https://www.youtube.com/@book-c4v",
+     "ytitle": "مكتبة الكتب الصوتية "
+    }
+   ]
+  }
+ ],
+ "updated": "2027-01-02"
+}

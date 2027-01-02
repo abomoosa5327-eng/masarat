@@ -1,0 +1,490 @@
+/* مسارين — المسار السماعي: الأقسام الستة، المشغّل المدمج، تتبّع الاستماع، التقييمات */
+(() => {
+  const TYPES = { video: 'مقطع واحد', playlist: 'قائمة تشغيل', channel: 'قناة على يوتيوب', telegram: 'قناة على تليجرام' };
+  const TICON = { video: 'head', playlist: 'pages', channel: 'link', telegram: 'link' };
+  let DATA = null, CURSEC = null, CUR = null, P = null, TOTAL = 1;
+  let acc = 0, lastT = null, ticker = null, dirty = false, savedAt = 0, playing = false;
+  const $ = s => document.querySelector(s);
+  const byId = id => {
+    if (!DATA) return null;
+    for (const s of DATA.sections) { const it = s.items.find(x => x.id === id); if (it) return { sec: s, item: it }; }
+    return null;
+  };
+
+  /* ——— سجل التتبّع ——— */
+  function store() { const d = M.load(); if (!d.listening) d.listening = {}; return d.listening; }
+  function rec(id) { return store()[id] || null; }
+  function put(id, patch, meta) {
+    const s = store();
+    const r = Object.assign({ pct: 0, pos: 0, dur: 0, idx: 0, watched: 0, status: 'new', updated: 0 }, s[id] || {}, patch || {});
+    if (meta) Object.assign(r, meta);
+    s[id] = r; dirty = true;
+    return r;
+  }
+  function flush(force) {
+    if (!dirty) return;
+    const now = Date.now();
+    if (!force && now - savedAt < 6000) return;
+    savedAt = now; dirty = false; M.save();
+  }
+  const statusOf = r => !r || !r.pct ? 'new' : (r.pct >= 95 ? 'done' : 'live');
+  const statusTxt = st => st === 'done' ? 'مكتملة' : st === 'live' ? 'قيد الاستماع' : 'لم تبدأ';
+  function speakerOf(it) {
+    let a = String(it.author || '').trim();
+    if (!a) return '';
+    a = a.replace(/^القناة الرسمية ل(ل)?/, '').replace(/^قناة\s+/, '').replace(/^قناه\s+/, '').trim();
+    // نعرض اسم المحاضر فقط إذا كان الاسم اسم شخص، لا اسم قناة أو سلسلة
+    if (/الشيخ|الشيخه|د\.|الدكتور|الإمام|ابن|بن/.test(a)) return a;
+    return '';
+  }
+
+  /* ——— الأدوات ——— */
+  function loadYT() {
+    if (window.YT && window.YT.Player) return Promise.resolve();
+    if (window.__ytP) return window.__ytP;
+    window.__ytP = new Promise(res => {
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => { if (prev) prev(); res(); };
+      const s = document.createElement('script');
+      s.src = 'https://www.youtube.com/iframe_api';
+      s.onerror = () => res();
+      document.head.appendChild(s);
+      setTimeout(res, 9000);
+    });
+    return window.__ytP;
+  }
+
+  /* ——— الأقسام ——— */
+  function renderTiles() {
+    $('#tiles').innerHTML = DATA.sections.map(s => {
+      const n = s.items.length;
+      return `<button class="sama-tile${CURSEC === s.id ? ' active' : ''}" data-sec="${s.id}" type="button">
+        <span class="ic">${icon(s.icon || 'head')}</span>
+        <span class="st-t">${M.esc(s.title)}</span>
+        <span class="st-n">${M.fmt(n)} قائمة</span>
+      </button>`;
+    }).join('');
+    document.querySelectorAll('#tiles .sama-tile').forEach(b => b.onclick = () => openSection(b.dataset.sec, true));
+  }
+
+  function openSection(id, scroll) {
+    CURSEC = id; CUR = null; renderTiles();
+    const sec = DATA.sections.find(s => s.id === id);
+    if (!sec) return;
+    const rows = sec.items.map(it => {
+      const r = rec(it.id), st = statusOf(r);
+      const pct = r ? r.pct : 0;
+      const ext = it.type === 'channel' || it.type === 'telegram';
+      return `<button class="sama-row" data-id="${it.id}" type="button">
+        <span class="sr-ic">${icon(TICON[it.type] || 'head')}</span>
+        <span class="sr-t"><b>${M.esc(it.title)}</b>
+          <span class="sr-s">${TYPES[it.type]}${it.ytitle && it.ytitle !== it.title ? ' · ' + M.esc(it.ytitle) : ''}</span>
+          ${st === 'new' ? '' : `<span class="sr-p"><i style="width:${pct}%"></i></span>`}</span>
+        <span class="sr-b ${st}">${st === 'new' ? (ext ? 'خارجي' : 'لم تبدأ') : statusTxt(st) + ' · ' + pct + '%'}</span>
+        <span class="sr-go">${icon('back')}</span>
+      </button>`;
+    }).join('');
+    $('#panel').innerHTML = `<div class="sama-sec">
+      <div class="sec-head"><div><span class="kicker">قسم</span><h2>${M.esc(sec.title)}</h2><p>${M.esc(sec.desc)}</p></div>
+        <span class="pill">${M.fmt(sec.items.length)} قائمة</span></div>
+      <div class="sama-list">${rows}</div>
+      <p class="tiny muted" style="margin:14px 0 0">القنوات لا تُشغَّل مدمجة، فتُفتح على يوتيوب أو تليجرام في نافذة جديدة.</p>
+    </div>`;
+    document.querySelectorAll('#panel .sama-row').forEach(b => b.onclick = () => openItem(b.dataset.id));
+    $('#panelSec').hidden = false;
+    if (scroll) $('#panelSec').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ——— العنصر ——— */
+  function openItem(id) {
+    const hit = byId(id);
+    if (!hit) return;
+    CUR = hit.item; CURSEC = hit.sec.id; renderTiles();
+    const it = CUR, r = rec(it.id) || { pct: 0, pos: 0, status: 'new' };
+    const ext = it.type === 'channel' || it.type === 'telegram';
+    const openTxt = it.type === 'telegram' ? 'افتح على تليجرام' : 'افتح على يوتيوب';
+    const rest = hit.sec.items.filter(x => x.id !== it.id);
+
+    $('#panel').innerHTML = `<div class="sama-player">
+      <div class="pl-top">
+        <button class="btn sm ghost" id="backSec" type="button">${icon('arrowR')} ${M.esc(hit.sec.title)}</button>
+        <div class="pl-h"><h2>${M.esc(it.title)}</h2>
+          <p class="tiny muted">${TYPES[it.type]}${it.ytitle && it.ytitle !== it.title ? ' · ' + M.esc(it.ytitle) : ''}</p></div>
+        <a class="btn sm gold" href="${M.esc(it.url)}" target="_blank" rel="noopener">${openTxt}</a>
+      </div>
+      ${ext
+        ? `<div class="pl-ext"><span class="pe-ic">${icon(it.type === 'telegram' ? 'link' : 'user')}</span>
+             <p>${it.type === 'telegram'
+                ? 'هذه قناة على تليجرام، وتُفتح خارج المنصة لمتابعة سلاسلها الصوتية.'
+                : 'هذه قناة على يوتيوب، وتُفتح خارج المنصة لأن قنوات اليوتيوب لا تُشغَّل مدمجة.'}</p>
+             <a class="btn" href="${M.esc(it.url)}" target="_blank" rel="noopener">${openTxt}</a></div>`
+        : `<div class="pl-frame"><div id="ytHost"></div></div>
+           <div class="pl-state">
+             <div class="pl-bar"><i id="plBar" style="width:${r.pct}%"></i></div>
+             <div class="pl-meta"><span id="plPct">${r.pct}%</span><span id="plStat">${statusTxt(statusOf(r))}</span>
+               <button class="btn sm ghost" id="rateBtn" type="button">${icon('star')} قيّم</button></div>
+           </div>`}
+      <div class="pl-rate" id="plRate"></div>
+      <div class="pl-rest">
+        <h3>بقية ${M.esc(hit.sec.title)}</h3>
+        <div class="sama-list">${rest.map(x => {
+          const rr = rec(x.id), st = statusOf(rr);
+          return `<button class="sama-row sm" data-id="${x.id}" type="button">
+            <span class="sr-ic">${icon(TICON[x.type] || 'head')}</span>
+            <span class="sr-t"><b>${M.esc(x.title)}</b><span class="sr-s">${TYPES[x.type]}</span></span>
+            <span class="sr-b ${st}">${st === 'new' ? '' : statusTxt(st) + ' · ' + rr.pct + '%'}</span></button>`;
+        }).join('')}</div>
+      </div>
+    </div>`;
+
+    $('#backSec').onclick = () => openSection(hit.sec.id, true);
+    document.querySelectorAll('#panel .pl-rest .sama-row').forEach(b => b.onclick = () => { openItem(b.dataset.id); $('#panelSec').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    $('#panelSec').hidden = false;
+    if (!location.hash.startsWith('#i=')) history.replaceState(null, '', '#i=' + it.id);
+    loadReviews(it.id, $('#plRate'));
+    if (!ext) {
+      if ($('#rateBtn')) $('#rateBtn').onclick = () => rateModal(it);
+      mountPlayer(it);
+    }
+  }
+
+  function mountPlayer(it) {
+    const r = rec(it.id) || {};
+    lastT = null; playing = false;
+    loadYT().then(() => {
+      const host = document.getElementById('ytHost');
+      if (!host) return;
+      if (!(window.YT && window.YT.Player)) { host.innerHTML = '<div class="notice err">تعذّر تحميل مشغّل اليوتيوب. استخدم زر «افتح على يوتيوب».</div>'; return; }
+      const opts = {
+        host: 'https://www.youtube-nocookie.com',
+        playerVars: { rel: 0, modestbranding: 1, playsinline: 1, hl: 'ar' },
+        events: {
+          onReady: ev => {
+            P = ev.target;
+            try {
+              const pl = P.getPlaylist && P.getPlaylist();
+              TOTAL = (pl && pl.length) || 1;
+            } catch (e) { TOTAL = 1; }
+            const pos = Number(r.pos) || 0;
+            if (pos > 5) { try { P.seekTo(pos, true); } catch (e) {} }
+            startTick();
+          },
+          onStateChange: ev => {
+            if (ev.data === window.YT.PlayerState.PLAYING) { playing = true; startTick(); }
+            else if (ev.data === window.YT.PlayerState.PAUSED) { playing = false; stopTick(); persist(true); }
+            else if (ev.data === window.YT.PlayerState.ENDED) { playing = true; persist(true); playing = false; stopTick(); }
+          }
+        }
+      };
+      if (it.type === 'playlist') {
+        opts.playerVars.listType = 'playlist';
+        opts.playerVars.list = it.list;
+        opts.playerVars.index = Number(r.idx) || 0;
+      } else {
+        opts.videoId = it.vid;
+      }
+      new window.YT.Player(host, opts);
+    });
+  }
+
+  function startTick() { stopTick(); ticker = setInterval(persist, 1000); }
+  function stopTick() { if (ticker) { clearInterval(ticker); ticker = null; } }
+
+  function persist(force) {
+    if (!P || !CUR) return;
+    let t = 0, d = 0, idx = 0;
+    try { t = P.getCurrentTime() || 0; d = P.getDuration() || 0; idx = (P.getPlaylistIndex && P.getPlaylistIndex()) || 0; } catch (e) { return; }
+    if (lastT != null && t > lastT) {
+      const delta = t - lastT;
+      if (delta < 6) {           // قفزات التقديم ليست استماعًا
+        acc += delta;
+        if (acc >= 60) { const m = Math.floor(acc / 60); acc -= m * 60; M.bump('minutes', m); }
+      }
+    }
+    lastT = t;
+    if (!d) return;
+    // لا نكتب فوق تقدّم محفوظ إلا أثناء تشغيل فعلي
+    if (!playing && !force) return;
+    if (!force && t < 2) return;
+    const raw = Math.max(0, Math.min(100, Math.round(((idx + t / d) / TOTAL) * 100)));
+    const prev = rec(CUR.id) || {};
+    const pct = Math.max(Number(prev.pct) || 0, raw);   // التقدّم لا يتراجع
+    const watched = (prev.watched || 0) + (force ? 0 : 1);
+    const st = pct >= 95 ? 'done' : pct > 0 ? 'live' : 'new';
+    const r = put(CUR.id, {
+      pct, pos: t >= 2 ? Math.round(t) : (prev.pos || 0), dur: Math.round(d), idx, watched,
+      status: st, updated: Date.now()
+    }, { title: CUR.title, sec: CURSEC, type: CUR.type, minutes: Math.round(d / 60) });
+    const bar = document.getElementById('plBar'), pctEl = document.getElementById('plPct'), statEl = document.getElementById('plStat');
+    if (bar) bar.style.width = pct + '%';
+    if (pctEl) pctEl.textContent = pct + '%';
+    if (statEl) statEl.textContent = statusTxt(st);
+    if (st === 'done' && prev.status !== 'done') onDone(CUR, r);
+    flush(!!force);
+    if (force) renderLog();
+  }
+
+  function onDone(it, r) {
+    // مدة الشهادة: طول المقطع إن كان مقطعًا واحدًا، وإلا مجموع ما سُمع
+    const mins = it.type === 'video'
+      ? Math.max(1, r.minutes || Math.round((r.dur || 60) / 60))
+      : Math.max(1, Math.round((r.watched || r.dur || 60) / 60));
+    const cert = M.addCert({ kind: 'lecture', title: it.title, subtitle: speakerOf(it), minutes: mins, item: it.id });
+    flush(true); renderLog();
+    toast(`أتممت «${it.title}» — صدرت شهادتك.`);
+    rateModal(it, cert);
+  }
+
+  function toast(msg) {
+    const el = document.createElement('div');
+    el.className = 'sama-toast'; el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(() => el.classList.add('on'), 30);
+    setTimeout(() => { el.classList.remove('on'); setTimeout(() => el.remove(), 300); }, 4200);
+  }
+
+  /* ——— التقييمات ——— */
+  function starsRow(n, cls) { return starRow(Math.round(n || 0), cls || 'stars-static'); }
+
+  async function loadReviews(id, box) {
+    if (!box) return;
+    box.innerHTML = '<div class="tiny muted">جارٍ تحميل التقييمات…</div>';
+    let d = null;
+    try { d = await (await fetch('/api/reviews?book=' + encodeURIComponent(id))).json(); } catch (e) {}
+    if (!d || !d.ok) { box.innerHTML = '<div class="tiny muted">تعذّر تحميل التقييمات.</div>'; return; }
+    const items = (d.items || []).slice(0, 4);
+    box.innerHTML = `<div class="rv-head">
+        <b>تقييم المستمعين</b>
+        ${d.count ? `<span class="rv-avg">${starsRow(d.average)} <span class="num">${d.average}</span> <span class="tiny muted">(${M.fmt(d.count)} تقييم)</span></span>` : '<span class="tiny muted">لا تقييم بعد — كن أول من يقيّم.</span>'}
+      </div>
+      ${items.map(x => `<div class="rv"><div class="rv-n">${M.esc(x.name || 'مستمع')} ${x.rating ? starsRow(x.rating) : ''}</div>
+        ${x.text ? `<p>${M.esc(x.text)}</p>` : ''}</div>`).join('')}`;
+  }
+
+  function rateModal(it, cert) {
+    if (!Auth.get()) { Auth.go('/listen.html#i=' + it.id); return; }
+    const id = 'rvm' + Date.now().toString(36);
+    document.body.insertAdjacentHTML('beforeend', `
+      <div class="modal open" id="${id}"><div class="box">
+        <h3>تقييم «${M.esc(it.title)}»</h3>
+        <p class="small muted">تقييمك يظهر لكل المستمعين مع اسمك.</p>
+        <div class="field"><label class="f">تقييمك</label>
+          <div class="stars" id="${id}s">${[1, 2, 3, 4, 5].map(i => `<button type="button" data-v="${i}">${icon('star')}</button>`).join('')}</div></div>
+        <div class="field"><label class="f">ما استفدته (اختياري)</label>
+          <textarea class="i" id="${id}t" placeholder="اكتب فائدة مما سمعت…"></textarea></div>
+        <div class="actions">
+          <button class="btn gold" id="${id}b" type="button">حفظ التقييم</button>
+          ${cert ? `<a class="btn ghost" href="cert.html?id=${cert.id}">عرض الشهادة</a>` : ''}
+          <button class="btn ghost" type="button" onclick="document.getElementById('${id}').remove()">إغلاق</button>
+        </div></div></div>`);
+    let rating = 0;
+    const box = document.getElementById(id + 's');
+    box.querySelectorAll('button').forEach(b => b.onclick = () => {
+      rating = Number(b.dataset.v);
+      box.querySelectorAll('button').forEach(x => x.classList.toggle('on', Number(x.dataset.v) <= rating));
+    });
+    document.getElementById(id + 'b').onclick = async () => {
+      const text = document.getElementById(id + 't').value.trim();
+      if (!rating && !text) return;
+      const btn = document.getElementById(id + 'b');
+      btn.disabled = true; btn.textContent = 'جارٍ الحفظ…';
+      const r = await Auth.api('/api/reviews', { method: 'POST', body: JSON.stringify({ book: it.id, rating, text }) });
+      if (r.ok) { document.getElementById(id).remove(); loadReviews(it.id, document.getElementById('plRate')); toast('حُفظ تقييمك، وشكرًا لك.'); }
+      else { btn.disabled = false; btn.textContent = 'حفظ التقييم'; toast(r.status === 401 ? 'سجّل الدخول أولًا.' : 'تعذّر حفظ التقييم.'); }
+    };
+  }
+
+  /* ——— محاضرات مقترحة ——— */
+  function renderSuggest() {
+    const picks = [];
+    const take = (sec, n) => { const s = DATA.sections.find(x => x.id === sec); if (s) s.items.filter(i => i.type === 'video' || i.type === 'playlist').slice(0, n).forEach(i => picks.push({ sec: s, item: i })); };
+    take('mokhtara', 2); take('tilawat', 2); take('podcast', 1); take('dawaa', 1);
+    $('#suggest').innerHTML = picks.map(({ sec, item }) => `
+      <button class="sama-card" data-id="${item.id}" type="button">
+        <span class="sc-thumb">${item.thumb ? `<img loading="lazy" src="${M.esc(item.thumb)}" alt="">` : `<span class="sc-ic">${icon(TICON[item.type] || 'head')}</span>`}</span>
+        <span class="sc-b"><b>${M.esc(item.title)}</b>
+          <span class="sc-s">${M.esc(sec.title)} · ${TYPES[item.type]}</span>
+          <span class="sc-go">استمع الآن ${icon('arrowR')}</span></span>
+      </button>`).join('');
+    document.querySelectorAll('#suggest .sama-card').forEach(b => b.onclick = () => { openItem(b.dataset.id); $('#panelSec').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  }
+
+  /* ——— سجل السماع ——— */
+  function renderLog() {
+    const s = store();
+    const rows = Object.entries(s)
+      .map(([id, r]) => ({ id, r, hit: byId(id) }))
+      .filter(x => x.r && x.r.pct > 0)
+      .sort((a, b) => (b.r.updated || 0) - (a.r.updated || 0));
+    const box = $('#log');
+    if (!rows.length) {
+      box.innerHTML = `<div class="sama-empty">${icon('head')}<b>لم تسجّل استماعًا بعد</b>
+        <span>اختر قسمًا من الأقسام الستة، وابدأ أول محاضرة، وسيُحفظ موضعك تلقائيًا.</span></div>`;
+      return;
+    }
+    box.innerHTML = `<div class="log-list">${rows.map(({ id, r, hit }) => {
+      const st = statusOf(r);
+      const dur = r.minutes ? M.fmtDur(r.minutes) : (r.dur ? M.fmtDur(Math.round(r.dur / 60)) : '—');
+      return `<div class="log-row">
+        <span class="lg-ic">${icon('head')}</span>
+        <span class="lg-t"><b>${M.esc(r.title || (hit && hit.item.title) || 'محاضرة')}</b>
+          <span class="lg-s">${M.esc((hit && hit.sec.title) || '')}${st === 'done' ? '' : ' · الدقيقة ' + Math.round((r.pos || 0) / 60)}</span>
+          <span class="lg-bar"><i style="width:${r.pct}%"></i></span></span>
+        <span class="lg-meta">
+          <span class="lg-dur">${dur}</span>
+          <span class="lg-st ${st}">${statusTxt(st)} · ${r.pct}%</span>
+        </span>
+        <button class="btn sm ghost lg-go" data-id="${id}" type="button">${st === 'done' ? 'أعد السماع' : 'أكمل'}</button>
+      </div>`;
+    }).join('')}</div>`;
+    document.querySelectorAll('#log .lg-go').forEach(b => b.onclick = () => { openItem(b.dataset.id); $('#panelSec').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  }
+
+  /* ——— تقييمات المسموعات (علنية) ——— */
+  async function renderRatings() {
+    const box = $('#ratings');
+    let d = null;
+    try { d = await (await fetch('/api/feed')).json(); } catch (e) {}
+    const all = ((d && d.reviews) || []).filter(x => String(x.book || '').startsWith('sm-'));
+    if (!all.length) {
+      box.innerHTML = `<div class="sama-empty" style="grid-column:1/-1">${icon('star')}<b>لا تقييمات منشورة بعد</b>
+        <span>استمع إلى محاضرة وقيّمها، ليستفيد منها غيرك.</span></div>`;
+      return;
+    }
+    const groups = {};
+    all.forEach(x => { (groups[x.book] = groups[x.book] || []).push(x); });
+    const list = Object.entries(groups).map(([id, items]) => {
+      const hit = byId(id);
+      const rated = items.filter(x => x.rating > 0);
+      const avg = rated.length ? Math.round(rated.reduce((s, x) => s + x.rating, 0) / rated.length * 10) / 10 : 0;
+      return { id, items, hit, avg, count: items.length, at: Math.max(...items.map(x => x.at || 0)) };
+    }).sort((a, b) => b.at - a.at);
+    box.innerHTML = list.map(g => `
+      <a class="rv-card" href="listen.html#i=${encodeURIComponent(g.id)}">
+        <div class="rc-h"><b>${M.esc(g.hit ? g.hit.item.title : g.id)}</b>
+          <span class="rc-avg">${g.avg ? starsRow(g.avg) + ' <span class="num">' + g.avg + '</span>' : ''}</span></div>
+        <div class="tiny muted">${g.hit ? M.esc(g.hit.sec.title) : ''} · ${M.fmt(g.count)} تقييم</div>
+        ${g.items.slice(0, 2).map(x => `<div class="rc-r"><span class="rc-n">${M.esc(x.name || 'مستمع')}</span>${x.text ? `<p>${M.esc(x.text)}</p>` : ''}</div>`).join('')}
+        <span class="rc-go">افتح المادة ${icon('arrowR')}</span>
+      </a>`).join('');
+  }
+
+  /* ——— الإضافة برابط (الأداة السابقة) ——— */
+  function bindAdd() {
+    const btn = document.getElementById('addBtn');
+    if (!btn) return;
+    btn.onclick = () => {
+      document.body.insertAdjacentHTML('beforeend', `
+        <div class="modal open" id="addModal"><div class="box">
+          <h3>أضف محاضرة سمعتها خارج المنصة</h3>
+          <p class="small muted">ألصق رابط المحاضرة، فيُستخرج عنوانها ومُلقيها ومدتها، وتُضاف دقائقها إلى رصيدك وتصدر شهادتها.</p>
+          <div class="field"><label class="f">رابط المحاضرة</label>
+            <input class="i" id="url" dir="ltr" placeholder="https://www.youtube.com/watch?v=…"></div>
+          <button class="btn block" id="fetchBtn" type="button">استخراج بيانات المحاضرة</button>
+          <div id="result" style="margin-top:16px"></div>
+          <div class="actions"><button class="btn ghost" type="button" onclick="document.getElementById('addModal').remove()">إغلاق</button></div>
+        </div></div>`);
+      document.getElementById('fetchBtn').onclick = fetchLink;
+    };
+  }
+
+  let MEDIA = null;
+  async function fetchLink() {
+    if (!Auth.get()) { Auth.go('/listen.html'); return; }
+    const url = document.getElementById('url').value.trim();
+    const box = document.getElementById('result');
+    if (!/^https?:\/\//i.test(url)) { box.innerHTML = '<div class="notice err">ألصق رابطًا صحيحًا يبدأ بـ https://</div>'; return; }
+    box.innerHTML = '<div class="notice blue">جارٍ استخراج بيانات المحاضرة…</div>';
+    let d = null;
+    try { const r = await fetch('/api/media?url=' + encodeURIComponent(url)); if (r.ok) d = await r.json(); } catch (e) {}
+    if (d && d.ok) {
+      MEDIA = d;
+      box.innerHTML = mediaCard(d, !d.minutes);
+      if (!d.minutes && /youtu/.test(d.host || '')) {
+        const mins = await ytDuration(url);
+        if (mins) { MEDIA.minutes = mins; box.innerHTML = mediaCard(MEDIA, false); }
+      }
+      bindSave(url);
+    } else { MEDIA = null; box.innerHTML = manualCard(); bindSave(url); }
+  }
+  function mediaCard(d, probing) {
+    const hasDur = d.minutes > 0;
+    return `<div class="medcard">
+      <div class="medhead"><span class="medbadge">${icon('head')}</span>
+        <div class="medbody"><h3 class="medtitle">${M.esc(d.title || 'محاضرة')}</h3></div></div>
+      <div class="medrows">
+        <div class="medrow">${icon('user')}<span class="k">القناة</span><b>${M.esc(d.author || 'قناة غير محددة')}</b></div>
+        <div class="medrow dur">${icon('clock')}<span class="k">المدة</span><b>${hasDur ? M.fmtDur(d.minutes) : (probing ? 'جارٍ تحديد المدة…' : 'المدة غير متاحة')}</b></div>
+      </div>
+      <div class="medacts"><button class="btn gold block" id="saveBtn" type="button" ${hasDur ? '' : 'disabled'}>أضف إلى إنجازي</button></div></div>`;
+  }
+  function manualCard() {
+    return `<div class="medcard"><div class="medhead"><span class="medbadge">${icon('head')}</span>
+      <div class="medbody"><h3 class="medtitle">إدخال يدوي</h3><p class="small muted" style="margin:6px 0 0">تعذّر الاستخراج التلقائي — أدخل البيانات يدويًا.</p></div></div>
+      <div class="medrows">
+        <div class="field"><label class="f">عنوان المحاضرة</label><input class="i" id="mTitle"></div>
+        <div class="field"><label class="f">المُلقي</label><input class="i" id="mSpeaker"></div>
+        <div class="field"><label class="f">المدة بالدقائق</label><input class="i num" id="mMin" inputmode="numeric" placeholder="60"></div>
+      </div><div class="medacts"><button class="btn gold block" id="saveBtn" type="button" disabled>أضف إلى إنجازي</button></div></div>`;
+  }
+  function ytDuration(url) {
+    const id = (url.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{6,})/) || [])[1];
+    if (!id) return Promise.resolve(null);
+    return loadYT().then(() => new Promise(res => {
+      if (!(window.YT && window.YT.Player)) return res(null);
+      const host = document.createElement('div');
+      host.style.cssText = 'position:fixed;width:1px;height:1px;overflow:hidden;opacity:0;inset-inline-start:-9999px';
+      document.body.appendChild(host);
+      let done = false, pl = null;
+      const fin = v => { if (done) return; done = true; try { pl && pl.destroy(); } catch (e) {} host.remove(); res(v); };
+      try {
+        pl = new window.YT.Player(host, { videoId: id, playerVars: { autoplay: 0, controls: 0 }, events: {
+          onReady: () => { let n = 0; const tk = () => { n++; let d = 0; try { d = pl.getDuration() || 0; } catch (e) {} if (d > 0) return fin(Math.max(1, Math.round(d / 60))); if (n > 16) return fin(null); setTimeout(tk, 500); }; setTimeout(tk, 600); },
+          onError: () => fin(null) } });
+      } catch (e) { fin(null); }
+      setTimeout(() => fin(null), 14000);
+    }));
+  }
+  function bindSave(url) {
+    const btn = document.getElementById('saveBtn'); if (!btn) return;
+    const mi = document.getElementById('mMin'), ti = document.getElementById('mTitle');
+    const refresh = () => { btn.disabled = !((MEDIA && MEDIA.minutes > 0) || Number(mi && mi.value) > 0) || !(MEDIA || (ti && ti.value.trim())); };
+    if (mi) mi.addEventListener('input', refresh);
+    if (ti) ti.addEventListener('input', refresh);
+    refresh();
+    btn.onclick = () => {
+      const minutes = (MEDIA && MEDIA.minutes > 0) ? MEDIA.minutes : Number(mi && mi.value) || 0;
+      if (!minutes) return;
+      const title = MEDIA ? MEDIA.title : ti.value.trim();
+      const speaker = MEDIA ? (MEDIA.author || '') : document.getElementById('mSpeaker').value.trim();
+      if (!title) return;
+      const id = 'lnk-' + Date.now().toString(36);
+      put(id, { pct: 100, status: 'done', watched: minutes * 60, minutes, dur: minutes * 60, updated: Date.now() },
+        { title, sec: 'listen', type: 'video', url });
+      M.bump('minutes', minutes);
+      const cert = M.addCert({ kind: 'lecture', title, subtitle: speaker, minutes, item: id });
+      flush(true);
+      document.getElementById('addModal').remove();
+      renderLog();
+      location.href = 'cert.html?id=' + cert.id;
+    };
+  }
+
+  /* ——— التشغيل ——— */
+  async function init() {
+    try { DATA = await (await fetch('data/samaei.json')).json(); } catch (e) { return; }
+    renderTiles(); renderSuggest(); renderLog(); renderRatings(); bindAdd();
+    const m = location.hash.match(/^#i=(.+)$/);
+    const sm = location.hash.match(/^#s=([a-z]+)$/);
+    if (m) openItem(decodeURIComponent(m[1]));
+    else if (sm) { openSection(sm[1], true); }
+    else if (location.hash === '#sections') document.getElementById('tilesSec').scrollIntoView({ behavior: 'smooth' });
+    window.addEventListener('hashchange', () => {
+      const h = location.hash.match(/^#i=(.+)$/);
+      if (h) openItem(decodeURIComponent(h[1]));
+    });
+    window.addEventListener('beforeunload', () => { if (P && CUR) persist(true); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden && P && CUR) persist(true); });
+  }
+  document.addEventListener('DOMContentLoaded', init);
+})();
