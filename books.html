@@ -58,23 +58,23 @@ const st = b => M.load().books[b.id] || null;
 const GOTO = { manawaat: 'manawaat.html', selections: 'manawaat.html#mokhtarat', kids: 'kids.html', arbaeen: 'arba3iniyat.html' };
 const GOCOUNT = { manawaat: 'manawaat', selections: 'mokhtarat', kids: 'kids', arbaeen: 'arba3iniyat' };
 let COUNTS = {};
+function libraryTotal() { return ALL.length + (Number(COUNTS.uluma) || 0); }
 function countFor(k) {
-  if (k === 'all') return ALL.length;
+  if (k === 'all') return libraryTotal();
   if (k === 'mine') return M.customs().length;
   if (k === 'progress') return ALL.filter(b => { const s = st(b); return s && s.read.length > 0 && s.read.length < b.pages; }).length;
   if (k === 'done') return ALL.filter(b => { const s = st(b); return s && s.read.length >= b.pages; }).length;
   return ALL.filter(b => b.section === k).length;
 }
 function renderChips() {
-  const items = M.filterItems(SECTIONS);
-  const lead = `<a class="chip2 go" href="uluma.html"><span class="ci">${M.chipIcon('all')}</span><span class="ct">كل كتب العلماء</span><span class="cn">${M.fmt(COUNTS.uluma || 0)}</span></a>`;
+  const items = M.filterItems();
   const chips = items.map(([k, t]) => {
     if (GOTO[k]) return `<a class="chip2 go" href="${GOTO[k]}"><span class="ci">${M.chipIcon(k)}</span><span class="ct">${M.esc(t)}</span><span class="cn">${M.fmt(COUNTS[GOCOUNT[k]] || 0)}</span></a>`;
     const n = countFor(k);
     if (!n) return '';
     return `<button class="chip2${FILTER === k ? ' active' : ''}" data-f="${k}"><span class="ci">${M.chipIcon(k)}</span><span class="ct">${M.esc(t)}</span><span class="cn">${M.fmt(n)}</span></button>`;
   }).join('');
-  document.getElementById('chips').innerHTML = lead + chips;
+  document.getElementById('chips').innerHTML = chips;
   document.querySelectorAll('#chips .chip2:not(.go)').forEach(c => c.onclick = () => { FILTER = c.dataset.f; LIMIT = 6; renderChips(); render(); const g = document.getElementById('grid'); if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 }
 
@@ -86,8 +86,18 @@ function render() {
   else if (FILTER === 'kids') list = list.filter(b => b.kids || b.section === 'kids');
   else if (FILTER !== 'all') list = list.filter(b => b.section === FILTER);
 
-  const colls = [];
-  document.getElementById('colls').innerHTML = colls.map(c => {
+  const secCards = FILTER === 'manawaat' ? [
+    { href: 'uluma.html', t: 'كتب العلماء', d: 'كتب العلماء والفقهاء والمحدّثين تحت كل مؤلف', n: COUNTS.uluma, u: 'كتابًا' },
+    { href: 'works.html', t: 'الأعمال الكاملة', d: 'الكتب التي تجمع مؤلفًا كاملًا أو سلسلة له', n: COUNTS.works, u: 'كتابًا' },
+    { href: 'arba3iniyat.html', t: 'الأربعينيات', d: 'أربعون حديثًا في كل كتاب مع شرحها', n: COUNTS.arba3iniyat, u: 'كتابًا' },
+    { href: 'manawaat.html#mokhtarat', t: 'مختارات', d: 'كتب منتقاة لفائدة سريعة', n: COUNTS.mokhtarat, u: 'كتابًا' },
+    { href: 'kids.html', t: 'للصغار والأطفال', d: 'كتب مصوّرة مبسّطة في العقيدة والآداب', n: COUNTS.kids, u: 'كتابًا' }
+  ].map(c => `<a class="card" href="${c.href}" style="display:block;margin-bottom:12px">
+      <div style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+        <div><h3 style="margin:0 0 4px">${M.esc(c.t)}</h3><p class="small muted" style="margin:0">${M.esc(c.d)}</p></div>
+        <span class="pill">${M.fmt(c.n || 0)} ${c.u}</span>
+      </div></a>`).join('') : '';
+  document.getElementById('colls').innerHTML = secCards + colls.map(c => {
     const books = ALL.filter(b => b.collection === c.id);
     const total = books.reduce((s, b) => s + b.pages, 0);
     const read = books.reduce((s, b) => { const x = st(b); return s + (x ? x.read.length : 0); }, 0);
@@ -126,21 +136,29 @@ function render() {
         <div class="meta"><span>${M.fmt(b.pages)} صفحة</span><span class="pill">${prog}</span></div></div>
     </a>`;
   }).join('') || '<div class="empty" style="grid-column:1/-1">لا توجد كتب مطابقة.</div>';
-  document.getElementById('count').textContent = `${M.fmt(list.length)} كتابًا` + (list.length > shown.length ? ` — يُعرض ${M.fmt(shown.length)}` : '');
+  document.getElementById('count').textContent = FILTER === 'all'
+    ? `${M.fmt(libraryTotal())} كتابًا في المكتبة — يُعرض ${M.fmt(list.length)} هنا، وكتب العلماء (${M.fmt(COUNTS.uluma || 0)}) في قسمها.`
+    : `${M.fmt(list.length)} كتابًا` + (list.length > shown.length ? ` — يُعرض ${M.fmt(shown.length)}` : '');
   const mw = document.getElementById('more');
   mw.style.display = list.length > shown.length ? '' : 'none';
   document.getElementById('moreBtn').textContent = `المزيد (${M.fmt(Math.max(0, list.length - shown.length))} كتابًا)`;
 }
 
 (async () => {
-  const [data, cnt] = await Promise.all([
+  const [data, cnt, more] = await Promise.all([
     fetch('data/books.json').then(r => r.json()),
-    fetch('data/counts.json').then(r => r.json()).catch(() => ({}))
+    fetch('data/counts.json').then(r => r.json()).catch(() => ({})),
+    fetch('data/more.json').then(r => r.json()).catch(() => ({ books: [] }))
   ]);
   COUNTS = cnt || {};
   SECTIONS = data.sections || [];
   COLLS = data.collections || [];
-  ALL = M.allBooks(data.books);
+  const moreBooks = (more.books || []).map(x => ({
+    id: x.id, title: x.t, author: x.a || '', section: x.sec || 'manawaat',
+    pages: Number(x.p) || 0, txt: !!x.txt,
+    arch: x.arch ? { id: x.arch, file: x.f || 'book.pdf' } : null
+  }));
+  ALL = M.allBooks((data.books || []).concat(moreBooks));
   renderChips(); render();
   document.getElementById('q').addEventListener('input', () => { LIMIT = 6; render(); });
   document.getElementById('moreBtn').onclick = () => { LIMIT += 6; render(); };

@@ -230,13 +230,13 @@ ${authorLine}
     kids: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/>'
   };
   const FTITLES = { all: 'كل الكتب', mine: 'مقروءاتي الخاصة', progress: 'قيد القراءة', done: 'مكتملة', kids: 'للصغار والأطفال' };
-  function filterItems(sections) {
-    const base = [['all', FTITLES.all], ['mine', FTITLES.mine], ['progress', FTITLES.progress], ['done', FTITLES.done]];
-    const DEF = [['quran', 'القرآن وعلومه'], ['hadith', 'الحديث وعلومه'], ['kholasa', 'الخلاصة العلمية'], ['manawaat', 'منوعات'], ['works', 'الأعمال الكاملة']];
-    const src = (sections && sections.length) ? sections : DEF.map(([id, title]) => ({ id, title }));
-    const secs = src.filter(s => s.id !== 'mine' && s.id !== 'kids').map(s => [s.id, s.title]);
-    const extra = [['arbaeen', 'الأربعينيات'], ['selections', 'مختارات']].filter(([id]) => !secs.some(x => x[0] === id));
-    return base.concat(secs).concat(extra).concat([['kids', FTITLES.kids]]);
+  /* شريط الفلاتر: ثمانية عناصر فقط بهذا الترتيب.
+     الأقسام الخمسة (العلماء، الأعمال الكاملة، الأربعينيات، مختارات، الصغار) لا تظهر هنا، بل داخل «منوعات». */
+  function filterItems() {
+    return [
+      ['all', FTITLES.all], ['mine', FTITLES.mine], ['progress', FTITLES.progress], ['done', FTITLES.done],
+      ['quran', 'القرآن وعلومه'], ['hadith', 'الحديث وعلومه'], ['kholasa', 'الخلاصة العلمية'], ['manawaat', 'منوعات']
+    ];
   }
   function chipIcon(k) {
     const p = FICON_SVG[k] || FICON_SVG.all;
